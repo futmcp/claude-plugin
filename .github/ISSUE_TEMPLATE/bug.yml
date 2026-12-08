@@ -1,0 +1,73 @@
+name: Bug report
+description: Something did not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove personal data (EA account name, e-mail, persona id) before you post.
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: page-version
+    attributes:
+      label: Page code version
+      description: The version the page reported, for example 0.2.0-1aa3d39788a3
+    validations:
+      required: true
+  - type: dropdown
+    id: claude-app
+    attributes:
+      label: Claude app
+      options:
+        - Claude Code (terminal)
+        - Claude Code in an IDE
+        - Claude Desktop (Cowork)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Game platform
+      options:
+        - Console
+        - PC
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: feed
+    attributes:
+      label: What the feed on the Web App screen showed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data from this report
+          required: true

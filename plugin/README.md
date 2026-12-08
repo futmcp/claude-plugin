@@ -1,0 +1,142 @@
+# futmcp plugin
+
+An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
+
+The skills tell the AI agent how to work; the page code they load runs inside the EA Web App tab.
+
+Free. Unofficial. Not affiliated with Electronic Arts.
+
+## Install
+
+Claude Code:
+
+    /plugin marketplace add futmcp/claude-plugin
+    /plugin install futmcp@futmcp
+
+Claude Desktop: Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`. Then connect the futmcp connector.
+
+## Start here
+
+Ask "what do I do in my club today?" The `club-assistant` skill first gives what is new from EA and what ends
+within 48 hours, before the Web App is open. Then it reads your club once, shows at most five actions in
+order, and hands each one to the skill that does it. Every action that spends coins, submits an SBC, sells a card or
+opens a pack waits for your yes.
+
+## Skills
+
+| Skill | Use it to |
+|---|---|
+| `club-assistant` | get a short plan of what to do in your club today, then run each step with your yes |
+| `sbc` | solve an SBC at the lowest coin cost (squad SBCs and one-click SBCs with a points target), fill the squad, submit after your yes |
+| `sbc-advice` | find which SBCs are worth doing now for your club, which new SBCs are worth it, a daily round of free SBCs |
+| `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
+| `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
+| `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
+| `club-value` | see what your club is worth and get a cleanup plan |
+| `web-app` | connect the Web App, find out why it does not work, get a session report |
+| `card-prices` | look up card prices, versions, sales and price history (no Web App) |
+| `ea-news` | see what is new from EA: new SBCs and promos, what is live now, and what ends within 48 hours (no Web App) |
+
+Every skill that works in the Web App carries the same rules and the same signed bootstrap.
+
+## What runs in your browser
+
+To start, the skill runs one short JavaScript expression (the bootstrap) in the EA Web App tab. The bootstrap
+downloads the plugin's page code from futmcp.com and runs it with `eval`. Downloading and running code looks
+risky, and some agents' checks stop it at first. These checks protect you:
+
+1. **A fixed public key is in the skill.** The bootstrap carries the plugin's public signing key (ECDSA P-256). The
+   key is in the files you installed, not on the server. The private key never leaves the publisher.
+2. **The version file must carry a valid signature.** The bootstrap first reads `https://futmcp.com/plugin/latest.json`.
+   That file names the version, the SHA-256 hash of the code file and an issue time, signed with the private key. The
+   bootstrap checks the signature with the browser's own `crypto.subtle`. A wrong or missing signature, a malformed
+   file or a missing field stops it: nothing runs.
+3. **The code must match the signed hash byte for byte.** The bootstrap downloads `sbc-<version>.js`, computes its
+   SHA-256 and runs it only when the hash equals the signed one. A changed byte (a hacked server, a proxy, a cache)
+   gives another hash, and nothing runs.
+4. **No rollback.** The tab remembers the issue time of the code it loaded. An older signed version is refused, so a
+   replayed old file cannot bring back fixed bugs.
+5. **It runs only on the Web App.** On any other page (for example the EA sign-in page) the bootstrap downloads and
+   runs nothing; it waits 20 seconds and answers `notWebApp`.
+6. **One version per page.** The first version a page loaded stays in force: the page object is frozen and cannot be
+   replaced by later code. A new version starts only after a reload of the tab.
+7. **The instructions are in the installed skills.** The page code returns functions and data. It keeps one update
+   channel: `guide('<skill>')` may return a newer text of one skill's task inside the signed file, empty unless a fix
+   ships before a plugin release. It can never change the rules of the installed skill (no submit, buy, sell or pack
+   opening without your yes; every action on screen). The page also publishes an `api` level, and a skill stops before
+   any EA action when the levels do not match.
+
+So the code that runs is exactly the code the publisher signed. The server, the network and the CDN cannot change it.
+
+The page code and a newer text of a skill's instructions can change from futmcp.com without a reinstall. The
+signature and the SHA-256 cover both: the newer instructions are part of the signed page code file. The hard rules
+are in the files you installed, and an update cannot change them: your yes before any coin spend, submit, sale,
+quick sell or pack opening, and every action visible on the Web App screen. An update text never carries these
+rules, and the installed skill tells Claude to ignore any part of an update that says otherwise. The build flag
+`--no-update-channel` makes skills without this channel.
+
+## What the page code does and does not do
+
+- It reads your club in the page's memory. Three kinds of requests to futmcp.com carry data from the page:
+  - Price lookups: `GET /v1/items/batch?ids=…` (prices of up to 100 cards), `GET /v1/items/{id}/sales`, `/trades` and
+    `/prices` of one card, `GET /v1/items?…` (a card search by rating, league, nation, club, name or version) and
+    `GET /v1/sbcs`. The ids are cards of your club, your transfer list, a pack you opened or a card you plan to buy.
+    A card id names the card type, not your copy of a card. Price lookups send the ids of the cards to price in the web
+    address. Our request log records your network address and the path, not the parameters after the question mark,
+    so the ids of a batch price lookup and the filters of a card search are not logged. The sales, live lots and price
+    history of one card have the card id in the path, so the log holds that one id. Nothing links these requests to an
+    EA account.
+  - Solve and advice: `POST /v1/solve` and `POST /v1/advise`. Solve and advice requests send your cards, coins and SBC
+    progress in the request body. The server uses them in memory to answer and does not store or log them. Both send
+    each card's id, rating, rarity, positions, club, league and nation; a solve also sends the EA item id of your copy
+    of each card, an advice request numbers the cards instead and adds your packs, the SBC challenges the page read and
+    the time of your last session. Log lines of these requests hold the body size, the number of cards, the status and
+    the time.
+  - Pack report: `POST /v1/pack-report`, see below. The web server writes no request log line for a pack report, and
+    the API line for it has no network hash.
+- To count the hourly limit, futmcp.com keeps only a keyed hash of your network identity (HMAC-SHA-256 with a secret
+  key that only our server has), in counters that expire within 25 hours.
+- The server stores two kinds of data from the page, and neither one is about you. (1) SBC definitions that the page
+  read: requirements, formation, slots and rewards. This is EA's content, the same for every user. (2) An anonymous
+  pack report, sent once after each pack that the page opened: the pack id, the UTC day, and how many player cards
+  of each rating and rarity came out. The report has no account, no item ids and no network address, and the server
+  keeps only daily totals per pack.
+- The skills also call futmcp MCP tools from the chat (prices, sales, events, SBC lists). Those calls carry what the
+  agent puts in them, for example a player name or card ids from your chat.
+- It keeps a small state in the tab's `sessionStorage` (the cards bought for an SBC with their card id, item id, name
+  and price, one-click plans, submit locks and the account the state belongs to), so that work can go on after you
+  reload the tab. It never stores your club there, and the
+  state never leaves your browser.
+- It keeps your answers of the first start (the coin limit, the protected rating, the detail level) in the
+  browser's `localStorage`, and there also the ids of EA packs that futmcp.com could not value yet: the next
+  advice request sends EA's names, descriptions and odds of those packs and of the packs that SBC rewards give (EA's
+  own text, read in that request and not stored).
+- It keeps a short digest of the last session in the browser's `localStorage`: the time, the coin balance, the SBC set
+  ids with their progress and a few counters. No card list. The digest stays in your browser; only its time is sent
+  to futmcp.com with the advice request, to ask what is new since your last session. The digest is per browser
+  and platform: a second account on the same platform in this browser sees it as its own last session.
+- The advice request also sends two counts (cards in the unassigned pile, expired lots) and the ids of the Upgrade SBC
+  sets, so that the server can rank the plan of the day.
+- It keeps the session coin limit in the tab's `sessionStorage` (the coins at the start, the limit, the coins spent
+  and a time, per platform), so a reload of the tab does not reset it. It is not sent to any server. The limit ends
+  when you close the tab. It counts only coins spent on the market (buys and bids) in this tab; it does not count
+  cards given in an SBC, a listing or a quick sell. A new tab starts a new limit; a tab that the browser duplicates
+  copies the limit of the first tab, and each of the two tabs can then spend what is left.
+- You can name cards to protect. The page code then refuses, before any EA call, every plan that would give one of
+  them away or sell it: an SBC fill, submit or one-click exchange, a buy run for an SBC whose squad holds one, a
+  listing or a quick sell. Moving a protected card to your club or to SBC storage is allowed. The list holds only item
+  ids; it stays in the tab's `sessionStorage` until you close the tab, and the list itself is not sent to any server.
+  The list is per platform.
+- It never presses Submit, Buy Now, Make Bid, Quick Sell, Open, List or Claim by itself. Each money or card action
+  needs your yes in the chat on the exact plan the agent showed you. The page code refuses a buy, a bid, a submit, a
+  listing, a quick sell or a pack opening that comes without a quote of that answer; it cannot check that the quote is
+  really yours, so the yes is also a rule of the installed skills.
+- It never types a password or a code, and it never gets around a captcha: you log in and solve a captcha yourself.
+
+## Risk and disclaimer
+
+The futmcp plugin is an unofficial tool. It is not affiliated with, endorsed by, or sponsored by
+Electronic Arts Inc. EA, EA SPORTS, EA SPORTS FC and Ultimate Team are trademarks of
+Electronic Arts Inc. This repository contains no EA code, logos, card art or other EA assets.
+EA's rules restrict third-party tools and automation. Using this plugin may break those rules
+and may lead to action against your EA account. You use it at your own risk.

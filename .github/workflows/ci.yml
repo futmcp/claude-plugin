@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/check-text.mjs
+      - run: node scripts/verify-release.mjs --offline
+      - name: JSON files parse
+        run: |
+          for f in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugin/.mcp.json signing-public.jwk.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
+          done
+
+  version-bump:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: plugin.json needs a new version when plugin/ changed
+        run: |
+          changed=$(git diff --name-only "origin/$GITHUB_BASE_REF"...HEAD -- plugin/)
+          new=$(jq -r .version plugin/.claude-plugin/plugin.json)
+          old=$(git show "origin/$GITHUB_BASE_REF":plugin/.claude-plugin/plugin.json | jq -r .version)
+          if [ -n "$changed" ] && [ "$new" = "$old" ]; then
+            echo "plugin/ changed, so plugin.json needs a new version"
+            exit 1
+          fi
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install the Claude CLI at a pinned version
+        run: npm install -g "@anthropic-ai/claude-code@2.1.337"
+      - run: claude plugin validate --strict .
+      - run: claude plugin validate --strict ./plugin
+
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Is there page code source here?
+        id: src
+        run: |
+          if [ -f page/package.json ]; then
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No page/package.json yet: the page code source comes in a later release, so there is nothing to build."
+          fi
+      - if: steps.src.outputs.build == 'yes'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - if: steps.src.outputs.build == 'yes'
+        run: cd page && npm ci && npm run build
+      - if: steps.src.outputs.build == 'yes'
+        run: git diff --exit-code plugin/

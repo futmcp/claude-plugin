@@ -1,0 +1,7 @@
+node_modules/
+page/node_modules/
+page/dist/
+dist/
+*.pem
+*.key
+.DS_Store

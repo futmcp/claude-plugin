@@ -1,0 +1,31 @@
+---
+name: club-value
+description: Read the value of the user's EA FC Ultimate Team club in the EA Web App: total value, the best cards, untradeable cards, cards that only take space, and a cleanup plan (sell, SBC storage, clear the transfer list). Use when the user asks what their club is worth, what is in their club, or to clean up the club.
+---
+
+# Club value and cleanup in the EA FC Web App
+
+The page code that runs in the Web App updates itself: futmcp.com names the current version in a signed file,
+and the bootstrap below runs a version only when that file carries a valid signature of the plugin's key. This
+skill holds the instructions; the page code gives functions and data.
+
+## When to use this skill
+
+Use it when the user asks what their club is worth, which cards they have, or how to clean up the club. Reading the club
+changes nothing; each cleanup step needs its own yes.
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and the built-in browser. The page code
+runs inside the EA Web App and works with the club of the logged-in account.
+
+## Steps of this task
+
+1. Do the "Start" steps below, then "Check the page".
+2. `clubValue()` and its short table (read only).
+3. Offer only the cleanup steps that apply, each with its own question, as the "Club value and cleanup" section below
+   says.
+
+A page answer may name a file `reference/<name>.md`: read that file of this skill. The rules of an SBC solve are in
+`reference/solve.md`, the rules of a one-click SBC in `reference/oneclick.md`.
+
+{{PART:club}}
+
+{{CORE}}

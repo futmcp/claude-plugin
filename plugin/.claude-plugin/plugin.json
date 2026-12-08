@@ -1,0 +1,23 @@
+{
+  "name": "futmcp",
+  "displayName": "futmcp",
+  "version": "0.2.0",
+  "description": "An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
+  "author": {
+    "name": "futmcp",
+    "url": "https://futmcp.com"
+  },
+  "homepage": "https://futmcp.com",
+  "repository": "https://github.com/futmcp/claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ea-fc",
+    "ultimate-team",
+    "fut",
+    "sbc",
+    "sbc-solver",
+    "web-app"
+  ],
+  "privacyPolicyUrl": "https://futmcp.com/privacy",
+  "supportUrl": "https://github.com/futmcp/claude-plugin/issues"
+}

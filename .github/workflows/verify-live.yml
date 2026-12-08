@@ -1,0 +1,55 @@
+name: verify-live
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: The served release is signed and unchanged
+        run: node scripts/verify-release.mjs --json > live.json
+      - name: Is there a page release here?
+        id: page
+        run: |
+          if [ -z "$(git tag -l 'page-*')" ]; then
+            echo "::notice::No page-* release in this repository yet. The served release is signed and unchanged (the step above); the tag, release and rebuild checks start with the first page release."
+            echo "release=none" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=some" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The served version has a tag here
+        if: steps.page.outputs.release == 'some'
+        run: |
+          v=$(jq -r .version live.json)
+          git rev-parse -q --verify "refs/tags/page-$v" || { echo "the server serves $v, which has no tag page-$v"; exit 1; }
+          echo "v=$v" >> "$GITHUB_ENV"
+      - name: The GitHub Release holds the same bytes
+        if: steps.page.outputs.release == 'some'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "page-$v" -p "sbc-$v.js" -p SHA256SUMS -D assets
+          node scripts/verify-release.mjs --assets assets
+      - name: The tagged source builds the served file
+        if: steps.page.outputs.release == 'some'
+        run: |
+          if [ -f page/package.json ]; then
+            git checkout "page-$v" -- page
+            cd page
+            npm ci
+            npm run build | tee build.txt
+            grep -q "version $v" build.txt
+          fi

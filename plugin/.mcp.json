@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "futmcp": { "type": "http", "url": "https://futmcp.com/mcp" }
+  }
+}

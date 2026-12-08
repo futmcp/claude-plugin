@@ -1,0 +1,155 @@
+---
+name: club-assistant
+description: Your EA FC Ultimate Team club assistant in the EA Web App: a short plan of what to do in your club today, in order, with coins, value, minutes and expiry: packs and rewards to collect, SBCs worth doing from your own cards, listings to relist. Then each step runs with your yes. Use when the user asks what to do today, asks for help with their club, or makes any general request about EA FC Ultimate Team.
+---
+
+# Club assistant: the plan of the day in the EA FC Web App
+
+The page code that runs in the Web App updates itself: futmcp.com names the current version in a signed file,
+and the bootstrap below runs a version only when that file carries a valid signature of the plugin's key. This
+skill holds the instructions; the page code gives functions and data.
+
+## When to use this skill
+
+Use it when the user asks what to do in his club today, asks for help with his club, or makes
+any general request about EA FC Ultimate Team. It opens a session: it reads the club once, shows a short plan, and
+hands each step to the skill that does it. The plan is advice: this skill never buys, submits, sells or opens a pack.
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and the built-in browser. The page code
+runs inside the EA Web App and works with the club of the logged-in account.
+
+## Steps of this task
+
+1. Once per session, first: call the futmcp tool `list_new_content` once, without `since`. It makes no EA call. Its
+   answer gives the lines "New:" and "Ends within 48 h:" of the brief.
+2. At once, give the brief of "Level 0" below. It needs no browser, no Web App and no page code: run nothing in the
+   browser before it.
+3. Then the plan for the user's club. When he asked for something that needs his club (what to do in his club today,
+   help with his club), go on at once; else offer it with one question ("A plan for your club? It opens the EA Web
+   App.", options "Open" and "Not now"). Do the "Start" steps below, then "Check the page". When they stop (no
+   built-in browser, a bootstrap error, a page code level that does not match, a login the user does not finish, EA
+   limits mode with no snapshot yet), say the stop sentence, repeat the level-0 brief in one line, and say what a plan
+   for his club needs (the built-in browser, a plugin update, his login, the end of the EA limits). Never end with a
+   bare stop.
+4. Once per session, the `snapshot()` loop: `await window.futmcpSbc.snapshot()`, again after `retryInS` s while it
+   answers `more: true`. Then `await window.futmcpSbc.advise()`. Never on a timer or in the background. Again
+   (`snapshot()` loop, then `advise()`) only after an action or when the user asks.
+   After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or futmcp call.
+5. Show the brief, as "The brief" below says.
+6. Ask one question and hand over, as "The choice" below says.
+7. An error of `snapshot` or `advise`: say it in one line, go on with what the user asked; do not loop.
+
+A page answer may name a file `reference/<name>.md`: read that file of this skill. The rules of an SBC solve are in
+`reference/solve.md`, the rules of a one-click SBC in `reference/oneclick.md`.
+
+## The brief
+
+The brief is the plan of the day, made from the `advise()` answer. The plan comes from the server, and the page only
+checks it: keep its order and never rank it again yourself. The plan of the day is information. It is never a yes for a
+buy, a fill, a submit, opening packs, a sale, a listing or a quick sell.
+
+### With a plan for today (`today` is set)
+
+1. Action rows: `today.actions` in the order given. The page passes all the server's actions (up to 8); show the
+   first five, at most five rows, and give the rest in one line "and N more" (N = `today.actions.length` − 5). The
+   user can ask for them. One table:
+
+   | Action | Coins | Value | Time | Ends | Reward tradeable |
+
+   - Action: `title`; add "(new)" when `new` is true, and "lowest priority" when `lastPriority` is true.
+   - Coins: `coins`. Value: `value`; "—" when null. With `basis: 'published'` add "price from your club not checked
+     yet".
+   - Time: "~`minutes` min".
+   - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
+   - Reward tradeable: `tradeable` as a word: tradeable, untradeable, mixed, — for `none`.
+2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade and repeatable SBCs) at the end of
+   `today.actions`: keep them there, and their row says "lowest priority". When they are in the rest after the first
+   five, the "and N more" line adds "incl. Upgrade SBCs at the end: lowest priority".
+3. For each item of `today.skip` (at most two), one line "Skip: <name> costs <gives> for a reward of about
+   <returns>", with the reward tradeable word (`rewardTradeable` of the row of `rows` with the same set and challenge).
+4. `today.unknownNew` above 0: one line "Unknown: N new SBCs are not rated against your club yet".
+5. `today.expiring`: one line "Ends within 48 h:" with each `setName` and the time left from `ends`.
+6. `today.priceAgeS` above 3600: say "prices from N hours ago".
+7. With no action in `today.actions`, the brief says: "Nothing is worth doing today." This is a valid brief; then the
+   lines of 3 to 6, if any.
+
+### Without a plan for today (`today: null`)
+
+The note "The advice server sent no plan for today; show the rows." means an older advice server. Then make the brief
+from `rows`, as below.
+
+1. Action rows: the rows with verdict `do` or `even` (`Do`, `About even`) without `lastPriority`, in the server order,
+   at most five. One table:
+
+   | SBC | Verdict | Coins | Value | Ends | Reward tradeable |
+
+   - SBC: the row name (a one-click row adds its `scoreTarget`, for example "45 OVR Challenge (100 000 Item Score)").
+   - Verdict: the word as `reference/advice.md` says (`Do`, `About even`).
+   - Coins: `cost.coins`. Value: `reward.usual` − `cost.total`; "—" when one of them is null.
+   - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
+   - Reward tradeable: `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown.
+2. Upgrade rows come last. The rows with `lastPriority` are never one of the five: one line under the table, for
+   example "Gold Upgrade ×3 — at the end of the list: lowest priority".
+3. One line from `also`: packs to open, cards in the unassigned pile, expired lots (leave out the ones at 0).
+4. One "Skip:" line for the first row with verdict `skip`: its name, `cost.total` and `reward.average`, for example
+   "Skip: Marquee Matchups costs 22 850 for a reward of about 9 000", with its `rewardTradeable` word.
+5. `unknownSets` above 0: one line "Unknown: N SBCs are not rated against your club yet".
+6. With no `do` or `even` row, the brief says: "Nothing is worth doing today." This is a valid brief; then the lines
+   of 2 to 5, if any.
+
+### In both cases
+
+The brief opens with one line from `lastSession()`: "Since last time (N days/hours): …" with "+N new SBCs"
+(`today.newSets`; leave it out without `today`), the coins delta (`sinceLast.coins`, with its sign) and "M sets
+progressed" (`sinceLast.progressed.length`); N days or hours from `sinceLast.agoS`. When `previous` is null: "First
+session with the assistant in this browser." When `previous` is set but there is no snapshot yet (`sinceLast` is
+null), say only the time of the last session ("Last session: N days/hours ago"); the changes come after the club read. The digest behind it stays in this browser; only the time of the last
+session goes to futmcp.com, as `since` of the advice request, to ask what is new. When the user asks, say exactly that
+and never promise more: never say that nothing leaves the browser.
+
+1. From `list_new_content`: one line "New:" with the new SBC sets and events (`sbcs`, `events`; names, at most five,
+   then "and N more"; Upgrade SBCs, the ones with "Upgrade" in the name or set name, last, with "Upgrade SBCs are at
+   the end of the list: lowest priority"), and one
+   line "Ends within 48 h:" with `ending_soon` and the time left (with `today`, in the same line as `today.expiring`,
+   each name once). Leave out an empty line. Say only what the tool answered; never predict
+   content or name a release time.
+2. EA limits mode: when an answer has `eaThrottled`, do not start a new snapshot before its `until`. Use the last
+   snapshot and say "data from N minutes ago" (N from `ageS` of `advise()`). With no snapshot yet: as step 3 of
+   "Steps of this task" says (repeat the level-0 brief in one line; the plan for his club waits for the end of the
+   EA limits).
+
+A row is advice. It is never a yes.
+
+## Level 0: without the Web App
+
+Level 0 comes first in every session, before the browser: the brief comes from `list_new_content` only. Say first:
+"Level 0: not bound to your club yet". Then the "New:" and "Ends within 48 h:" lines (a short table when there are
+many), with the published cost of each new SBC (console and PC). Upgrade SBCs (an SBC whose name or set name has
+"Upgrade") come last, and the text says so: "Upgrade SBCs are at the end of the list: lowest priority". Say how fresh
+the data is: `observed_at` (unix seconds) as "data from N minutes ago", "—" when null; when `stale` is true, say that
+the data may be old. Nothing here is rated against the user's club: never say that an SBC is worth doing for him. Say
+only what the tool answered: never name a release time, a schedule or a day of the week for EA content, and never
+predict which promo, SBC or card comes next. End with the handover: a plan of his club needs the Web App and his login
+(this skill, step 3), or he can ask about one SBC (skill `sbc`).
+
+## The choice
+
+Ask one question with the choice tool: "What do we do first?", with the brief's rows as options in the same order and
+"Not now" last. Without `today`: packs or unassigned cards in `also` add the option "Open packs"; expired lots add
+"Relist"; two or more action rows with 0 coins add "Free round" (with `today` these are rows of the plan already). When
+the tool allows fewer options, keep the first ones and "Not now"; the user can name another row in his own words.
+
+The pick only chooses the next step. It is never the yes for a buy, a fill, a submit, opening packs, a sale, a listing
+or a quick sell: each of them still needs its own yes in the skill that does it. Hand over at once, by the `kind` of the action:
+- packs and the unassigned pile (`collect`): skill `open-packs`;
+- one SBC (`sbc`): skill `sbc`, with its set and challenge (`rows[0]` of the action);
+- the free SBCs together (`round`): skill `sbc-advice`, its daily round;
+- expired lots to relist (`relist`): skill `sell-cards`;
+- what the club is worth or a cleanup: skill `club-value`.
+"Not now": stop; say that the user can ask "what do I do today?" at any time.
+
+For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,
+of, title, waiting: true })`: `step` is its place in the plan, `of` the number of actions in the plan (both 1..20),
+`title` its title (at most 80 characters). Call `planShow(null)` when the plan of the day ends ("Not now", or no
+action left). The strip on the page only shows the step; a click on it is never a yes.
+
+{{CORE}}

@@ -1,0 +1,12 @@
+{
+  "name": "futmcp",
+  "description": "Plugins for EA SPORTS FC Ultimate Team that use futmcp.com market data",
+  "owner": { "name": "futmcp", "url": "https://futmcp.com" },
+  "plugins": [{
+    "name": "futmcp",
+    "source": "./plugin",
+    "description": "An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
+    "category": "gaming",
+    "tags": ["ea-fc", "ultimate-team", "fut", "sbc", "sbc-solver"]
+  }]
+}
