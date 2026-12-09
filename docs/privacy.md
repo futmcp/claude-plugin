@@ -33,8 +33,8 @@ for the plugin.
   SBC storage is allowed. The list holds only item ids; it stays in the tab's `sessionStorage` until you
   close the tab, and the list itself is not sent to any server.
 - In the browser (`localStorage`): a short digest of your last session (its time, the coin balance, the
-  SBC set ids with their progress and a few counters; no card list), your answers of the first start (the
-  coin limit, the protected rating, the detail level), and the ids of packs that futmcp.com could not value
+  SBC set ids with their progress and a few counters; no card list), your settings (the
+  protected rating, the detail level), and the ids of packs that futmcp.com could not value
   yet. The digest stays in your browser; only its time is sent to futmcp.com with the advice request.
 - Never: your EA password, your EA login codes, your payment data.
 - The plugin needs no futmcp.com account.

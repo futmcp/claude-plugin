@@ -4,8 +4,10 @@ One yes for several SBCs, only when each is built from the club: nothing to buy,
 card rated 85+, no tradeable card over 1 000 coins or without a price. Anything else keeps its own question.
 
 1. Offer packs once first (`reference/packs.md`). Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
-   one-click rows, verdict Do or About even, in server order, at most 8. Other free rows (Unknown, Gamble, most
-   Upgrades) cost club fodder for less than it is worth: never in the round, only on the user's own pick. Solve each, one by one; a solve that answers `retryInS` (at most 4 SBC lists a minute)
+   one-click rows, verdict Do or About even, in server order, at most 8; with `today`, also each row that its `round`
+   action names (a row there with verdict Unknown needs no coins, but its reward could not be valued: say so in the
+   table). Other free rows (other Unknown rows, Gamble, most Upgrades) cost club fodder for less than it is worth:
+   never in the round, only on the user's own pick. Solve each, one by one; a solve that answers `retryInS` (at most 4 SBC lists a minute)
    is solved again after that wait, it is not left out. Keep an answer only when `summary.toBuy` is empty and
    `summary.outgoing` has no card rated 85+ and no tradeable card with `price` over 1000 or null. For each one left
    out, one line why.

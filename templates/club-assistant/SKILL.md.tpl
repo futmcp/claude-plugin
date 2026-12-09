@@ -61,7 +61,8 @@ buy, a fill, a submit, opening packs, a sale, a listing or a quick sell.
    - Time: "~`minutes` min".
    - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
    - Reward tradeable: `tradeable` as a word: tradeable, untradeable, mixed, — for `none`.
-2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade and repeatable SBCs) at the end of
+2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade, pack and player-pick SBCs with no end
+   time or with repeats without a limit; one with an end time and a limit of repeats keeps its place) at the end of
    `today.actions`: keep them there, and their row says "lowest priority". When they are in the rest after the first
    five, the "and N more" line adds "incl. Upgrade SBCs at the end: lowest priority".
 3. For each item of `today.skip` (at most two), one line "Skip: <name> costs <gives> for a reward of about
@@ -107,8 +108,8 @@ session goes to futmcp.com, as `since` of the advice request, to ask what is new
 and never promise more: never say that nothing leaves the browser.
 
 1. From `list_new_content`: one line "New:" with the new SBC sets and events (`sbcs`, `events`; names, at most five,
-   then "and N more"; Upgrade SBCs, the ones with "Upgrade" in the name or set name, last, with "Upgrade SBCs are at
-   the end of the list: lowest priority"), and one
+   then "and N more"; Upgrade SBCs without an end time, the ones with "Upgrade" in the name or set name, last, with
+   "Upgrade SBCs are at the end of the list: lowest priority"), and one
    line "Ends within 48 h:" with `ending_soon` and the time left (with `today`, in the same line as `today.expiring`,
    each name once). Leave out an empty line. Say only what the tool answered; never predict
    content or name a release time.
@@ -123,8 +124,8 @@ A row is advice. It is never a yes.
 
 Level 0 comes first in every session, before the browser: the brief comes from `list_new_content` only. Say first:
 "Level 0: not bound to your club yet". Then the "New:" and "Ends within 48 h:" lines (a short table when there are
-many), with the published cost of each new SBC (console and PC). Upgrade SBCs (an SBC whose name or set name has
-"Upgrade") come last, and the text says so: "Upgrade SBCs are at the end of the list: lowest priority". Say how fresh
+many), with the published cost of each new SBC (console and PC). Upgrade SBCs without an end time (an SBC whose name
+or set name has "Upgrade") come last, and the text says so: "Upgrade SBCs are at the end of the list: lowest priority". Say how fresh
 the data is: `observed_at` (unix seconds) as "data from N minutes ago", "—" when null; when `stale` is true, say that
 the data may be old. Nothing here is rated against the user's club: never say that an SBC is worth doing for him. Say
 only what the tool answered: never name a release time, a schedule or a day of the week for EA content, and never

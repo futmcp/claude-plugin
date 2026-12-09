@@ -4,7 +4,7 @@ Only when the market answer is better and the user wants it:
 
 1. `await window.futmcpSbc.snipePlan(setId, challengeId)`. If `plan.filters` is set, read `reference/filter.md`. Read
    `reference/steps.md`: a max steps up by itself. Show the cards, each `maxPrice` and `maxAfterSteps`, the total limit,
-   the minutes and what is left of the session coin limit (`settings().limit.left`). Say that the snipe writes the
+   the minutes and the coins the account has (`status()` `coins`). Say that the snipe writes the
    market squad into the challenge, so the cards that were in it before may leave. If `plan.moves` is not empty, say "the snipe first moves N cards to the club: …" with their
    names and piles: it is part of what the user says yes to. If `plan.pageChecked` is true, say the squad is
    confirmed by EA with concept players; else say it is not checked by EA and why (`plan.uncheckedReason`).

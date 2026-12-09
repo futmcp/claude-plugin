@@ -24,8 +24,9 @@ plugin: they run in the EA Web App.
    yesterday 18:00"): an ISO time in UTC such as `2026-12-05T18:00:00Z`. Without it the tool looks back 48 hours. A
    time more than 14 days back counts as 14 days; a time in the future is refused: say so and ask again.
 2. Show three blocks, each as a Markdown table; leave out an empty block and say it is empty in one line:
-   - **New SBCs** (`sbcs`): | SBC | Type | Cost console | Cost PC | Time left |. Upgrade SBCs (an SBC whose name
-     or set name has "Upgrade") come last in the table, and a line under it says so: "Upgrade SBCs are at the end of
+   - **New SBCs** (`sbcs`): | SBC | Type | Cost console | Cost PC | Time left |. Upgrade SBCs without an end time
+     (an SBC whose name or set name has "Upgrade", `ends_at` null) come last in the table; one with an end time keeps
+     its place, and a line under it says so: "Upgrade SBCs are at the end of
      the list: lowest priority". Type: `squad` → "squad",
      `one_click` → "one-click". Cost is the published estimate in coins (`cost.console`, `cost.pc`), "—" when null.
      Time left from `ends_at` (unix seconds), "—" when null.

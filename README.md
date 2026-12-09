@@ -52,11 +52,9 @@ at most five actions in order, and hands each one to the skill that does it.
   refuses a buy, a bid, a submit, a listing, a quick sell or a pack opening that comes without a
   quote of your answer. It cannot check that the quote is really yours, so the yes is also a rule
   of the installed skills.
-- A session coin limit is a second guard after your yes. By default it is 20 % of the coins you
-  have at the start of the session; at the first start you can pick another number or "do not
-  buy". The page code refuses any buy or bid above what is left. A reload of the tab does not
-  reset the limit; it ends when you close the tab.
-- Your best cards are held back. Cards rated 85 or higher (87 if you pick it) and cards rated 80
+- There is no session coin limit: you are asked before every action, and each question shows the
+  cost and the coins you have. The plugin never plans a buy above the coins you have.
+- Your best cards are held back. Cards rated 85 or higher (or the rating you ask for) and cards rated 80
   or higher that came new in this session go into a squad only after your yes for those cards.
   Icons, Heroes, loan cards and the cards of your active squad are never used.
 - You can name cards to protect. The page code then refuses, before any EA call, every plan that
@@ -134,8 +132,8 @@ Limits:
 - The page keeps a short digest of your last session in the browser's `localStorage`: its time,
   the coin balance, the SBC set ids with their progress and a few counters, but no card list.
   The digest stays in your browser; only its time is sent to futmcp.com with the advice request,
-  to ask what is new since then. The page also keeps there your answers of the first start (the
-  coin limit, the protected rating, the detail level) and the ids of EA packs that futmcp.com
+  to ask what is new since then. The page also keeps there your settings (the
+  protected rating, the detail level) and the ids of EA packs that futmcp.com
   could not value yet.
 - An advice request can also carry EA's names, descriptions and odds of the packs that SBC
   rewards give and of the packs that futmcp.com could not value yet. This is EA's own text, the

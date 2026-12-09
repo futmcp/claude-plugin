@@ -3,7 +3,21 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
-## [0.2.0] - unreleased
+## [0.3.0] - 2026-12-09
+
+### Changed
+- No setup questions at the first start. The skills start the task at once.
+- No session coin limit. Each buy, bid, submit, listing, quick sell and pack opening still needs your
+  yes, and the coins on your account are the only limit.
+- Pack rewards: a slot below 75 in a tradeable pack is valued at the market price of a common card of
+  that rating, not at 0.
+- SBC advice: a challenge that you can fill from your club for 0 coins and with no buys is marked
+  "do".
+- The plan of the day keeps a free SBC whose reward cannot be valued yet. Its title says so.
+- Upgrades: an upgrade, pack or pick set with an end time and a limited number of repeats gets the
+  normal priority. Only a set with no end time or unlimited repeats comes last.
+
+## [0.2.0] - 2026-12-08
 
 ### Added
 - First public release of the plugin: ten skills, the skill templates and their shared parts, the

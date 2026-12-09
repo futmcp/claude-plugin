@@ -107,7 +107,7 @@ rules, and the installed skill tells Claude to ignore any part of an update that
   and price, one-click plans, submit locks and the account the state belongs to), so that work can go on after you
   reload the tab. It never stores your club there, and the
   state never leaves your browser.
-- It keeps your answers of the first start (the coin limit, the protected rating, the detail level) in the
+- It keeps your settings (the protected rating, the detail level) in the
   browser's `localStorage`, and there also the ids of EA packs that futmcp.com could not value yet: the next
   advice request sends EA's names, descriptions and odds of those packs and of the packs that SBC rewards give (EA's
   own text, read in that request and not stored).
@@ -116,12 +116,9 @@ rules, and the installed skill tells Claude to ignore any part of an update that
   to futmcp.com with the advice request, to ask what is new since your last session. The digest is per browser
   and platform: a second account on the same platform in this browser sees it as its own last session.
 - The advice request also sends two counts (cards in the unassigned pile, expired lots) and the ids of the Upgrade SBC
-  sets, so that the server can rank the plan of the day.
-- It keeps the session coin limit in the tab's `sessionStorage` (the coins at the start, the limit, the coins spent
-  and a time, per platform), so a reload of the tab does not reset it. It is not sent to any server. The limit ends
-  when you close the tab. It counts only coins spent on the market (buys and bids) in this tab; it does not count
-  cards given in an SBC, a listing or a quick sell. A new tab starts a new limit; a tab that the browser duplicates
-  copies the limit of the first tab, and each of the two tabs can then spend what is left.
+  sets that have no end time or can be repeated without a limit, so that the server can rank the plan of the day.
+- There is no session coin limit: the agent asks you before every buy, bid or SBC, with its cost and the coins you
+  have, and never plans a buy above the coins you have.
 - You can name cards to protect. The page code then refuses, before any EA call, every plan that would give one of
   them away or sell it: an SBC fill, submit or one-click exchange, a buy run for an SBC whose squad holds one, a
   listing or a quick sell. Moving a protected card to your club or to SBC storage is allowed. The list holds only item
