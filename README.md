@@ -1,3 +1,5 @@
+<img src="plugin/.claude-plugin/icon.png" alt="futmcp logo" width="96" height="96">
+
 # futmcp
 
 An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
