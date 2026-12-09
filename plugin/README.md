@@ -15,6 +15,8 @@ Claude Code:
 
 Claude Desktop: Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`. Then connect the futmcp connector.
 
+Also for ChatGPT: the same skills run in the ChatGPT desktop app on macOS. See https://futmcp.com/chatgpt.
+
 ## Start here
 
 Ask "what do I do in my club today?" The `club-assistant` skill first gives what is new from EA and what ends

@@ -14,7 +14,7 @@ skill holds the instructions; the page code gives functions and data.
 Use it when the user asks to connect or open the EA Web App, to check why it does not work, or for a report of what
 the plugin did in this session. It also reads the club, squad or piles when he asks; reading changes nothing in the
 account.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and the built-in browser. The page code
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task

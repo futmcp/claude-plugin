@@ -2,7 +2,8 @@
  * Text check of the public repository: finds things that must not be in a public file.
  *
  * Rules: Cyrillic letters, IPv4 and IPv6 addresses, e-mail addresses (except the two of the project),
- * home directory paths and session links. A binary file is allowed only at an explicit path (the plugin icon, a plain PNG); any other file
+ * home directory paths and session links. A binary file is allowed only at an explicit path, each with a check of its
+ * format (`BINARY_ALLOWED`: the plugin icon, the browser server file and its bundle, the app icon); any other file
  * must be valid UTF-8 text. It checks the path
  * of every file and the text of every text file. CI runs it on every push (`node scripts/check-text.mjs`). It has no dependencies:
  * only Node.js built-ins.
@@ -14,6 +15,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
 
 /** The only addresses that may appear in a public file: the support address and the fixed author address. */
 const MAIL_ALLOWED = new Set(['support@futmcp.com', '361503344+futmcp@users.noreply.github.com']);
@@ -75,8 +77,18 @@ export function checkText(path, text, rules = RULES) {
   return out;
 }
 
-/** The only binary files a public repository may hold, by exact path. An absent file is fine. */
-export const BINARY_ALLOWED = new Set(['plugin/.claude-plugin/icon.png']);
+/**
+ * The only binary files a public repository may hold, by exact path, each with the format it must have. An absent
+ * file is fine. `png`: the plugin icon. `macho`: the browser server file, a universal macOS file for arm64 and x86_64.
+ * `mcpb`: the Claude bundle of that file, a zip of exactly `manifest.json` and `server/futmcp-browser`. `icns`: the
+ * app icon of the futmcp browser.
+ */
+export const BINARY_ALLOWED = new Map([
+  ['plugin/.claude-plugin/icon.png', 'png'],
+  ['plugin/browser/futmcp-browser', 'macho'],
+  ['plugin/futmcp-browser.mcpb', 'mcpb'],
+  ['assets/app.icns', 'icns'],
+]);
 
 /** The only PNG chunk types an allowed binary may carry: no text, EXIF, profile or time chunks. */
 const PNG_CHUNKS = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'gAMA', 'sRGB', 'pHYs', 'cHRM', 'sBIT', 'bKGD']);
@@ -105,20 +117,117 @@ function pngProblem(buf) {
 const CONTROL = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/;
 const UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
+/** CPU types of a universal macOS file of the browser server: exactly arm64 and x86_64. */
+const MACHO_CPUS = [0x0100000c, 0x01000007];
+
+/** Why `buf` is not a universal macOS file for arm64 and x86_64, or null. */
+function machoProblem(buf) {
+  if (buf.length < 8 || buf.readUInt32BE(0) !== 0xcafebabe) return 'not a universal macOS file (bad magic)';
+  const n = buf.readUInt32BE(4);
+  if (n !== MACHO_CPUS.length || buf.length < 8 + 20 * n) return `a universal macOS file with ${n} CPU types, not ${MACHO_CPUS.length}`;
+  const cpus = Array.from({ length: n }, (_, i) => buf.readUInt32BE(8 + 20 * i)).sort();
+  return cpus.join() === [...MACHO_CPUS].sort().join() ? null : 'a universal macOS file without exactly arm64 and x86_64';
+}
+
+/** Why `buf` is not a macOS icon file (magic `icns`, the length field equal to the file size), or null. */
+function icnsProblem(buf) {
+  if (buf.length < 8 || buf.toString('latin1', 0, 4) !== 'icns') return 'not an icns file (bad magic)';
+  return buf.readUInt32BE(4) === buf.length ? null : 'icns length field differs from the file size';
+}
+
+/** The entries of a zip without a comment: `{ name, data }` from the central directory, inflated. Throws on anything else. */
+function unzipEntries(buf) {
+  const end = buf.length - 22;
+  if (end < 0 || buf.readUInt32LE(end) !== 0x06054b50) throw new Error('not a zip without a comment');
+  const count = buf.readUInt16LE(end + 10);
+  let pos = buf.readUInt32LE(end + 16);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(pos) !== 0x02014b50) throw new Error('bad zip central directory');
+    const method = buf.readUInt16LE(pos + 10);
+    const packed = buf.readUInt32LE(pos + 20);
+    const size = buf.readUInt32LE(pos + 24);
+    const nameLen = buf.readUInt16LE(pos + 28);
+    const local = buf.readUInt32LE(pos + 42);
+    const name = buf.toString('utf8', pos + 46, pos + 46 + nameLen);
+    pos += 46 + nameLen + buf.readUInt16LE(pos + 30) + buf.readUInt16LE(pos + 32);
+    if (buf.readUInt32LE(local) !== 0x04034b50) throw new Error(`bad zip local header of ${name}`);
+    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const comp = buf.subarray(start, start + packed);
+    let data;
+    if (method === 0) data = comp;
+    else if (method === 8) data = inflateRawSync(comp);
+    else throw new Error(`zip method ${method} of ${name}`);
+    if (data.length !== size) throw new Error(`zip size of ${name} differs`);
+    out.push({ name, data });
+  }
+  return out;
+}
+
+/** The two entries of the Claude bundle of the browser server. */
+const MCPB_ENTRIES = ['manifest.json', 'server/futmcp-browser'];
+
 /**
- * How a file is checked. A file is exported as binary only when its exact path is in `BINARY_ALLOWED` and it is
- * a PNG with plain chunks. Every other file must be text: valid UTF-8, no zero byte, no control character.
- * Anything else is a finding with rule `binary`. The pixels of an allowed PNG cannot be checked here: a person
- * looks at the picture.
- * @returns {{ kind: 'text' | 'image' | 'refused', text: string, rules: typeof RULES, findings: Finding[] }}
+ * Check the bundle: exactly `manifest.json` (text, with `server.entry_point` = the server file) and the server file
+ * (a universal macOS file). Returns `{ problem }` or `{ manifest }` (the manifest text, for the text rules).
+ */
+function mcpbCheck(buf) {
+  let entries;
+  try {
+    entries = unzipEntries(buf);
+  } catch (e) {
+    return { problem: `bundle: ${e instanceof Error ? e.message : e}` };
+  }
+  const names = entries.map((e) => e.name).sort();
+  if (names.join('\n') !== MCPB_ENTRIES.join('\n')) return { problem: `bundle entries [${names.join(', ')}], not [${MCPB_ENTRIES.join(', ')}]` };
+  const get = (n) => entries.find((e) => e.name === n).data;
+  const server = machoProblem(get('server/futmcp-browser'));
+  if (server) return { problem: `bundle server file: ${server}` };
+  let manifest;
+  try {
+    manifest = UTF8.decode(get('manifest.json'));
+    if (JSON.parse(manifest)?.server?.entry_point !== 'server/futmcp-browser') return { problem: 'bundle manifest: server.entry_point is not server/futmcp-browser' };
+  } catch {
+    return { problem: 'bundle manifest is not JSON text' };
+  }
+  return { manifest, server: get('server/futmcp-browser') };
+}
+
+/** The rules over the bytes of the server file: only the home path (a build without -trimpath carries the builder's paths). */
+const HOME_RULE = RULES.filter((r) => r.id === 'home-path');
+
+/**
+ * How a file is checked. A file is exported as binary only when its exact path is in `BINARY_ALLOWED` and it has
+ * the format named there. Every other file must be text: valid UTF-8, no zero byte, no control character.
+ * Anything else is a finding with rule `binary`. The pixels of an allowed image cannot be checked here: a person
+ * looks at the picture. The bytes of the server file, alone or inside the bundle, go through the home path rule only
+ * (a build with -trimpath holds no builder path) and come back as `binaryText`; the text rules read the manifest of
+ * the bundle. BROWSER.md and a rebuild from the
+ * futmcp/browser source vouch for the rest.
+ * @returns {{ kind: 'text' | 'image' | 'binary' | 'refused', text: string, rules: typeof RULES, findings: Finding[] }}
  */
 export function inspectFile(path, bytes) {
   const buf = Buffer.from(bytes);
   const refuse = (match) => ({ kind: 'refused', text: '', rules: RULES, findings: [{ path, line: 0, rule: 'binary', match }] });
   if (/(?:^|\/)\.DS_Store$/.test(path)) return refuse('.DS_Store');
-  if (BINARY_ALLOWED.has(path)) {
-    const problem = pngProblem(buf);
+  const kind = BINARY_ALLOWED.get(path);
+  if (kind === 'png' || kind === 'icns') {
+    const problem = kind === 'png' ? pngProblem(buf) : icnsProblem(buf);
     return problem ? refuse(problem) : { kind: 'image', text: '', rules: RULES, findings: [] };
+  }
+  // The server file, alone or inside the bundle: its bytes as Latin-1 go through the home path rule here; `binaryText`
+  // gives them to other checks (the private names and paths of the export).
+  const serverBytes = (server) => {
+    const binaryText = server.toString('latin1');
+    return { binaryText, findings: checkText(path, binaryText, HOME_RULE).map((x) => ({ ...x, line: 0 })) };
+  };
+  if (kind === 'macho') {
+    const problem = machoProblem(buf);
+    return problem ? refuse(problem) : { kind: 'binary', text: '', rules: RULES, ...serverBytes(buf) };
+  }
+  if (kind === 'mcpb') {
+    const r = mcpbCheck(buf);
+    return r.problem ? refuse(r.problem) : { kind: 'binary', text: r.manifest, rules: RULES, ...serverBytes(r.server) };
   }
   if (buf.includes(0)) return refuse('file with a zero byte (a binary file is allowed only at an explicitly listed path)');
   let text;

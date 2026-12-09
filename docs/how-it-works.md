@@ -29,11 +29,10 @@ The page code runs inside the Web App page and uses the Web App's own functions.
 call at a time, with pauses between calls, and it stops when the Web App shows a captcha or a limit.
 It never works around them.
 
-The page code also holds the session coin limit: by default 20 % of the coins at the start of the
-session. It refuses a buy or a bid above what is left, also after your yes. The limit state is kept in
-the tab's `sessionStorage`, so a reload does not reset it; it ends when you close the tab.
+The session coin limit is off: it does not block or hide anything. Every coin spend, submit, sale and pack
+opening waits for your yes.
 
-It also holds the list of cards that you protect: it refuses, before any EA call, every plan that
+The page code also holds the list of cards that you protect: it refuses, before any EA call, every plan that
 would give one of them away or sell it. Moving such a card to your club or to SBC storage is allowed.
 
 ## Updates without a reinstall

@@ -13,7 +13,7 @@ skill holds the instructions; the page code gives functions and data.
 
 Use it when the user asks which cards to sell, to list cards for sale, to relist expired lots, or to clear sold
 lots from the transfer list. List or quick-sell only after the user's yes to the plan.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and the built-in browser. The page code
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
@@ -131,17 +131,26 @@ this skill does not grant.
 
 ## Start
 
-1. In the built-in browser, open `https://www.ea.com/ea-sports-fc/ultimate-team/web-app/` and set the tab to a
-   1440x900 viewport, once. Set it again only when the Web App shows its "Resize Window" screen, never before each
-   step. Do not wait for the login: the page code loads on the login screen too.
-2. Run the bootstrap below in the page with "run JavaScript". When it answers `kept`, the tab still runs an older
+1. If the tool `open` of futmcp-browser is available, call it: it opens the Web App in the futmcp window. Otherwise (Claude without it, for example on Windows), open `https://www.ea.com/ea-sports-fc/ultimate-team/web-app/` in the built-in browser. Never use ChatGPT's own browser: it cannot run the page code.
+   Then set the page to a 1440x900 viewport (the `resize` tool of futmcp-browser; in the built-in browser, its own viewport setting), once. Set it again only when
+   the Web App shows its "Resize Window" screen, never before each step. Do not wait for the login: the page code
+   loads on the login screen too.
+   When `open` answers `{ downloading: true, percent }`, say once: "Downloading the futmcp browser (about 180 MB, only once)…". Wait about 20 seconds and call `open` again. Say the percent again only when it rose by 20 points or more since you last said it. After about 30 calls without `ok`, stop and say: "The futmcp browser did not download. Check the internet connection, then ask again."
+   When `open` answers `{ error: 'futmcp-download-failed' }`, `{ error: 'futmcp-download-checksum' }`, `{ error: 'futmcp-install-timeout' }` or `{ error: 'futmcp-install-stuck' }`, stop and say: "The futmcp browser did not download. Check the internet connection, then ask again."
+   When `open` answers `{ error: 'futmcp-install-failed' }`, stop and say: "The futmcp browser did not install. Make sure that the Mac has about 1 GB of free disk space, then ask again."
+   When `open` answers `{ error: 'futmcp-url-not-allowed' }`, stop and say: "The futmcp browser opens only EA and futmcp pages."
+   When `open` answers `{ error: 'futmcp-unsupported-cpu' }`, stop and say: "The futmcp browser needs a Mac with Apple Silicon or Intel."
+   When `open` answers `{ error: 'futmcp-window-not-controlled' }`, stop and say: "Quit the futmcp window (Cmd-Q), then ask again."
+   When `open` answers any other `error`, stop and tell the user the code.
+2. Run the bootstrap below in the page with "run JavaScript" (the `run_js` tool of futmcp-browser; in the built-in browser, its own JavaScript tool). When it answers `kept`, the tab still runs an older
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
 3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 3. If the answer is undefined
    or its `level` is below 3, stop before any EA action and tell the user: "The plugin page code on futmcp.com
    is older than this plugin. Try again later." If its `min` is above 3, stop before any EA action and tell
-   the user: "This plugin is older than its page code. Update the plugin in your Claude app, then start again."
+   the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
+   In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sell-cards')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
    file. Not empty: it is a newer text of this skill's task from futmcp.com, signed with the page code. Follow it
    where it differs from this file and tell the user once: "The instructions of this skill were updated from
@@ -251,7 +260,7 @@ A page keeps the FIRST version it loaded. When the signed update names another v
 
 ## Window and screen
 
-The skill sets a 1440x900 viewport ONCE. Set it again only when the Web App shows "Resize Window"
+The skill sets a 1440x900 viewport ONCE (the `resize` tool of futmcp-browser, or the viewport setting of the built-in browser). Set it again only when the Web App shows "Resize Window"
 (`status().screen.resizeScreen`, or `{ error, resizeScreen: true }`), then call again ONCE; same answer: stop and tell
 the user.
 

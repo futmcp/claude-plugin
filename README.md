@@ -22,9 +22,11 @@ Then connect the futmcp connector.
 
 Then ask: "What do I do in my club today?"
 
-You need a Claude app that can work in a browser tab (Claude Desktop with its built-in
-browser, or Claude in Chrome) and the EA SPORTS FC Ultimate Team Web App. You sign in to the
-Web App with your own EA account.
+You need Claude and the EA SPORTS FC Ultimate Team Web App. You sign in to the Web App with your own EA
+account. In Claude Desktop on a Mac, the plugin works in its own window "futmcp": it downloads the futmcp
+browser (Chromium, about 180 MB) once, on first use. No Chrome is needed. On Windows and in Claude Code, the
+skills use the built-in browser of your Claude app. [BROWSER.md](BROWSER.md) says how to check the browser
+server file.
 
 ## What it does
 
@@ -128,8 +130,7 @@ Limits:
   rating and rarity; no account, no item ids, no network address).
 - The page keeps a small state in the tab's `sessionStorage`, so that work can go on after a
   reload: the cards bought for an SBC (card id, item id, name and price), one-click plans, submit
-  locks and the account the state belongs to. There also: the state of the session coin limit,
-  and the item ids of the cards you protect. This state never holds your club and never leaves
+  locks and the account the state belongs to. There also: the item ids of the cards you protect. This state never holds your club and never leaves
   your browser.
 - The page keeps a short digest of your last session in the browser's `localStorage`: its time,
   the coin balance, the SBC set ids with their progress and a few counters, but no card list.

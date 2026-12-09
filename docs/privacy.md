@@ -25,7 +25,7 @@ for the plugin.
   every user.
 - In the tab only (`sessionStorage`): the cards bought for an SBC (card id, item id, name and price),
   one-click plans, submit locks and the account the state belongs to, so that work can go on after a
-  reload; the state of the session coin limit; the item ids of the cards you protect. It never holds your
+  reload; the item ids of the cards you protect. It never holds your
   club and never leaves your browser.
 - Protected cards: You can name cards to protect. The page code then refuses, before any EA call, every
   plan that would give one of them away or sell it: an SBC fill, submit or one-click exchange, a buy run

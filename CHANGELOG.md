@@ -3,6 +3,20 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.4.0] - 2026-12-09
+
+### Changed
+- On macOS the plugin opens the EA FC Web App in its own futmcp browser window, not in the built-in
+  browser. The window has no tabs and shows as futmcp in the Dock.
+- The first use downloads the futmcp browser once (about 180 MB). The skills say so and wait for it.
+- Sign in to EA once more, in the new window. The login stays in `~/.futmcp` for later sessions.
+- Where the app has no futmcp browser server (on Windows, or in a command-line host), the skills still
+  use the built-in browser.
+
+### Added
+- `futmcp-browser.mcpb`: the local browser server of the plugin, one file that needs no Node. Its
+  source is in the repository `futmcp/browser`; `BROWSER.md` gives its sha256 and how to check it.
+
 ## [0.3.0] - 2026-12-09
 
 ### Changed

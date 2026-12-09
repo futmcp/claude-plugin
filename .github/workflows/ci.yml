@@ -53,6 +53,42 @@ jobs:
       - run: claude plugin validate --strict .
       - run: claude plugin validate --strict ./plugin
 
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The browser server file matches BROWSER.md
+        id: sum
+        run: |
+          mcpb=$(awk '$2 == "futmcp-browser.mcpb" { print $1 }' BROWSER.md)
+          [ "$(sha256sum plugin/futmcp-browser.mcpb | cut -d' ' -f1)" = "$mcpb" ] || { echo "BROWSER.md: the sha256 of plugin/futmcp-browser.mcpb differs"; exit 1; }
+          [ "$(unzip -Z1 plugin/futmcp-browser.mcpb | sort | tr '\n' ' ')" = "manifest.json server/futmcp-browser " ] || { echo "the bundle holds other files"; exit 1; }
+          unzip -p plugin/futmcp-browser.mcpb server/futmcp-browser > "$RUNNER_TEMP/futmcp-browser"
+          got=$(sha256sum "$RUNNER_TEMP/futmcp-browser" | cut -d' ' -f1)
+          want=$(awk '$2 == "futmcp-browser" { print $1 }' BROWSER.md)
+          echo "futmcp-browser: $got"
+          if [ -z "$want" ] || [ "$got" != "$want" ]; then
+            echo "BROWSER.md names '$want', the shipped server file is $got"; exit 1
+          fi
+          echo "sha256=$got" >> "$GITHUB_OUTPUT"
+      - name: The futmcp/browser release has the same sha256
+        run: |
+          v=$(jq -r .version plugin/.claude-plugin/plugin.json)
+          tag="futmcp-browser--v$v"
+          if ! refs=$(GIT_TERMINAL_PROMPT=0 git ls-remote --tags https://github.com/futmcp/browser "refs/tags/$tag"); then
+            echo "cannot read the tags of futmcp/browser"; exit 1
+          fi
+          if [ -z "$refs" ]; then
+            echo "::notice::No tag $tag in futmcp/browser yet: nothing to compare."
+            exit 0
+          fi
+          curl -fsSL -o "$RUNNER_TEMP/release.sha256" "https://github.com/futmcp/browser/releases/download/futmcp-browser--v$v/futmcp-browser-$v.sha256" \
+            || { echo "futmcp/browser has the tag $tag but no release asset futmcp-browser-$v.sha256"; exit 1; }
+          rel=$(awk '{ print $1; exit }' "$RUNNER_TEMP/release.sha256")
+          if [ "$rel" != "${{ steps.sum.outputs.sha256 }}" ]; then
+            echo "the release asset names $rel, the shipped server file is ${{ steps.sum.outputs.sha256 }}"; exit 1
+          fi
+
   page:
     runs-on: ubuntu-latest
     steps:

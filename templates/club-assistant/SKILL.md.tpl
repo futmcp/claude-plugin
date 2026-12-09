@@ -14,7 +14,7 @@ skill holds the instructions; the page code gives functions and data.
 Use it when the user asks what to do in his club today, asks for help with his club, or makes
 any general request about EA FC Ultimate Team. It opens a session: it reads the club once, shows a short plan, and
 hands each step to the skill that does it. The plan is advice: this skill never buys, submits, sells or opens a pack.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and the built-in browser. The page code
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
@@ -26,9 +26,9 @@ runs inside the EA Web App and works with the club of the logged-in account.
 3. Then the plan for the user's club. When he asked for something that needs his club (what to do in his club today,
    help with his club), go on at once; else offer it with one question ("A plan for your club? It opens the EA Web
    App.", options "Open" and "Not now"). Do the "Start" steps below, then "Check the page". When they stop (no
-   built-in browser, a bootstrap error, a page code level that does not match, a login the user does not finish, EA
+   usable browser, a bootstrap error, a page code level that does not match, a login the user does not finish, EA
    limits mode with no snapshot yet), say the stop sentence, repeat the level-0 brief in one line, and say what a plan
-   for his club needs (the built-in browser, a plugin update, his login, the end of the EA limits). Never end with a
+   for his club needs (a usable browser, a plugin update, his login, the end of the EA limits). Never end with a
    bare stop.
 4. Once per session, the `snapshot()` loop: `await window.futmcpSbc.snapshot()`, again after `retryInS` s while it
    answers `more: true`. Then `await window.futmcpSbc.advise()`. Never on a timer or in the background. Again
