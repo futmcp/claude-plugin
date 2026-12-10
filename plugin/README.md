@@ -15,6 +15,10 @@ Claude Code:
 
 Claude Desktop: Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`. Then connect the futmcp connector.
 
+The plugin runs no program on your computer. The skills use Claude in Chrome or the built-in browser of Claude. If
+Claude has neither on a Mac, install the optional plugin `futmcp-browser` from the same marketplace
+(`/plugin install futmcp-browser@futmcp`): it opens the Web App in a separate window of your Chrome or Edge.
+
 Also for ChatGPT: the same skills run in the ChatGPT desktop app on macOS. See https://futmcp.com/chatgpt.
 
 ## Start here

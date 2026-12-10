@@ -3,6 +3,14 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.10.0] - 2026-12-10
+
+### Changed
+- The plugin futmcp runs no local program. The local browser server is now a separate, optional plugin
+  `futmcp-browser` in the same marketplace. Install it on a Mac only when your AI app has no browser for the
+  Web App. If you used the futmcp browser window, install `futmcp-browser`: it keeps the same window and the
+  same EA login. The ChatGPT plugin did not change.
+
 ## [0.9.1] - 2026-12-10
 
 ### Fixed

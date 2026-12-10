@@ -35,8 +35,7 @@ address. The futmcp marketplace is `futmcp/claude-plugin`, a repository: a publi
    futmcp/claude-plugin
    ```
 
-5. Next to the plugin futmcp, click **Install**. Claude tells you that the plugin can run code on your computer:
-   this is the part that opens a separate Web App window when Claude has no browser for it.
+5. Next to the plugin futmcp, click **Install**. The plugin runs no program on your computer.
 6. On the page of the plugin, open the tab **Connectors**. A connector is the link that lets Claude read live card
    prices from futmcp.com. Find **futmcp** and connect it. It needs no sign-in and no key.
 
@@ -51,10 +50,25 @@ What is worth doing in my club today?
 ```
 
 Claude first tells you what is new from EA. If Claude asks if it can use a futmcp tool (an action of the plugin), allow
-it. The skills first use Claude in Chrome or the built-in browser of your Claude app. If neither works on a Mac, the
-plugin opens the Web App in a separate window of your Chrome or Edge, with its own profile. If the Mac has no Chrome or
-Edge, the plugin asks you first, then downloads the futmcp browser (Chromium, about 180 MB) once. The install of the
-plugin downloads no browser. Sign in to EA in the Web App yourself. Claude then shows the plan of the day in the chat.
+it. The skills use Claude in Chrome or the built-in browser of your Claude app. Sign in to EA in the Web App yourself.
+Claude then shows the plan of the day in the chat.
+
+If Claude has neither browser on a Mac, Claude tells you to install the optional plugin `futmcp-browser`. See
+[The optional futmcp-browser plugin](#the-optional-futmcp-browser-plugin).
+
+## The optional futmcp-browser plugin
+
+The same marketplace has a second plugin, `futmcp-browser`. Install it only when Claude has no browser for the Web App
+on a Mac: no Claude in Chrome and no built-in browser.
+
+- It opens the Web App in a separate window of your own Chrome or Edge, with its own profile.
+- If the Mac has no Chrome or Edge, it asks you first. After your yes, it downloads the futmcp browser (Chromium,
+  about 180 MB) once.
+- It is a local program, so Claude tells you at install that the plugin can run code on your computer.
+  [BROWSER.md](BROWSER.md) says how to check the file.
+
+To install it in Claude Desktop, open **Customize**, then **Plugins**, then the futmcp marketplace. Next to the plugin
+futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-browser@futmcp`.
 
 ## You stay in control
 
@@ -83,11 +97,10 @@ plugin downloads no browser. Sign in to EA in the Web App yourself. Claude then 
 
 | Computer | Status |
 |---|---|
-| Mac | Works. The plugin works in its own window "futmcp". |
-| Windows | We did not test it yet. The plugin does not open a separate Web App window there: the skills use the built-in browser of your Claude app. |
+| Mac | Works with Claude in Chrome or the built-in browser of your Claude app, or with the optional plugin `futmcp-browser`. |
+| Windows | We did not test it yet. The skills use the built-in browser of your Claude app. The plugin `futmcp-browser` is for macOS only. |
 
-In Claude Code, the skills also use the built-in browser of your Claude app. [BROWSER.md](BROWSER.md) says how to check
-the browser server file.
+In Claude Code, the skills use Claude in Chrome (`claude --chrome`), or the optional plugin `futmcp-browser` on a Mac.
 
 ## Install in Claude Code
 

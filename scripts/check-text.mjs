@@ -87,7 +87,8 @@ export const BINARY_ALLOWED = new Map([
   ['plugin/.claude-plugin/icon.png', 'png'],
   ['plugin/assets/icon.png', 'png'],
   ['plugin/browser/futmcp-browser', 'macho'],
-  ['plugin/futmcp-browser.mcpb', 'mcpb'],
+  ['browser-plugin/.claude-plugin/icon.png', 'png'],
+  ['browser-plugin/futmcp-browser.mcpb', 'mcpb'],
   ['assets/app.icns', 'icns'],
 ]);
 
