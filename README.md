@@ -5,47 +5,55 @@
 An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
 
 A plugin for Claude. It solves Squad Building Challenges from your own club at the lowest coin
-cost, fills the squad, and buys only the cards you still need. It works in your own browser.
+cost, fills the squad, and buys only the cards you still need. It works in the Web App window on
+your computer.
 You see every step on the Web App screen.
 
 Free. Unofficial. Not affiliated with Electronic Arts.
 
-## Install
+## What it can do
 
-Claude Code:
+- Gives a short plan of what to do in your club today.
+- Tells you which SBCs are worth doing in your club, and solves one from your own cards at the lowest coin cost.
+- Fills the squad in the Web App and buys only the cards you still need.
+- Helps with packs, rewards and the cards you can sell.
+- Tells you what is new from EA and what ends soon, and looks up card prices.
 
-    /plugin marketplace add futmcp/claude-plugin
-    /plugin install futmcp@futmcp
+## Install in Claude Desktop
 
-Claude Desktop (Cowork): Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`.
-Then connect the futmcp connector.
+You need the Claude desktop app on a computer, and an EA account that can use the EA SPORTS FC Ultimate Team Web App
+(the version of Ultimate Team that runs in a web browser). You sign in to the Web App with your own EA account.
+A plugin is an add-on that gives Claude new abilities. Claude adds plugins from a marketplace: a list of plugins at an
+address. The futmcp marketplace is `futmcp/claude-plugin`, a repository: a public folder of code on GitHub.
 
-Then ask: "What do I do in my club today?"
+1. Open the Claude desktop app. In the sidebar, click **Customize**.
+2. Click **Plugins**.
+3. Click **Add**, then **Add marketplace**, then choose **GitHub repo**.
+4. Paste this address into the field and confirm it:
 
-You need Claude and the EA SPORTS FC Ultimate Team Web App. You sign in to the Web App with your own EA
-account. In Claude Desktop on a Mac, the plugin works in its own window "futmcp": it downloads the futmcp
-browser (Chromium, about 180 MB) once, on first use. No Chrome is needed. On Windows and in Claude Code, the
-skills use the built-in browser of your Claude app. [BROWSER.md](BROWSER.md) says how to check the browser
-server file.
+   ```
+   futmcp/claude-plugin
+   ```
 
-## What it does
+5. Next to the plugin futmcp, click **Install**. Claude tells you that the plugin can run code on your computer:
+   this is the part that opens the futmcp window for the Web App.
+6. On the page of the plugin, open the tab **Connectors**. A connector is the link that lets Claude read live card
+   prices from futmcp.com. Find **futmcp** and connect it. It needs no sign-in and no key.
 
-| Skill | Use it to |
-|---|---|
-| `club-assistant` | get a short plan of what to do in your club today, then run each step with your yes |
-| `sbc` | solve an SBC at the lowest coin cost (squad SBCs and one-click SBCs with a points target), fill the squad, submit after your yes |
-| `sbc-advice` | find which SBCs are worth doing now for your club, which new SBCs are worth it, a daily round of free SBCs |
-| `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
-| `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
-| `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
-| `club-value` | see what your club is worth and get a cleanup plan |
-| `web-app` | connect the Web App, find out why it does not work, get a session report |
-| `card-prices` | look up card prices, versions, sales and price history (no Web App) |
-| `ea-news` | see what is new from EA: new SBCs and promos, what is live now, and what ends within 48 hours (no Web App) |
+Full guide: https://futmcp.com/claude
 
-Start with "What do I do in my club today?". The `club-assistant` skill first gives what is new from
-EA and what ends soon, from futmcp.com, before the Web App is open. Then it reads your club once, shows
-at most five actions in order, and hands each one to the skill that does it.
+## Your first question
+
+Start a new chat in Claude and ask:
+
+```
+What is worth doing in my club today?
+```
+
+Claude first tells you what is new from EA. If Claude asks if it can use a futmcp tool (an action of the plugin), allow
+it. The plugin downloads the futmcp browser (Chromium, about 180 MB) once, on first use: a browser of its own for the
+Web App. No Chrome is needed. Then a window named "futmcp" opens with the EA FC Web App in it. Sign in to EA in that
+window yourself. Claude then shows the plan of the day in the chat.
 
 ## You stay in control
 
@@ -67,8 +75,49 @@ at most five actions in order, and hands each one to the skill that does it.
   to SBC storage is allowed. The list holds only item ids; it stays in the tab's `sessionStorage`
   until you close the tab, and the list itself is not sent to any server.
 - You sign in yourself. The plugin never types a password or a code, and never solves a captcha.
-- The page code reads your club in your browser tab. What goes to futmcp.com, and what its logs
-  keep, is in [Data and privacy](#data-and-privacy).
+- The page code reads your club in the Web App window on your computer. What goes to futmcp.com,
+  and what its logs keep, is in [Data and privacy](#data-and-privacy).
+
+## Platforms
+
+| Computer | Status |
+|---|---|
+| Mac | Works. The plugin works in its own window "futmcp". |
+| Windows | We did not test it yet. The plugin does not open a futmcp window there: the skills use the built-in browser of your Claude app. |
+
+In Claude Code, the skills also use the built-in browser of your Claude app. [BROWSER.md](BROWSER.md) says how to check
+the browser server file.
+
+## Install in Claude Code
+
+Claude Code is the version of Claude that runs in Terminal, the app on a Mac where you type commands. Run these two
+commands in Claude Code:
+
+```
+/plugin marketplace add futmcp/claude-plugin
+/plugin install futmcp@futmcp
+```
+
+Then ask: "What is worth doing in my club today?"
+
+## Skills
+
+| Skill | Use it to |
+|---|---|
+| `club-assistant` | get a short plan of what to do in your club today, then run each step with your yes |
+| `sbc` | solve an SBC at the lowest coin cost (squad SBCs and one-click SBCs with a points target), fill the squad, submit after your yes |
+| `sbc-advice` | find which SBCs are worth doing now for your club, which new SBCs are worth it, a daily round of free SBCs |
+| `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
+| `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
+| `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
+| `club-value` | see what your club is worth and get a cleanup plan |
+| `web-app` | connect the Web App, find out why it does not work, get a session report |
+| `card-prices` | look up card prices, versions, sales and price history (no Web App) |
+| `ea-news` | see what is new from EA: new SBCs and promos, what is live now, and what ends within 48 hours (no Web App) |
+
+Start with "What is worth doing in my club today?". The `club-assistant` skill first gives what is new from
+EA and what ends soon, from futmcp.com, before the Web App is open. Then it reads your club once, shows
+at most five actions in order, and hands each one to the skill that does it.
 
 ## What runs in your browser and how to check it
 
