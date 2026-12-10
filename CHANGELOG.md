@@ -3,6 +3,24 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.5.0] - 2026-12-10
+
+### Changed
+- One question for one SBC. The question names every card that goes, the cards rated 85+ and the
+  expensive tradeable cards on their own lines, the cards to buy and the reward. Your yes covers the
+  whole SBC: the buys, those cards and the submit after the buys. No separate questions about 85+
+  cards, and no second "Submit?" after the buys.
+- One-click SBCs: the option you pick names its 85+ and expensive cards and covers them.
+- The daily round can hold SBCs with 85+ or expensive cards when its question names them.
+- Cards rated 85+ that the solver holds back: the plugin says so in one line and does not ask about
+  them. It uses them when you ask, or when no squad exists without them.
+
+### Added
+- A budget, only when you name it, for example "spend up to 30 000 coins, cards up to 87, submit by
+  yourself". SBCs that fit it are solved, bought and submitted without a question. Each step still
+  shows in the Web App and in the chat. The budget ends after 3 hours, when you say stop, or when its
+  coins are spent. Raises, sales, packs and buy requests still ask.
+
 ## [0.4.0] - 2026-12-09
 
 ### Changed

@@ -16,14 +16,14 @@ A one-click challenge takes club and SBC storage cards for their Item Score unti
    Options the user can name: `excludeDefIds` (players, club and market), `include: [itemId]` (cards that must be in),
    `useProtected: [itemId]` (only those held cards). With `budget.maxCoins`, an option above it is not offered;
    `inBudget` is the best set within it.
-3. Ask with the choice tool: the question states each option's facts, for example "1: exchange 12 cards (1 rated
-   80+), 1 submit, loss 270, no buys. 2: exchange 14 cards, no 80+, 1 submit, buy 5 cards for up to 2 400. Which?";
-   options "Option 1", "Option 2", "Nothing". This one pick is the yes for the whole plan (the start too).
-4. Before the exchange, ask separate questions when `extraYes.rated85` or `extraYes.valuable` is not empty, as for a
-   submit (`reference/submit.md`). Pass his words as `allow85` and `allowValuable`.
+3. Ask with the choice tool: the question states each option's facts and names its `extraYes` cards, for example
+   "1: exchange 12 cards (85+: Laporte 85), 1 submit, loss 270, no buys. 2: exchange 14 cards, no 80+, buy 5 for up
+   to 2 400. Which?"; options "Option 1", "Option 2", "Nothing". This pick is the yes for the whole plan.
+4. No separate question about 85+ or valuable cards: the quote names them. If `oneClickSubmit` refuses for one, ask
+   once with it named and pass his words as `allow85` / `allowValuable`. Under a budget: `budget: true`.
 5. An option with `buys` > 0: buy first, as `reference/oneclickbuy.md` says.
 6. Then (at once when nothing is bought) call `oneClickSubmit(setId, challengeId, { planToken, confirmation: '<question →
-   his pick>', allow85?, allowValuable? })`. It reads the club again and refuses when a card moved, joined the active
+   his pick>' })`. It reads the club again and refuses when a card moved, joined the active
    squad or changed its score. The check before each batch uses that one read (a window of seconds). It starts a
    challenge that is not started, opens its one-click screen (requirements, target, reward) and, before each batch
    of 30, selects exactly that batch there with its scores and total; a progress line shows "Batch 2/3 · 3 410 /

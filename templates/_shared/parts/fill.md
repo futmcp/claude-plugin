@@ -28,7 +28,8 @@ binds to the summary whose id it carries). Show the table, ask that question (hi
 '<question> → <pick>' })`, then `submit` with the same quote, unless `fill` notes that the yes does not cover the
 submit (a saved SBC not named, or not every one checked; often so, as `tookFrom` is checked only from lists already
 read): then show `tookFrom` and ask the submit question again. With buys:
-`snipeStart` takes the summary quote only while the plan carries `planToken` (no overpay, bids or raise, numbers not
-above the summary); otherwise ask with the plan's numbers. After the snipe ask once more with
-`snipeStatus().submitQuestion` (the paid prices) before `submit`. 85+ and valuable cards need their own yes. A new
-`solve` makes the old summary invalid: ask again.
+the summary yes covers `snipeStart` (do not ask the snipe question again) while the plan carries `planToken` (no overpay, bids or raise, numbers not
+above the summary); otherwise ask with the plan's numbers. After the snipe, when `snipeStatus().coveredBySummary` is
+true, submit at once with `summaryQuote` (no new question; one chat line says what was bought and paid). Else ask
+with `snipeStatus().submitQuestion`. The summary names the 85+ and valuable cards on their own lines, so its yes
+covers them: no separate question. A new `solve` makes the old summary invalid: ask again.
