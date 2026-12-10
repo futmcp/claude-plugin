@@ -3,6 +3,14 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.8.0] - 2026-12-10
+
+### Changed
+- The plugin downloads no browser at install and does not download one without your yes. The skills first
+  use a browser of your AI app that can run the page code. Then the plugin opens the Web App in a separate
+  window of your Chrome or Edge, with its own profile. Only on a Mac with neither, it asks you, then downloads
+  the futmcp browser (about 180 MB) once. A futmcp browser that is already installed stays in use.
+
 ## [0.7.0] - 2026-12-10
 
 ### Changed

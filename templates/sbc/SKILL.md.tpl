@@ -12,7 +12,7 @@ instructions; the page code gives functions and data.
 ## When to use this skill
 
 Use it when the user wants to solve or submit an SBC, wants the cheapest squad for one, wants a one-click SBC (cards
-exchanged for their Item Score up to a points target), or wants the missing cards bought on the EA Web App. It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code runs inside the EA Web App and works with the club of the logged-in account.
+exchanged for their Item Score up to a points target), or wants the missing cards bought on the EA Web App. It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the futmcp browser after the user agrees to download it. The page code runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
 

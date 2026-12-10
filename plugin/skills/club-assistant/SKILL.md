@@ -14,7 +14,7 @@ skill holds the instructions; the page code gives functions and data.
 Use it when the user asks what to do in his club today, asks for help with his club, or makes
 any general request about EA FC Ultimate Team. It opens a session: it reads the club once, shows a short plan, and
 hands each step to the skill that does it. The plan is advice: this skill never buys, submits, sells or opens a pack.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the futmcp browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
@@ -224,18 +224,18 @@ this skill does not grant.
 
 ## Start
 
-1. If the tool `open` of futmcp-browser is available, call it: it opens the Web App in the futmcp window. Otherwise (Claude without it, for example on Windows), open `https://www.ea.com/ea-sports-fc/ultimate-team/web-app/` in the built-in browser. Never use ChatGPT's own browser: it cannot run the page code.
-   Then set the page to a 1440x900 viewport (the `resize` tool of futmcp-browser; in the built-in browser, its own viewport setting), once. Set it again only when
+1. Open `https://www.ea.com/ea-sports-fc/ultimate-team/web-app/` in the first browser that works, in this order: in Claude, Claude in Chrome (the Chrome extension, when it is connected and may open ea.com; open a new tab there), then the built-in browser of Claude; then the tool `open` of futmcp-browser (a separate window of the user's own Chrome or Edge, with its own profile; when neither is on the Mac, it offers the futmcp browser). Go to the next item when a browser is not there, is not connected, or has no permission for ea.com. Do not ask the user which browser to use. Keep the same browser for the whole session. Never use ChatGPT's own browser: it cannot run the page code.
+   When `open` answers `{ needsDownload: true, sizeMb }`, ask once: "There is no Chrome or Edge on this Mac. Download the futmcp browser (about 180 MB, only once)?" If the user says yes, call `open` with `download: true`. If the user says no, stop and say: "Without a browser the plugin cannot open the Web App. Ask again when you want the download." If the user already said yes in this conversation, call `open` with `download: true` and do not ask again.
+   Then set the page to a 1440x900 viewport (the `resize` tool of futmcp-browser; in another browser, its own window or viewport setting), once. Set it again only when
    the Web App shows its "Resize Window" screen, never before each step. Do not wait for the login: the page code
    loads on the login screen too.
    When `open` answers `{ downloading: true, percent }`, say once: "Downloading the futmcp browser (about 180 MB, only once)…". Wait about 20 seconds and call `open` again. Say the percent again only when it rose by 20 points or more since you last said it. After about 30 calls without `ok`, stop and say: "The futmcp browser did not download. Check the internet connection, then ask again."
    When `open` answers `{ error: 'futmcp-download-failed' }`, `{ error: 'futmcp-download-checksum' }`, `{ error: 'futmcp-install-timeout' }` or `{ error: 'futmcp-install-stuck' }`, stop and say: "The futmcp browser did not download. Check the internet connection, then ask again."
    When `open` answers `{ error: 'futmcp-install-failed' }`, stop and say: "The futmcp browser did not install. Make sure that the Mac has about 1 GB of free disk space, then ask again."
-   When `open` answers `{ error: 'futmcp-url-not-allowed' }`, stop and say: "The futmcp browser opens only EA and futmcp pages."
-   When `open` answers `{ error: 'futmcp-unsupported-cpu' }`, stop and say: "The futmcp browser needs a Mac with Apple Silicon or Intel."
-   When `open` answers `{ error: 'futmcp-window-not-controlled' }`, stop and say: "Quit the futmcp window (Cmd-Q), then ask again."
+   When `open` answers `{ error: 'futmcp-url-not-allowed' }`, stop and say: "The futmcp browser opens only EA and futmcp pages." When `open` answers `{ error: 'futmcp-unsupported-cpu' }`, stop and say: "The futmcp browser needs a Mac with Apple Silicon or Intel."
+   When `open` answers `{ error: 'futmcp-window-not-controlled' }`, stop and say: "Quit the Web App window that futmcp opened before (Cmd-Q in that window), then ask again."
    When `open` answers any other `error`, stop and tell the user the code.
-2. Run the bootstrap below in the page with "run JavaScript" (the `run_js` tool of futmcp-browser; in the built-in browser, its own JavaScript tool). When it answers `kept`, the tab still runs an older
+2. Run the bootstrap below in the page with "run JavaScript" (the `run_js` tool of futmcp-browser; in another browser, its own JavaScript tool). When it answers `kept`, the tab still runs an older
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
@@ -354,7 +354,7 @@ A page keeps the FIRST version it loaded. When the signed update names another v
 
 ## Window and screen
 
-The skill sets a 1440x900 viewport ONCE (the `resize` tool of futmcp-browser, or the viewport setting of the built-in browser). Set it again only when the Web App shows "Resize Window"
+The skill sets a 1440x900 viewport ONCE (the `resize` tool of futmcp-browser, or the window or viewport setting of another browser). Set it again only when the Web App shows "Resize Window"
 (`status().screen.resizeScreen`, or `{ error, resizeScreen: true }`), then call again ONCE; same answer: stop and tell
 the user.
 

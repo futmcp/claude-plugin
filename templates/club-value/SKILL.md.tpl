@@ -13,7 +13,7 @@ skill holds the instructions; the page code gives functions and data.
 
 Use it when the user asks what their club is worth, which cards they have, or how to clean up the club. Reading the club
 changes nothing; each cleanup step needs its own yes.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: the futmcp browser (tools `open`, `resize`, `run_js`, `screenshot`), or the built-in browser in Claude when it has no futmcp browser. The page code
+It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the futmcp browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task

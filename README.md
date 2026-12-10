@@ -36,7 +36,7 @@ address. The futmcp marketplace is `futmcp/claude-plugin`, a repository: a publi
    ```
 
 5. Next to the plugin futmcp, click **Install**. Claude tells you that the plugin can run code on your computer:
-   this is the part that opens the futmcp window for the Web App.
+   this is the part that opens a separate Web App window when Claude has no browser for it.
 6. On the page of the plugin, open the tab **Connectors**. A connector is the link that lets Claude read live card
    prices from futmcp.com. Find **futmcp** and connect it. It needs no sign-in and no key.
 
@@ -51,9 +51,10 @@ What is worth doing in my club today?
 ```
 
 Claude first tells you what is new from EA. If Claude asks if it can use a futmcp tool (an action of the plugin), allow
-it. The plugin downloads the futmcp browser (Chromium, about 180 MB) once, on first use: a browser of its own for the
-Web App. No Chrome is needed. Then a window named "futmcp" opens with the EA FC Web App in it. Sign in to EA in that
-window yourself. Claude then shows the plan of the day in the chat.
+it. The skills first use Claude in Chrome or the built-in browser of your Claude app. If neither works on a Mac, the
+plugin opens the Web App in a separate window of your Chrome or Edge, with its own profile. If the Mac has no Chrome or
+Edge, the plugin asks you first, then downloads the futmcp browser (Chromium, about 180 MB) once. The install of the
+plugin downloads no browser. Sign in to EA in the Web App yourself. Claude then shows the plan of the day in the chat.
 
 ## You stay in control
 
@@ -83,7 +84,7 @@ window yourself. Claude then shows the plan of the day in the chat.
 | Computer | Status |
 |---|---|
 | Mac | Works. The plugin works in its own window "futmcp". |
-| Windows | We did not test it yet. The plugin does not open a futmcp window there: the skills use the built-in browser of your Claude app. |
+| Windows | We did not test it yet. The plugin does not open a separate Web App window there: the skills use the built-in browser of your Claude app. |
 
 In Claude Code, the skills also use the built-in browser of your Claude app. [BROWSER.md](BROWSER.md) says how to check
 the browser server file.
