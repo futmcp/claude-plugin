@@ -8,8 +8,9 @@ profile stays untouched. If the Mac has neither Chrome nor Edge, it asks you fir
 futmcp browser (Chromium, about 180 MB) once. On Windows it downloads no browser: install Edge or Chrome.
 
 On Windows, Claude does not start this plugin. Add it to the Claude desktop app as an extension instead: download
-[futmcp-browser.mcpb](https://github.com/futmcp/claude-plugin/raw/main/browser-plugin/futmcp-browser.mcpb), then in Claude open Settings → Desktop app →
-Extensions → Advanced settings → Install extension, select the file and click Install.
+[futmcp-browser.mcpb](https://github.com/futmcp/claude-plugin/raw/main/browser-plugin/futmcp-browser.mcpb), then in Claude open Settings (Ctrl and ,) → Desktop app, scroll down
+to Extensions and click Manage → Advanced settings → Install extension. Select the file, click Preview, then Install
+(Update if it is already there). When Claude asks to use a tool of futmcp browser, click Always allow.
 
 It is a local program: Claude tells you at install that the plugin runs code on your computer. Its source is in
 https://github.com/futmcp/browser. `BROWSER.md` in the root of `futmcp/claude-plugin` gives the sha256 of the file and

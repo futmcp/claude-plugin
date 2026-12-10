@@ -70,9 +70,11 @@ on a Mac or on Windows (x64): no Claude in Chrome and no built-in browser.
 On Windows, Claude does not start `futmcp-browser` as a plugin. Add it to the Claude desktop app as an extension:
 
 1. Download [futmcp-browser.mcpb](https://github.com/futmcp/claude-plugin/raw/main/browser-plugin/futmcp-browser.mcpb).
-2. In Claude, open **Settings**, then **Desktop app**, then **Extensions**.
-3. Click **Advanced settings**, then **Install extension**, and select the file `futmcp-browser.mcpb`.
-4. Click **Install**.
+2. In Claude, open **Settings**: press **Ctrl** and **,** together, or click your name at the bottom left, then **Settings**.
+3. Click **Desktop app**. Scroll down to **Extensions** and click **Manage**.
+4. Click **Advanced settings**, then **Install extension**. Select the file `futmcp-browser.mcpb` and click **Preview**.
+5. Click **Install**. If the extension is already there, the button is **Update**.
+6. When Claude asks to use a tool of futmcp browser, click **Always allow**.
 
 To install it in Claude Desktop, open **Customize**, then **Plugins**, then the futmcp marketplace. Next to the plugin
 futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-browser@futmcp`.
