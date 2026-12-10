@@ -1,6 +1,6 @@
 ---
 name: buy-cards
-description: Buy EA FC Ultimate Team players on the transfer market in the EA Web App at the user's max price: the cards the user names, or the cards an SBC still needs. Buy Now in a row, bids on cheap lots, a live price check first. Use when the user asks to buy a player or cards, to snipe a card, or to bid on cards.
+description: Buy EA FC Ultimate Team players on the transfer market in the EA Web App at the user's max price: the cards the user names, or the cards an SBC still needs. Buy Now in a row, bids on cheap lots, prices from futmcp. Use when the user asks to buy a player or cards, to snipe a card, or to bid on cards.
 ---
 
 # Buy cards on the EA FC transfer market
@@ -23,8 +23,8 @@ runs inside the EA Web App and works with the club of the logged-in account.
    section below says. Never ask about the price: the plugin sets it. For the cards an SBC still needs, the plan is
    `snipePlan` of that SBC, as the "Buy the missing cards" section below says.
 3. Make the plan: `snipeRequestPlan` (or `snipePlan`). A plan with `filters` follows `reference/filter.md`; the max
-   prices step up by themselves (`reference/steps.md`); bids only when he asks for them (`reference/bid.md`); a live
-   price check before the plan only on his request (`reference/live.md`).
+   prices step up by themselves (`reference/steps.md`); bids only when he asks for them (`reference/bid.md`); the plan
+   uses futmcp prices, and only the run itself searches the market (`reference/live.md`).
 4. Ask ONE question with the choice tool that states the plan's facts. Without his pick, buy nothing.
 5. Start it with `snipeStart({ ...plan, confirmation })` at once after the pick.
 6. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll, one short line in plain words:

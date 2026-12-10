@@ -1,14 +1,15 @@
-## Live lot price before a buy plan
+## Market searches and prices
 
-By default `solve` checks the live price of each card to buy before you ask the user: one market search per card,
-at most 6 per `solve` (it only looks). Each `market.buy[]` (one-click: each row to buy) has `lowestSeen` (null: no lot)
-and `lotsSeen`. A card with no lot or a lowest lot above its max after steps is not proposed: the same answer then
-carries a fallback without it (`market.replaced`, a note), unless buying it at the lowest lot is still cheaper; then
-`market.raiseToLowest` lists it with `altCost`. Ask the user with those numbers; on his yes run
-`snipePlan(setId, challengeId, { raiseToLowest: true })` (the max of that card is its lowest lot) and start it with
-his words in `confirmation`. Cards over the 6 searches keep the futmcp price, and a note says so.
+Every search of the EA transfer market is a request to EA from the user's account. Many searches make EA limit
+the account (426 or 429). The plugin searches the market only inside a buy the user approved.
 
-Only when the user asks for no market search: `solve(setId, challengeId, { liveCheck: false })`. Then prices are
-futmcp prices, `lowestSeen` and `lotsSeen` are null, and a note says so. The snipe of an approved plan still checks
-live lots itself: it buys only within the max prices, and a live price above a max stops it and asks for a raise
-(`reference/raise.md`).
+- `solve` and the one-click plans never search the market. The prices of cards to buy are futmcp prices, and every
+  `solve` answer has `marketSearches: 0`. An older `liveCheck` option does nothing.
+- The snipe of an approved plan checks the live lots itself. It buys only within the max prices, and steps them
+  up by itself as the plan says (`reference/steps.md`). When a card has no lot at its max, it drops that card and
+  tells you. Then offer the user two choices: raise that max (`reference/raise.md`), or a new plan without the
+  card: `solve(setId, challengeId, { excludeDefIds: [<defId>] })`. That new `solve` makes no market search.
+- When the user asks what a card costs on the market now, use the futmcp tools (`get_trades` for the live lots,
+  `get_sales` for the last sales). They make no EA call. Never search the EA market for that.
+- `sessionReport().marketSearches` counts the market searches since the page code loaded (snipes and bids). Give
+  it in the session report, apart from the buys.

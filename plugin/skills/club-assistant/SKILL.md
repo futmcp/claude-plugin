@@ -183,7 +183,7 @@ this skill does not grant.
   Selection, Confirm Submission).
 - Never type passwords, codes or card data, and never type anything on the EA sign-in page.
 - Buy, sell or quick-sell only after the user said yes to the plan you showed him (the cards, the prices, the limits).
-  Without that yes, do not buy, sell or quick-sell.
+  Without that yes, do not buy, sell or quick-sell. Never search the EA transfer market unless it is part of a buy the user approved: prices come from futmcp.
 - Open packs only when the user asks for it.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
@@ -238,9 +238,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 7. If the answer is undefined
-   or its `level` is below 7, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 7, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 8. If the answer is undefined
+   or its `level` is below 8, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 8, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('club-assistant')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -421,7 +421,7 @@ sentence says. The plugin path of futmcp is free and has an hourly limit per net
 All calls to EA go through one queue in the page: one call at a time, a random pause of 0.5 to 1.2 s between calls,
 and at most 30 calls in any 60 s, like a person in the Web App. A long call is slow on purpose: do not call again.
 After EA answers 426 or 429, the page keeps an "EA limits" mode for 5 minutes (a new 426 or 429 extends it): it skips
-the optional reads (set-list scans, `costOverview` estimates, live price checks in `solve`) and spaces the other
+the optional reads (set-list scans, `costOverview` estimates) and spaces the other
 calls 3 to 6 s apart. Each answer then has `eaThrottled: { until, inS, status }` and a line in `notes`: tell the user that EA limits the account and that the plugin slows down to protect it. Do not
 start new overviews or many calls before `until`. When EA answers
 "too many requests" or a server error (429, 426, 512, 521, 5xx), the page waits (5 s, 10 s, 20 s, up to 60 s) and

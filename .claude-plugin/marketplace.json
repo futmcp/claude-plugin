@@ -4,12 +4,14 @@
   "owner": { "name": "futmcp", "url": "https://futmcp.com" },
   "plugins": [{
     "name": "futmcp",
+    "displayName": "futmcp · FC Club Assistant FUT",
     "source": "./plugin",
     "description": "An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
     "category": "gaming",
     "tags": ["ea-fc", "ultimate-team", "fut", "sbc", "sbc-solver"]
   }, {
     "name": "futmcp-browser",
+    "displayName": "futmcp · Web App window",
     "source": "./browser-plugin",
     "description": "Optional add-on to the futmcp plugin on macOS and Windows: opens the EA FC Web App in a separate window of your Chrome or Edge when Claude has no browser for it. Runs a local program.",
     "category": "gaming",

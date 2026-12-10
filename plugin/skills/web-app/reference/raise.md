@@ -17,11 +17,12 @@ Overpay in the plan:
    `confirmation` an overpay plan is refused; `snipeStart` never accepts a price above the plan.
 
 When a card is dropped: after its steps (`reference/steps.md`) and 12 more searches with no lot at or under its max,
-the snipe drops the card (`snipeStatus().dropped`, with `max`, `lowestSeen`, `stepsUsed`)
-and goes on for the other cards. When no card is left to search, it stops with `no_listings`. Tell the user each
-dropped card, its max and the lowest price seen. `lowestSeen` comes from a search without the max filter (one in
-every six searches of a card; it only looks and never buys): the cheapest lot the page saw; null: none seen. Then offer a raise with one number, for example:
-"Azizi: max 4 700 after its steps, lowest seen 5 000. Raise it to 5 000?"
+the snipe drops the card (`snipeStatus().dropped`) and goes on; with no card left
+it stops with `no_listings`. Tell the user each dropped card, its max and the lowest price seen (`lowestSeen`: one
+search in six has no max filter; it only looks and never buys; null: none seen). Offer a raise with one number, or
+a new plan without the card: "Azizi: max 4 700 after its steps, lowest seen 5 000. Raise to 5 000, or plan without
+Azizi?" That plan: `solve(setId, challengeId, { excludeDefIds: [<defId>] })` after the stop (futmcp prices, no
+market search, a new yes).
 
 `snipeRaise`: only after the user said yes to that exact number, run
 `snipeRaise(defId, newMax, { confirmation: '<his words>' })`. The new max must be on the EA price step, at most

@@ -3,6 +3,24 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.12.0] - 2026-12-10
+
+### Changed
+- `solve` never searches the EA transfer market. Plans use futmcp prices, also for one-click SBCs. Only a buy that
+  you approved checks the live lots. The live price check of `solve` is removed. Fewer requests to EA from your
+  account lower the risk that EA limits it.
+- When a card is not on the market at its max price, the assistant offers to raise that max or to make a new plan
+  without the card.
+- A second `solve` reuses the club read of the first one until the plugin changes something in EA.
+- The plugins have new names: "futmcp · FC Club Assistant FUT" and "futmcp · Web App window".
+
+### Added
+- `marketSearches` in the `solve` and `snipeStatus()` answers and in `sessionReport()`: the number of EA transfer
+  market searches.
+
+### Fixed
+- The futmcp browser window keeps the futmcp title and icon after a fresh start, a reload or the EA sign-in.
+
 ## [0.11.2] - 2026-12-10
 
 ### Fixed
