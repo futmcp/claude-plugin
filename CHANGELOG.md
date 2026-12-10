@@ -3,6 +3,13 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.11.2] - 2026-12-10
+
+### Fixed
+- A click on the futmcp icon in the Dock no longer opens a second, empty window of the futmcp browser.
+  It brings the Web App window to the front, and restores it if it is minimized. This works while your
+  AI app runs the futmcp-browser server.
+
 ## [0.11.1] - 2026-12-10
 
 ### Fixed
