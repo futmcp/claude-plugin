@@ -3,6 +3,12 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.9.0] - 2026-12-10
+
+### Changed
+- The plugin closes the Web App reward window after an SBC; status() names any other open window, which you answer.
+- Packs open without the animation, and the Web App shows the new coins and the unassigned cards.
+
 ## [0.8.0] - 2026-12-10
 
 ### Changed

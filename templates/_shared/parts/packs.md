@@ -13,7 +13,7 @@ another step. The plugin opens only the user's own packs (Store, My Packs) and n
 3. After his pick, run `await window.futmcpSbc.openPacks({ packIds: [20195, 20195], confirmation: '<his words, or
    question → his pick>' })`, each id once per pack. Prefer `packIds` from `myPacks()` over `all: true`. When the same id
    is in My Packs both tradeable and untradeable, pass `{ packId, tradeable }` for the kind he chose. At most 3
-   packs per call. It opens them one by one via the EA queue, each with the pack animation.
+   packs per call. It opens them one by one via the EA queue.
 4. EA opens no pack while items remain in the unassigned pile. If the call says so, ask the user to sort them in the
    Web App first.
 5. Each card goes where the Web App would put it: a new card to the club, a tradeable duplicate to the transfer list

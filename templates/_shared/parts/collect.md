@@ -10,7 +10,7 @@ XP, a pack, an Evolutions slot token) are redeemed. The question names each with
    and "Not now".
 3. After "Claim all": `collectAll({ confirmation: '<question> → Claim all' })`. It claims each ready group like
    the Web App's Claim All, moves the unassigned cards (new ones to the club, duplicates to SBC storage), and opens
-   packs one by one with the pack animation, as many as fit in the call; cosmetic duplicates are quick sold first. While it answers `more: true`, call it
+   packs one by one, as many as fit in the call; cosmetic duplicates are quick sold first. While it answers `more: true`, call it
    again with the same confirmation; never with other words.
 4. Report `claimed`, `moved`, `redeemed`, `quickSold`, `opened` (each pack and its best card), `stopped` and every note, then judge the
    pack cards for SBCs (`reference/packvalue.md`). A refused claim or a stop is not retried: say it and stop.
