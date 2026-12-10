@@ -22,7 +22,7 @@ When the user asks to find or buy a player or "any N cards like …" (no SBC nee
    accepted (`maxPrice`, `count`, `totalLimit`, `minutes`). A plan lives 10 minutes and starts once; after that,
    plan and ask again. Up to 10 plans live at once (one per card): for several players, plan each, ask one
    question that lists every plan, then start them one after the other.
-6. Poll `snipeStatus()` as `reference/snipe.md` says. It has `kind: 'request'`, `criteria` and `placed`: each card and
+6. Wait with `snipeWait()` as `reference/snipe.md` says. It has `kind: 'request'`, `criteria` and `placed`: each card and
    `where` it went: `club`; `transfer` (a duplicate of a club card goes to the transfer list, never to the club);
    `unassigned` or `won` (a duplicate stayed there: the transfer list is full); `not_in_club` (EA answered the move
    with a club duplicate or a swap: the run stopped; he checks the club). Tell him where each card went.

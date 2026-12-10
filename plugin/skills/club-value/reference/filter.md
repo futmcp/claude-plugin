@@ -18,7 +18,7 @@ player-rating rule the plan is not checked by EA (`plan.uncheckedReason`): ask a
    lots: up to 200–250), total up to 2 350, 5 min?" with "Buy" (add "not checked by EA" when `uncheckedReason` is set; then
    `acceptUnchecked: true` and `confirmation: '<question → his pick>'`), "Lower" and "Cancel". He may lower a
    slot's `maxPrice` (it caps every place), the `totalLimit` or the `minutes`; `count` stays.
-3. `snipeStart({ ...plan, confirmation: '<question → his pick>' })`, then poll `snipeStatus()` as in `reference/snipe.md`. Report `filters[]` (`left` of `count`,
+3. `snipeStart({ ...plan, confirmation: '<question → his pick>' })`, then wait with `snipeWait()` as in `reference/snipe.md`. Report `filters[]` (`left` of `count`,
    `misses`) and `spent`: `lostToOthers` (lots another buyer took first), `emptySearches` (no lot bought).
 4. `suggestion: 'byPlayer'` (a slot with a rating range): its lowest price is from one random page, so offer no
    raise: say `suggestionText` and offer to buy named players (`reference/request.md`).

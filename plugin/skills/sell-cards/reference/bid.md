@@ -19,7 +19,7 @@ Bid mode is the user's choice for one plan; never start it on your own. Offer it
    `maxParallel` at once. `totalLimit` counts coins spent plus coins locked in live bids. It reads few market pages
    (`searches`, at most `bid.searchCap`) and follows its bids in the watch list; an outbid lot gets one re-bid within
    the max. Won cards go to the club; at the end they go into the challenge with one save; it never bids on a card the club has or a player twice.
-4. Poll `snipeStatus()` as for a snipe. Report `bought` (won) and `spent`, `bids.locked` (coins held in live bids),
+4. Wait with `snipeWait()` as for a snipe. Report `bought` (won) and `spent`, `bids.locked` (coins held in live bids),
    `bids.live` (card, bid, `endsInS`), `bids.won`, `bids.lost` (outbid), `bids.refused` (EA said the lot was gone or
    not allowed), `searches` and the stop (`search_cap`: the run used its searches).
 5. `snipeStop()` places no new bid or re-bid, but the run keeps following its live bids (`bids.following`,

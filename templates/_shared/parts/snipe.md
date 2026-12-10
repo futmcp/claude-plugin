@@ -20,7 +20,8 @@ Only when the market answer is better and the user wants it:
    `plan.acceptUnverified = true`. Never set either flag without that pick; `snipeStart` refuses the plan.
 3. `await window.futmcpSbc.snipeStart({ ...plan, confirmation: '<question → his pick>' })` (refused without it). It
    runs in the background; the market stays on screen and each bought card goes to the club.
-4. Every 20 to 30 seconds run `snipeStatus()` until `running` is false. At each poll, one short line in plain words:
+4. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll,
+   one short line in plain words:
    the cards bought, the coins spent, what is left; at the end the stop reason (`stop`, `detail`). The new journal
    entries (`journal(previousLastT).entries`) only in detail mode, as "Narration" says.
 5. `snipeStatus().uncertain` set: a card may have been bought. He checks his coins and the unassigned pile; ask with
@@ -28,7 +29,7 @@ Only when the market answer is better and the user wants it:
    `snipeAcknowledge({ confirmation: '<question → his pick>' })`. A new snipe is refused before that.
 6. If the stop reason is a captcha, the user solves it in the Web App. Never try to get around it. If it is
    `rate_limited` (also on a move or the save), the snipe already waited up to three times in all.
-   Tell the user; start a new snipe only when he asks, not before `retryInS` seconds.
+   Tell the user; start a new snipe only when he asks, after `retryInS` seconds.
    If a card is in `snipeStatus().dropped` or the stop reason is `no_listings`, nobody sold that card at its max
    after its steps: follow `reference/raise.md`.
 7. `snipeStop()` stops a snipe when the user asks. It waits for the EA call in flight, then returns

@@ -79,12 +79,13 @@ export function checkText(path, text, rules = RULES) {
 
 /**
  * The only binary files a public repository may hold, by exact path, each with the format it must have. An absent
- * file is fine. `png`: the plugin icon. `macho`: the browser server file, a universal macOS file for arm64 and x86_64.
+ * file is fine. `png`: the plugin icon (Claude: `.claude-plugin/icon.png`; ChatGPT: `assets/icon.png`). `macho`: the browser server file, a universal macOS file for arm64 and x86_64.
  * `mcpb`: the Claude bundle of that file, a zip of exactly `manifest.json` and `server/futmcp-browser`. `icns`: the
  * app icon of the futmcp browser.
  */
 export const BINARY_ALLOWED = new Map([
   ['plugin/.claude-plugin/icon.png', 'png'],
+  ['plugin/assets/icon.png', 'png'],
   ['plugin/browser/futmcp-browser', 'macho'],
   ['plugin/futmcp-browser.mcpb', 'mcpb'],
   ['assets/app.icns', 'icns'],

@@ -27,7 +27,7 @@ runs inside the EA Web App and works with the club of the logged-in account.
    price check before the plan only on his request (`reference/live.md`).
 4. Ask ONE question with the choice tool that states the plan's facts. Without his pick, buy nothing.
 5. Start it with `snipeStart({ ...plan, confirmation })` at once after the pick.
-6. Poll `snipeStatus()` every 20 to 30 seconds until `running` is false. At each poll, one short line in plain words:
+6. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll, one short line in plain words:
    what was bought or bid, the coins spent, what is left; the journal entries only in detail mode, as "Narration"
    says. To pay more than the plan, follow `reference/raise.md`.
 7. Report what was bought, the coins spent, where each card went and the stop reason.
@@ -59,7 +59,7 @@ When the user asks to find or buy a player or "any N cards like …" (no SBC nee
    accepted (`maxPrice`, `count`, `totalLimit`, `minutes`). A plan lives 10 minutes and starts once; after that,
    plan and ask again. Up to 10 plans live at once (one per card): for several players, plan each, ask one
    question that lists every plan, then start them one after the other.
-6. Poll `snipeStatus()` as the "Buy the missing cards" section of this skill says. It has `kind: 'request'`, `criteria` and `placed`: each card and
+6. Wait with `snipeWait()` as the "Buy the missing cards" section of this skill says. It has `kind: 'request'`, `criteria` and `placed`: each card and
    `where` it went: `club`; `transfer` (a duplicate of a club card goes to the transfer list, never to the club);
    `unassigned` or `won` (a duplicate stayed there: the transfer list is full); `not_in_club` (EA answered the move
    with a club duplicate or a swap: the run stopped; he checks the club). Tell him where each card went.
@@ -90,7 +90,8 @@ Only when the market answer is better and the user wants it:
    `plan.acceptUnverified = true`. Never set either flag without that pick; `snipeStart` refuses the plan.
 3. `await window.futmcpSbc.snipeStart({ ...plan, confirmation: '<question → his pick>' })` (refused without it). It
    runs in the background; the market stays on screen and each bought card goes to the club.
-4. Every 20 to 30 seconds run `snipeStatus()` until `running` is false. At each poll, one short line in plain words:
+4. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll,
+   one short line in plain words:
    the cards bought, the coins spent, what is left; at the end the stop reason (`stop`, `detail`). The new journal
    entries (`journal(previousLastT).entries`) only in detail mode, as "Narration" says.
 5. `snipeStatus().uncertain` set: a card may have been bought. He checks his coins and the unassigned pile; ask with
@@ -98,7 +99,7 @@ Only when the market answer is better and the user wants it:
    `snipeAcknowledge({ confirmation: '<question → his pick>' })`. A new snipe is refused before that.
 6. If the stop reason is a captcha, the user solves it in the Web App. Never try to get around it. If it is
    `rate_limited` (also on a move or the save), the snipe already waited up to three times in all.
-   Tell the user; start a new snipe only when he asks, not before `retryInS` seconds.
+   Tell the user; start a new snipe only when he asks, after `retryInS` seconds.
    If a card is in `snipeStatus().dropped` or the stop reason is `no_listings`, nobody sold that card at its max
    after its steps: follow `reference/raise.md`.
 7. `snipeStop()` stops a snipe when the user asks. It waits for the EA call in flight, then returns
@@ -193,9 +194,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 4. If the answer is undefined
-   or its `level` is below 4, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 4, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 5. If the answer is undefined
+   or its `level` is below 5, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 5, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('buy-cards')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

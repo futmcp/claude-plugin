@@ -3,6 +3,22 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.6.0] - 2026-12-10
+
+### Changed
+- Faster SBC buys. The plugin checks the live price of each card to buy before the question, so the
+  question shows prices you can get now. You can still turn this check off for one SBC.
+- One-click SBCs: the plugin groups the cards to buy by rating. Each group has one max price and up to
+  5 spare players at that price. The question names each group, for example "1 any card rated 85
+  (score 2100 or more) up to 2400". Your pick covers any card of that group.
+- A buy run stops sooner when nobody sells a card: after 4 empty searches for one card, a few more
+  with spare players. Cards that the run bought stay. A higher max for the open card continues the
+  run, and the same yes submits the SBC.
+- The assistant waits for a buy, a stop or the end of a run, not for a fixed time.
+
+### Added
+- The ChatGPT plugin shows the futmcp ball icon.
+
 ## [0.5.0] - 2026-12-10
 
 ### Changed

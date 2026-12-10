@@ -127,7 +127,8 @@ the summary yes covers `snipeStart` (do not ask the snipe question again) while 
 above the summary); otherwise ask with the plan's numbers. After the snipe, when `snipeStatus().coveredBySummary` is
 true, submit at once with `summaryQuote` (no new question; one chat line says what was bought and paid). Else ask
 with `snipeStatus().submitQuestion`. The summary names the 85+ and valuable cards on their own lines, so its yes
-covers them: no separate question. A new `solve` makes the old summary invalid: ask again.
+covers them: no separate question. A new `solve` makes the old summary invalid: ask again. After a stop of the
+snipe, `solve` again: the bought cards are in the club, so its question names only the cards still to buy.
 
 ## Rules that always apply
 
@@ -214,9 +215,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 4. If the answer is undefined
-   or its `level` is below 4, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 4, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 5. If the answer is undefined
+   or its `level` is below 5, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 5, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sbc')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

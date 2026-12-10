@@ -27,7 +27,7 @@ runs inside the EA Web App and works with the club of the logged-in account.
    price check before the plan only on his request (`reference/live.md`).
 4. Ask ONE question with the choice tool that states the plan's facts. Without his pick, buy nothing.
 5. Start it with `snipeStart({ ...plan, confirmation })` at once after the pick.
-6. Poll `snipeStatus()` every 20 to 30 seconds until `running` is false. At each poll, one short line in plain words:
+6. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll, one short line in plain words:
    what was bought or bid, the coins spent, what is left; the journal entries only in detail mode, as "Narration"
    says. To pay more than the plan, follow `reference/raise.md`.
 7. Report what was bought, the coins spent, where each card went and the stop reason.

@@ -32,4 +32,5 @@ the summary yes covers `snipeStart` (do not ask the snipe question again) while 
 above the summary); otherwise ask with the plan's numbers. After the snipe, when `snipeStatus().coveredBySummary` is
 true, submit at once with `summaryQuote` (no new question; one chat line says what was bought and paid). Else ask
 with `snipeStatus().submitQuestion`. The summary names the 85+ and valuable cards on their own lines, so its yes
-covers them: no separate question. A new `solve` makes the old summary invalid: ask again.
+covers them: no separate question. A new `solve` makes the old summary invalid: ask again. After a stop of the
+snipe, `solve` again: the bought cards are in the club, so its question names only the cards still to buy.
