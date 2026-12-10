@@ -3,6 +3,11 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.9.1] - 2026-12-10
+
+### Fixed
+- After a buy and a submit, the Web App no longer shows the challenge screen with the spent cards on the pitch.
+
 ## [0.9.0] - 2026-12-10
 
 ### Changed
