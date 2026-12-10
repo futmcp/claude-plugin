@@ -32,8 +32,11 @@ exchanged for their Item Score up to a points target), or wants the missing card
   futmcp does not know it yet, or `futmcpEmpty: true`), `category` (the hub tab; `sets({ category: 'Foundations' })`
   lists one tab), `repeatable`, `repeatsLeft`, `challengesDone` of `challengesTotal`, and its `challenges`. Show every
   line of `notes`. When the user must pick a set or a challenge, offer them as selectable options ("Rules that always apply").
-- Finished sets (`done: true`) are hidden (a note counts them); show them only when the user asks:
+- Finished sets (`done: true`) are hidden (a note counts them), and so are sets this account cannot do now (locked,
+  not started yet, expired; a second note counts them). Show them only when the user asks:
   `sets({ includeDone: true })`. Never propose a done set or a challenge with `done: true`.
+- `reward` of a set is its reward as one line (EA texts, for example "Star Performer Pavlović (untradeable)"); no key:
+  not known. Show it in a Reward column of every SBC table.
 - One-click sets (`oneClick: true`, `type: ONE_CLICK_CHALLENGE`, `scoreTarget`) are supported SBCs. Every answer to
   "which SBCs are available" lists squad AND one-click sets: one-click with type "one-click" and the score target
   (`scoreTarget` of the set or challenge), or in their own table. Never leave them out.
@@ -215,9 +218,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 5. If the answer is undefined
-   or its `level` is below 5, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 5, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 6. If the answer is undefined
+   or its `level` is below 6, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 6, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sbc')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

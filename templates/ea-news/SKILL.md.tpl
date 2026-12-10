@@ -24,17 +24,24 @@ plugin: they run in the EA Web App.
    yesterday 18:00"): an ISO time in UTC such as `2026-12-05T18:00:00Z`. Without it the tool looks back 48 hours. A
    time more than 14 days back counts as 14 days; a time in the future is refused: say so and ask again.
 2. Show three blocks, each as a Markdown table; leave out an empty block and say it is empty in one line:
-   - **New SBCs** (`sbcs`): | SBC | Type | Cost console | Cost PC | Time left |. Upgrade SBCs without an end time
+   - **New SBCs** (`sbcs`): | SBC | Type | Reward | Cost console | Cost PC | Time left |. Upgrade SBCs without an end time
      (an SBC whose name or set name has "Upgrade", `ends_at` null) come last in the table; one with an end time keeps
      its place, and a line under it says so: "Upgrade SBCs are at the end of
      the list: lowest priority". Type: `squad` → "squad",
      `one_click` → "one-click". Cost is the published estimate in coins (`cost.console`, `cost.pc`), "—" when null.
+     Reward: `reward.text` (for example "Douvikas (85, TOTW), 2x Gold Pack (untradeable)"); "—" for `none`,
+     "not known yet" for `unknown`.
      Time left from `ends_at` (unix seconds), "—" when null.
    - **New events** (`events`): | Event | Type | Started | Time left |, from `starts_at` and `ends_at`.
-   - **Ends within 48 h** (`ending_soon`): | Name | Kind | Time left |, soonest first, as the tool gives them.
-3. Say how fresh the data is: `observed_at` (unix seconds) as "data from N minutes ago". When `stale` is true, say
+   - **Ends within 48 h** (`ending_soon`): | Name | Kind | Reward | Time left |, soonest first, as the tool gives
+     them. Reward: `reward` of the row ("—" for an event, `none` or null; "not known yet" for `unknown`).
+3. Status in the user's club. If the page code (`window.futmcpSbc`) is already loaded in this conversation, call
+   `await window.futmcpSbc.sets()` once and leave out of both SBC tables each SBC whose set id is not in its `sets`
+   (done, expired, locked or not started for this account); compare the ids as numbers. Without the page code, write one line under the tables:
+   "status in your club not checked". Never mention an SBC that the answer left out unless the user asks about it.
+4. Say how fresh the data is: `observed_at` (unix seconds) as "data from N minutes ago". When `stale` is true, say
    that the data may be old.
-4. End with a handover: "Next: a plan for your club today (skill `club-assistant`)". When the user names one of the
+5. End with a handover: "Next: a plan for your club today (skill `club-assistant`)". When the user names one of the
    SBCs, hand over to the skill `sbc` instead.
 
 ## Rules
@@ -48,4 +55,5 @@ plugin: they run in the EA Web App.
 - futmcp and this plugin are free: never tell the user that they cost anything, that a test period ends, or that a
   paid level exists. On a futmcp limit answer (the hourly limit), say when it resets and never offer a payment; on an
   error that asks for a payment, say only that futmcp is not available now.
-- Never open the EA Web App and never run the page code or its "Start" steps from this skill.
+- Never load the page code or open the EA Web App from this skill, and never run its "Start" steps. The one page
+  call is `sets()` of step 3, and only when the page code is already loaded.

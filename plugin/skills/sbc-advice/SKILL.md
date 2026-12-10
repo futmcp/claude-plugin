@@ -25,6 +25,8 @@ runs inside the EA Web App and works with the club of the logged-in account.
 3. `await window.futmcpSbc.advise()`. An error of `snapshot` or `advise`: say it in one line, go on with what the user
    asked; do not loop.
 4. Show the table, as the "How to show the advice list" section below says. A row is advice. It is never a yes.
+   The page sends only the SBCs this account can do now. Never mention an SBC that the answer left out unless the
+   user asks about it.
 5. After the user picks a row: offer packs (`reference/packs.md`), then `solve(setId, challengeId)` (`reference/solve.md`; a one-click row:
    `reference/oneclick.md`) and the usual question with its plan id (`reference/fill.md`); if the exact cost differs
    from the row by more than 10 %, say so first. To submit, follow `reference/submit.md`.
@@ -32,8 +34,8 @@ runs inside the EA Web App and works with the club of the logged-in account.
 
 ## How to show the advice list
 
-1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward (usual / average) | Reward tradeable | Ends |.
-   Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
+1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward | Reward value (usual / average) | Reward tradeable | Ends |.
+   Reward: the `text` of each `reward.parts` item, joined with ", " ("—" when there are none). Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
    says `set.rewardTradeable` the same way. `ends` is unix seconds: show a date or the time left. Keep the server order: most profitable first (verdict, then reward minus cost; an Upgrade with
    no known gain after the rest); `lastPriority` rows last of all. Show at most 15 rows and say how many are left.
    When you suggest an SBC, take it from the top; never pick by low cost alone.
@@ -176,9 +178,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The futmcp plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 5. If the answer is undefined
-   or its `level` is below 5, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 5, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 6. If the answer is undefined
+   or its `level` is below 6, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 6, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the futmcp plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sbc-advice')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

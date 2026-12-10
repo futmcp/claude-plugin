@@ -6,8 +6,11 @@
   futmcp does not know it yet, or `futmcpEmpty: true`), `category` (the hub tab; `sets({ category: 'Foundations' })`
   lists one tab), `repeatable`, `repeatsLeft`, `challengesDone` of `challengesTotal`, and its `challenges`. Show every
   line of `notes`. When the user must pick a set or a challenge, offer them as selectable options ("Rules that always apply").
-- Finished sets (`done: true`) are hidden (a note counts them); show them only when the user asks:
+- Finished sets (`done: true`) are hidden (a note counts them), and so are sets this account cannot do now (locked,
+  not started yet, expired; a second note counts them). Show them only when the user asks:
   `sets({ includeDone: true })`. Never propose a done set or a challenge with `done: true`.
+- `reward` of a set is its reward as one line (EA texts, for example "Star Performer Pavlović (untradeable)"); no key:
+  not known. Show it in a Reward column of every SBC table.
 - One-click sets (`oneClick: true`, `type: ONE_CLICK_CHALLENGE`, `scoreTarget`) are supported SBCs. Every answer to
   "which SBCs are available" lists squad AND one-click sets: one-click with type "one-click" and the score target
   (`scoreTarget` of the set or challenge), or in their own table. Never leave them out.

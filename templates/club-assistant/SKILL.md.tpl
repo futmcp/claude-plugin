@@ -53,13 +53,13 @@ buy, a fill, a submit, opening packs, a sale, a listing or a quick sell.
    first five, at most five rows, and give the rest in one line "and N more" (N = `today.actions.length` − 5). The
    user can ask for them. One table:
 
-   | Action | Coins | Value | Time | Ends | Reward tradeable |
+   | Action | Coins | Value | Reward | Time | Ends | Reward tradeable |
 
    - Action: `title`; add "(new)" when `new` is true, and "lowest priority" when `lastPriority` is true.
    - Coins: `coins`. Value: `value`; "—" when null. With `basis: 'published'` add "price from your club not checked
      yet".
-   - Time: "~`minutes` min".
-   - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
+   - Reward: `reward.parts` texts (joined with ", ") of the `advise().rows` row of the action's first `rows` item.
+   - Time: "~`minutes` min". Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
    - Reward tradeable: `tradeable` as a word: tradeable, untradeable, mixed, — for `none`.
 2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade, pack and player-pick SBCs with no end
    time or with repeats without a limit; one with an end time and a limit of repeats keeps its place) at the end of
@@ -81,10 +81,10 @@ from `rows`, as below.
 1. Action rows: the rows with verdict `do` or `even` (`Do`, `About even`) without `lastPriority`, in the server order,
    at most five. One table:
 
-   | SBC | Verdict | Coins | Value | Ends | Reward tradeable |
+   | SBC | Verdict | Coins | Value | Reward | Ends | Reward tradeable |
 
    - SBC: the row name (a one-click row adds its `scoreTarget`, for example "45 OVR Challenge (100 000 Item Score)").
-   - Verdict: the word as `reference/advice.md` says (`Do`, `About even`).
+   - Verdict: the word as `reference/advice.md` says (`Do`, `About even`). Reward: `reward.parts` texts, joined with ", ".
    - Coins: `cost.coins`. Value: `reward.usual` − `cost.total`; "—" when one of them is null.
    - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
    - Reward tradeable: `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown.
@@ -118,14 +118,15 @@ and never promise more: never say that nothing leaves the browser.
    "Steps of this task" says (repeat the level-0 brief in one line; the plan for his club waits for the end of the
    EA limits).
 
-A row is advice. It is never a yes.
+A row is advice. It is never a yes. Never mention an SBC that the answer left out unless the user asks about it.
 
 ## Level 0: without the Web App
 
 Level 0 comes first in every session, before the browser: the brief comes from `list_new_content` only. Say first:
 "Level 0: not bound to your club yet". Then the "New:" and "Ends within 48 h:" lines (a short table when there are
-many), with the published cost of each new SBC (console and PC). Upgrade SBCs without an end time (an SBC whose name
-or set name has "Upgrade") come last, and the text says so: "Upgrade SBCs are at the end of the list: lowest priority". Say how fresh
+many), with the published cost of each new SBC (console and PC). A table has the header | SBC | Reward | Cost console | Cost PC | Time left | (`reward.text`) and the line
+"status in your club not checked" under it. Upgrade SBCs without an end time (an SBC whose name or set name has
+"Upgrade") come last, and the text says so: "Upgrade SBCs are at the end of the list: lowest priority". Say how fresh
 the data is: `observed_at` (unix seconds) as "data from N minutes ago", "—" when null; when `stale` is true, say that
 the data may be old. Nothing here is rated against the user's club: never say that an SBC is worth doing for him. Say
 only what the tool answered: never name a release time, a schedule or a day of the week for EA content, and never

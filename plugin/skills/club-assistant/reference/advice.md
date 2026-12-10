@@ -1,7 +1,7 @@
 ## How to show the advice list
 
-1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward (usual / average) | Reward tradeable | Ends |.
-   Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
+1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward | Reward value (usual / average) | Reward tradeable | Ends |.
+   Reward: the `text` of each `reward.parts` item, joined with ", " ("—" when there are none). Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
    says `set.rewardTradeable` the same way. `ends` is unix seconds: show a date or the time left. Keep the server order: most profitable first (verdict, then reward minus cost; an Upgrade with
    no known gain after the rest); `lastPriority` rows last of all. Show at most 15 rows and say how many are left.
    When you suggest an SBC, take it from the top; never pick by low cost alone.

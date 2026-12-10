@@ -3,6 +3,16 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.7.0] - 2026-12-10
+
+### Changed
+- Every SBC list names the reward of each SBC, for example "Douvikas (85, TOTW)" or "2x Gold Pack
+  (untradeable)", not a pack or item number.
+- The SBC lists of your club leave out the SBCs that you cannot do now: done, expired, locked or not
+  started yet. A note gives their count. You can still ask to see them.
+- What is new: with the Web App open, the list leaves out the SBCs that your club cannot do now.
+  Without it, the answer says that the status in your club is not checked.
+
 ## [0.6.0] - 2026-12-10
 
 ### Changed

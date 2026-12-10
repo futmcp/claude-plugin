@@ -25,6 +25,8 @@ runs inside the EA Web App and works with the club of the logged-in account.
 3. `await window.futmcpSbc.advise()`. An error of `snapshot` or `advise`: say it in one line, go on with what the user
    asked; do not loop.
 4. Show the table, as the "How to show the advice list" section below says. A row is advice. It is never a yes.
+   The page sends only the SBCs this account can do now. Never mention an SBC that the answer left out unless the
+   user asks about it.
 5. After the user picks a row: offer packs (`reference/packs.md`), then `solve(setId, challengeId)` (`reference/solve.md`; a one-click row:
    `reference/oneclick.md`) and the usual question with its plan id (`reference/fill.md`); if the exact cost differs
    from the row by more than 10 %, say so first. To submit, follow `reference/submit.md`.
