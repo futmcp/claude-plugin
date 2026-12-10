@@ -3,6 +3,15 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.11.1] - 2026-12-10
+
+### Fixed
+- The Web App window of the futmcp browser shows the futmcp icon. On Windows the title bar and the taskbar showed a grey globe.
+- The bundle `futmcp-browser.mcpb` has an icon for the install window.
+
+### Changed
+- On Windows, the texts say how to add `futmcp-browser.mcpb` to the desktop app as an extension.
+
 ## [0.11.0] - 2026-12-10
 
 ### Added

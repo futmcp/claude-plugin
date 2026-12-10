@@ -7,6 +7,10 @@ It opens the Web App in a separate window of your own Chrome or Edge, with its o
 profile stays untouched. If the Mac has neither Chrome nor Edge, it asks you first. After your yes, it downloads the
 futmcp browser (Chromium, about 180 MB) once. On Windows it downloads no browser: install Edge or Chrome.
 
+On Windows, Claude does not start this plugin. Add it to the Claude desktop app as an extension instead: download
+[futmcp-browser.mcpb](https://github.com/futmcp/claude-plugin/raw/main/browser-plugin/futmcp-browser.mcpb), then in Claude open Settings → Desktop app →
+Extensions → Advanced settings → Install extension, select the file and click Install.
+
 It is a local program: Claude tells you at install that the plugin runs code on your computer. Its source is in
 https://github.com/futmcp/browser. `BROWSER.md` in the root of `futmcp/claude-plugin` gives the sha256 of the file and
 how to check it.

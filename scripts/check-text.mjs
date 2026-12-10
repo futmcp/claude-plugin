@@ -167,8 +167,8 @@ function unzipEntries(buf) {
   return out;
 }
 
-/** The three entries of the Claude bundle of the browser server: the manifest, the macOS file and the Windows file. */
-const MCPB_ENTRIES = ['manifest.json', 'server/futmcp-browser', 'server/futmcp-browser.exe'];
+/** The four entries of the Claude bundle of the browser server: the icon, the manifest, the macOS file and the Windows file. */
+const MCPB_ENTRIES = ['icon.png', 'manifest.json', 'server/futmcp-browser', 'server/futmcp-browser.exe'];
 
 /** Why `buf` is not a Windows x64 executable (MZ header, PE signature, machine AMD64), or null. */
 function peProblem(buf) {
@@ -179,7 +179,7 @@ function peProblem(buf) {
 }
 
 /**
- * Check the bundle: exactly `manifest.json` (text, with `server.entry_point` = the server file and the Windows command in
+ * Check the bundle: exactly `icon.png` (a PNG), `manifest.json` (text, with `server.entry_point` = the server file and the Windows command in
  * `platform_overrides.win32`), the server file (a universal macOS file) and `server/futmcp-browser.exe` (Windows x64).
  * Returns `{ problem }` or `{ manifest, server }` (the manifest text, for the text rules; both server files, for the home rule).
  */
@@ -193,6 +193,7 @@ function mcpbCheck(buf) {
   const names = entries.map((e) => e.name).sort();
   if (names.join('\n') !== MCPB_ENTRIES.join('\n')) return { problem: `bundle entries [${names.join(', ')}], not [${MCPB_ENTRIES.join(', ')}]` };
   const get = (n) => entries.find((e) => e.name === n).data;
+  if (get('icon.png').toString('latin1', 0, 8) !== '\x89PNG\r\n\x1a\n') return { problem: 'bundle icon.png is not a PNG' };
   const server = machoProblem(get('server/futmcp-browser'));
   if (server) return { problem: `bundle server file: ${server}` };
   const win = peProblem(get('server/futmcp-browser.exe'));

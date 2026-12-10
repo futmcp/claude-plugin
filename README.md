@@ -67,6 +67,13 @@ on a Mac or on Windows (x64): no Claude in Chrome and no built-in browser.
 - It is a local program, so Claude tells you at install that the plugin can run code on your computer.
   [BROWSER.md](BROWSER.md) says how to check the file.
 
+On Windows, Claude does not start `futmcp-browser` as a plugin. Add it to the Claude desktop app as an extension:
+
+1. Download [futmcp-browser.mcpb](https://github.com/futmcp/claude-plugin/raw/main/browser-plugin/futmcp-browser.mcpb).
+2. In Claude, open **Settings**, then **Desktop app**, then **Extensions**.
+3. Click **Advanced settings**, then **Install extension**, and select the file `futmcp-browser.mcpb`.
+4. Click **Install**.
+
 To install it in Claude Desktop, open **Customize**, then **Plugins**, then the futmcp marketplace. Next to the plugin
 futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-browser@futmcp`.
 
@@ -98,7 +105,7 @@ futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-b
 | Computer | Status |
 |---|---|
 | Mac | Works with Claude in Chrome or the built-in browser of your Claude app, or with the optional plugin `futmcp-browser`. |
-| Windows | We did not test it in Claude yet. The skills use Claude in Chrome or the built-in browser of your Claude app. The plugin `futmcp-browser` has a Windows (x64) server. We tested that server only in ChatGPT. |
+| Windows | Works with Claude in Chrome, the built-in browser of your Claude app, or `futmcp-browser` as an extension (see [The optional futmcp-browser plugin](#the-optional-futmcp-browser-plugin)). We tested it on Windows up to the EA login, not yet a full session. |
 
 In Claude Code, the skills use Claude in Chrome (`claude --chrome`), or the optional plugin `futmcp-browser` on a Mac or on Windows.
 
