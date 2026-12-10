@@ -1,8 +1,8 @@
 {
   "name": "futmcp-browser",
   "displayName": "futmcp browser",
-  "version": "0.10.0",
-  "description": "Optional add-on to the futmcp plugin on macOS: opens the EA FC Web App in a separate window of your Chrome or Edge when Claude has no browser for it (no Claude in Chrome and no built-in browser). Without Chrome or Edge it downloads the futmcp browser, only after you say yes.",
+  "version": "0.11.0",
+  "description": "Optional add-on to the futmcp plugin on macOS and Windows: opens the EA FC Web App in a separate window of your Chrome or Edge when Claude has no browser for it (no Claude in Chrome and no built-in browser). Without Chrome or Edge it downloads the futmcp browser, only after you say yes.",
   "author": {
     "name": "futmcp",
     "url": "https://futmcp.com"

@@ -79,7 +79,7 @@ export function checkText(path, text, rules = RULES) {
 
 /**
  * The only binary files a public repository may hold, by exact path, each with the format it must have. An absent
- * file is fine. `png`: the plugin icon (Claude: `.claude-plugin/icon.png`; ChatGPT: `assets/icon.png`). `macho`: the browser server file, a universal macOS file for arm64 and x86_64.
+ * file is fine. `png`: the plugin icon (Claude: `.claude-plugin/icon.png`; ChatGPT: `assets/icon.png`). `macho`: the browser server file, a universal macOS file for arm64 and x86_64. `pe`: the Windows server file of ChatGPT (x86-64).
  * `mcpb`: the Claude bundle of that file, a zip of exactly `manifest.json` and `server/futmcp-browser`. `icns`: the
  * app icon of the futmcp browser.
  */
@@ -87,6 +87,7 @@ export const BINARY_ALLOWED = new Map([
   ['plugin/.claude-plugin/icon.png', 'png'],
   ['plugin/assets/icon.png', 'png'],
   ['plugin/browser/futmcp-browser', 'macho'],
+  ['plugin/browser/futmcp-browser.exe', 'pe'],
   ['browser-plugin/.claude-plugin/icon.png', 'png'],
   ['browser-plugin/futmcp-browser.mcpb', 'mcpb'],
   ['assets/app.icns', 'icns'],
@@ -166,12 +167,21 @@ function unzipEntries(buf) {
   return out;
 }
 
-/** The two entries of the Claude bundle of the browser server. */
-const MCPB_ENTRIES = ['manifest.json', 'server/futmcp-browser'];
+/** The three entries of the Claude bundle of the browser server: the manifest, the macOS file and the Windows file. */
+const MCPB_ENTRIES = ['manifest.json', 'server/futmcp-browser', 'server/futmcp-browser.exe'];
+
+/** Why `buf` is not a Windows x64 executable (MZ header, PE signature, machine AMD64), or null. */
+function peProblem(buf) {
+  if (buf.length < 64 || buf.toString('latin1', 0, 2) !== 'MZ') return 'not a Windows executable (bad magic)';
+  const pe = buf.readUInt32LE(60);
+  if (buf.length < pe + 6 || buf.toString('latin1', pe, pe + 4) !== 'PE\0\0') return 'not a Windows executable (no PE header)';
+  return buf.readUInt16LE(pe + 4) === 0x8664 ? null : 'a Windows executable that is not x64';
+}
 
 /**
- * Check the bundle: exactly `manifest.json` (text, with `server.entry_point` = the server file) and the server file
- * (a universal macOS file). Returns `{ problem }` or `{ manifest }` (the manifest text, for the text rules).
+ * Check the bundle: exactly `manifest.json` (text, with `server.entry_point` = the server file and the Windows command in
+ * `platform_overrides.win32`), the server file (a universal macOS file) and `server/futmcp-browser.exe` (Windows x64).
+ * Returns `{ problem }` or `{ manifest, server }` (the manifest text, for the text rules; both server files, for the home rule).
  */
 function mcpbCheck(buf) {
   let entries;
@@ -185,14 +195,18 @@ function mcpbCheck(buf) {
   const get = (n) => entries.find((e) => e.name === n).data;
   const server = machoProblem(get('server/futmcp-browser'));
   if (server) return { problem: `bundle server file: ${server}` };
+  const win = peProblem(get('server/futmcp-browser.exe'));
+  if (win) return { problem: `bundle Windows server file: ${win}` };
   let manifest;
   try {
     manifest = UTF8.decode(get('manifest.json'));
-    if (JSON.parse(manifest)?.server?.entry_point !== 'server/futmcp-browser') return { problem: 'bundle manifest: server.entry_point is not server/futmcp-browser' };
+    const m = JSON.parse(manifest);
+    if (m?.server?.entry_point !== 'server/futmcp-browser') return { problem: 'bundle manifest: server.entry_point is not server/futmcp-browser' };
+    if (m?.server?.mcp_config?.platform_overrides?.win32?.command !== '${__dirname}/server/futmcp-browser.exe') return { problem: 'bundle manifest: the win32 command is not ${__dirname}/server/futmcp-browser.exe' };
   } catch {
     return { problem: 'bundle manifest is not JSON text' };
   }
-  return { manifest, server: get('server/futmcp-browser') };
+  return { manifest, server: Buffer.concat([get('server/futmcp-browser'), get('server/futmcp-browser.exe')]) };
 }
 
 /** The rules over the bytes of the server file: only the home path (a build without -trimpath carries the builder's paths). */
@@ -225,6 +239,10 @@ export function inspectFile(path, bytes) {
   };
   if (kind === 'macho') {
     const problem = machoProblem(buf);
+    return problem ? refuse(problem) : { kind: 'binary', text: '', rules: RULES, ...serverBytes(buf) };
+  }
+  if (kind === 'pe') {
+    const problem = peProblem(buf);
     return problem ? refuse(problem) : { kind: 'binary', text: '', rules: RULES, ...serverBytes(buf) };
   }
   if (kind === 'mcpb') {

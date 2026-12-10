@@ -67,7 +67,13 @@ jobs:
         run: |
           mcpb=$(awk '$2 == "futmcp-browser.mcpb" { print $1 }' BROWSER.md)
           [ "$(sha256sum browser-plugin/futmcp-browser.mcpb | cut -d' ' -f1)" = "$mcpb" ] || { echo "BROWSER.md: the sha256 of browser-plugin/futmcp-browser.mcpb differs"; exit 1; }
-          [ "$(unzip -Z1 browser-plugin/futmcp-browser.mcpb | sort | tr '\n' ' ')" = "manifest.json server/futmcp-browser " ] || { echo "the bundle holds other files"; exit 1; }
+          [ "$(unzip -Z1 browser-plugin/futmcp-browser.mcpb | sort | tr '\n' ' ')" = "manifest.json server/futmcp-browser server/futmcp-browser.exe " ] || { echo "the bundle holds other files"; exit 1; }
+          wgot=$(unzip -p browser-plugin/futmcp-browser.mcpb server/futmcp-browser.exe | sha256sum | cut -d' ' -f1)
+          wwant=$(awk '$2 == "futmcp-browser.exe" { print $1 }' BROWSER.md)
+          echo "futmcp-browser.exe: $wgot"
+          if [ -z "$wwant" ] || [ "$wgot" != "$wwant" ]; then
+            echo "BROWSER.md names '$wwant', the shipped Windows server file is $wgot"; exit 1
+          fi
           unzip -p browser-plugin/futmcp-browser.mcpb server/futmcp-browser > "$RUNNER_TEMP/futmcp-browser"
           got=$(sha256sum "$RUNNER_TEMP/futmcp-browser" | cut -d' ' -f1)
           want=$(awk '$2 == "futmcp-browser" { print $1 }' BROWSER.md)

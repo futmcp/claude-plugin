@@ -1,11 +1,11 @@
 # futmcp browser
 
-An optional add-on to the futmcp plugin, for macOS. Install it only when Claude has no browser for the EA FC Web App:
+An optional add-on to the futmcp plugin, for macOS and Windows (x64). Install it only when Claude has no browser for the EA FC Web App:
 no Claude in Chrome and no built-in browser.
 
 It opens the Web App in a separate window of your own Chrome or Edge, with its own profile. Your normal browser
 profile stays untouched. If the Mac has neither Chrome nor Edge, it asks you first. After your yes, it downloads the
-futmcp browser (Chromium, about 180 MB) once.
+futmcp browser (Chromium, about 180 MB) once. On Windows it downloads no browser: install Edge or Chrome.
 
 It is a local program: Claude tells you at install that the plugin runs code on your computer. Its source is in
 https://github.com/futmcp/browser. `BROWSER.md` in the root of `futmcp/claude-plugin` gives the sha256 of the file and

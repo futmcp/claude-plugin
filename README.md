@@ -53,17 +53,17 @@ Claude first tells you what is new from EA. If Claude asks if it can use a futmc
 it. The skills use Claude in Chrome or the built-in browser of your Claude app. Sign in to EA in the Web App yourself.
 Claude then shows the plan of the day in the chat.
 
-If Claude has neither browser on a Mac, Claude tells you to install the optional plugin `futmcp-browser`. See
+If Claude has neither browser on a Mac or on Windows, Claude tells you to install the optional plugin `futmcp-browser`. See
 [The optional futmcp-browser plugin](#the-optional-futmcp-browser-plugin).
 
 ## The optional futmcp-browser plugin
 
 The same marketplace has a second plugin, `futmcp-browser`. Install it only when Claude has no browser for the Web App
-on a Mac: no Claude in Chrome and no built-in browser.
+on a Mac or on Windows (x64): no Claude in Chrome and no built-in browser.
 
 - It opens the Web App in a separate window of your own Chrome or Edge, with its own profile.
 - If the Mac has no Chrome or Edge, it asks you first. After your yes, it downloads the futmcp browser (Chromium,
-  about 180 MB) once.
+  about 180 MB) once. On Windows it downloads no browser: install Edge or Chrome.
 - It is a local program, so Claude tells you at install that the plugin can run code on your computer.
   [BROWSER.md](BROWSER.md) says how to check the file.
 
@@ -98,9 +98,9 @@ futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-b
 | Computer | Status |
 |---|---|
 | Mac | Works with Claude in Chrome or the built-in browser of your Claude app, or with the optional plugin `futmcp-browser`. |
-| Windows | We did not test it yet. The skills use the built-in browser of your Claude app. The plugin `futmcp-browser` is for macOS only. |
+| Windows | We did not test it in Claude yet. The skills use Claude in Chrome or the built-in browser of your Claude app. The plugin `futmcp-browser` has a Windows (x64) server. We tested that server only in ChatGPT. |
 
-In Claude Code, the skills use Claude in Chrome (`claude --chrome`), or the optional plugin `futmcp-browser` on a Mac.
+In Claude Code, the skills use Claude in Chrome (`claude --chrome`), or the optional plugin `futmcp-browser` on a Mac or on Windows.
 
 ## Install in Claude Code
 

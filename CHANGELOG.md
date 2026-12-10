@@ -3,6 +3,15 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [0.11.0] - 2026-12-10
+
+### Added
+- The futmcp browser server runs on Windows (x64). On Windows it uses your Chrome or Edge and downloads no browser.
+  The ChatGPT plugin archive holds `futmcp-browser.exe` next to the macOS server.
+
+### Fixed
+- On the EA login screen, status() says to log in to EA in the window. It no longer says that the Web App does not answer.
+
 ## [0.10.0] - 2026-12-10
 
 ### Changed
