@@ -5,7 +5,7 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
-## [0.13.0] - 2026-12-11
+## [1.0.0] - 2026-12-11
 
 ### Changed
 - The plugins have new names: "FUTMCP · EA FC 26 Club Assistant FUT" and "FUTMCP · Web App window". The window title
