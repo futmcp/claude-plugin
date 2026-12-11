@@ -5,6 +5,15 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-11
+
+### Fixed
+- SBCs that the Web App opens directly on their only challenge (for example "Festive Showdown Challenge 1") are in
+  the advice and in the SBC list again. Before, the plugin left them out without a word.
+- The advice now says which SBCs it did not look at and why (not started yet, expired, finished).
+- "Use my club first" now uses your cheap club cards. Before, the plan left them out and bought cards instead.
+- The "held back" count of a plan no longer counts cards of your active squad, Icons, Heroes and loans.
+
 ## [1.1.0] - 2026-12-11
 
 ### Fixed

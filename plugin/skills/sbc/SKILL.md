@@ -32,8 +32,8 @@ exchanged for their Item Score up to a points target), or wants the missing card
   FUTMCP does not know it yet, or `futmcpEmpty: true`), `category` (the hub tab; `sets({ category: 'Foundations' })`
   lists one tab), `repeatable`, `repeatsLeft`, `challengesDone` of `challengesTotal`, and its `challenges`. Show every
   line of `notes`. When the user must pick a set or a challenge, offer them as selectable options ("Rules that always apply").
-- Finished sets (`done: true`) are hidden (a note counts them), and so are sets this account cannot do now (locked,
-  not started yet, expired; a second note counts them). Show them only when the user asks:
+- Finished sets (`done: true`) are hidden (a note counts them), and so are sets this account cannot do now (not
+  started yet, expired; a second note counts them; `advise()` names them in a note too). Show them only when the user asks:
   `sets({ includeDone: true })`. Never propose a done set or a challenge with `done: true`.
 - `reward` of a set is its reward as one line (EA texts, for example "Star Performer Pavlović (untradeable)"); no key:
   not known. Show it in a Reward column of every SBC table.
