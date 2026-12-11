@@ -20,4 +20,6 @@ ask the user about held cards: say in one line that they stay out. Use them only
 `solve` (and each one-click option) has `blocks`: SBCs of the last advice that this one makes paid (`coins`: their
 new cost), with the shared cards.
 A `solve` reuses the club read of an earlier `solve` while nothing was written to EA since (at most 5 minutes;
-`clubRead.cached`). When the user changed his club in the Web App himself, pass `freshClub: true`.
+`clubRead.cached`). When the user changed his club in the Web App himself, pass `freshClub: true`: it also reads the
+challenge list of the set again. A challenge that is completed (by the plugin or in the Web App) while other
+challenges of its set are open is refused: EA takes it again only after the whole set is done.

@@ -5,6 +5,25 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Fixed
+- An SBC plan never buys a copy of a card that you already own. EA does not let such a copy into your club.
+- A card in your active squad is never put into an SBC, and the plugin refuses to submit a squad that holds one.
+- After you submit a challenge of a set that is not done, the plugin no longer plans that challenge again, and the
+  cards it held back for it can be sold.
+- The plugin reads your club again when its last read is older than 5 minutes.
+- When the plan price of a card is below every live lot, the buy plan uses the cheapest lot and tells you.
+
+### Added
+- "Use my club first": cheap club cards (up to a price you choose) go into SBCs before the plugin buys cards.
+- For club, league and nation requirements, the plan lists your cards that fit and why each one is not used.
+- Selling: advice for the cards you name, a faster second read, and any card you can sell goes into a sell plan.
+- `currentCall()` tells what the plugin does now, and `cancel()` stops it before its next request to EA.
+
+### Changed
+- The skill texts changed: update the plugin to get them.
+
 ## [1.0.0] - 2026-12-11
 
 ### Changed

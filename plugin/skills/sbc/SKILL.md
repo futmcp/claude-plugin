@@ -57,13 +57,14 @@ useUnassigned, useStorage })` returns the cheapest squad. Set a `use…` option 
 only when the user asks to keep that pile out. No market search: `reference/live.md`.
 
 The squad is solved on the FUTMCP server. If `solve` answers "The solve server is unavailable right now …", say
-exactly that: nothing was solved or changed. Never build a squad yourself and never call `solve` in a loop; wait about
-a minute (or until the user asks), then run it once more.
+exactly that: nothing was solved or changed. Never build a squad yourself or call `solve` in a loop; wait about a
+minute, then run it once more.
 
 - "Do not use this card of mine": put the item ids of those club cards in `exclude`.
 - "Try other players" or "not this player": put the `defId` of each card he rejected from the previous answer
   (`market.buy`, or the slot of a club card) in `excludeDefIds`: that player is left out in every version, club and
-  market. Keep the players he rejected before for the same challenge. Say what the `excludeDefIds:` note says.
+  market. Keep the players he rejected before for the same challenge. Say the `excludeDefIds:` note.
+- Club first, owned or unused cards: `reference/club-first.md`.
 - A budget the user gives: `solve(setId, challengeId, { budget: { maxCoins, maxTradeableValue, protect: [itemId, …]
   } })`. `solve` never answers above it (the reason says so), `snipePlan` keeps `totalLimit` within `maxCoins`, and
   one-click options above it are not offered. A new budget needs a new `solve`.
@@ -91,7 +92,7 @@ Show the user:
 - if `market.unverified` is not empty, say: "the market answer uses requirement readings EA has not confirmed yet;
   EA checks only after the cards are bought", and list those requirements;
 - every line of `notes` and every card in `club.skipped`, as they are. Do not hide a note;
-- when `timings.totalMs` is above 10 000, how long the solve took and its slowest part (`timings`).
+- when `timings.totalMs` is above 10 000, how long it took and its slowest part.
 
 `solve` gives one answer: the cheapest in coins; among squads of the same coins, the lowest ratings. Cards rated 80+
 are used like any other card. `preferKeep` only on the user's request; `reference/keep.md` says how.

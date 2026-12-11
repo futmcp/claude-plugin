@@ -2,7 +2,7 @@
   "name": "futmcp-browser",
   "displayName": "FUTMCP · Web App window",
   "icon": "./.claude-plugin/icon.png",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Optional add-on to the FUTMCP plugin on macOS and Windows: opens the EA FC Web App in a separate window of your Chrome or Edge when Claude has no browser for it (no Claude in Chrome and no built-in browser). Without Chrome or Edge it downloads the FUTMCP browser, only after you say yes.",
   "author": {
     "name": "futmcp",
