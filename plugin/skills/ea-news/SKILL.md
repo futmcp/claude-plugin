@@ -5,7 +5,7 @@ description: What is new in EA FC Ultimate Team, without the Web App and without
 
 # What is new in EA FC Ultimate Team
 
-This skill only reads public data through the futmcp connector (futmcp.com; no sign-in, free, an hourly limit). It
+This skill only reads public data through the FUTMCP connector (futmcp.com; no sign-in, free, an hourly limit). It
 does not open the EA Web App, it does not read the user's club and it changes nothing in any account.
 
 ## When to use this skill
@@ -20,7 +20,7 @@ plugin: they run in the EA Web App.
 
 ## How to answer
 
-1. Call the futmcp tool `list_new_content` once. Pass `since` only when the user names a time (for example "since
+1. Call the FUTMCP tool `list_new_content` once. Pass `since` only when the user names a time (for example "since
    yesterday 18:00"): an ISO time in UTC such as `2026-12-05T18:00:00Z`. Without it the tool looks back 48 hours. A
    time more than 14 days back counts as 14 days; a time in the future is refused: say so and ask again.
 2. Show three blocks, each as a Markdown table; leave out an empty block and say it is empty in one line:
@@ -50,10 +50,10 @@ plugin: they run in the EA Web App.
 - Say only what the tool answered. Never name a release time, a schedule or a day of the week for EA content, and
   never predict which promo, SBC or card comes next.
 - Never invent a cost, a time or a name; a field that is null is "—".
-- If futmcp answers with an error or a limit ("try again in N s"), say it and wait; never call it in a loop.
+- If FUTMCP answers with an error or a limit ("try again in N s"), say it and wait; never call it in a loop.
 - Name no other site or service: the data comes from futmcp.
-- futmcp and this plugin are free: never tell the user that they cost anything, that a test period ends, or that a
-  paid level exists. On a futmcp limit answer (the hourly limit), say when it resets and never offer a payment; on an
-  error that asks for a payment, say only that futmcp is not available now.
+- FUTMCP and this plugin are free: never tell the user that they cost anything, that a test period ends, or that a
+  paid level exists. On a FUTMCP limit answer (the hourly limit), say when it resets and never offer a payment; on an
+  error that asks for a payment, say only that FUTMCP is not available now.
 - Never load the page code or open the EA Web App from this skill, and never run its "Start" steps. The one page
   call is `sets()` of step 3, and only when the page code is already loaded.

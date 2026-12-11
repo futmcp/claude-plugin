@@ -1,6 +1,6 @@
 ---
 name: buy-cards
-description: Buy EA FC Ultimate Team players on the transfer market in the EA Web App at the user's max price: the cards the user names, or the cards an SBC still needs. Buy Now in a row, bids on cheap lots, prices from futmcp. Use when the user asks to buy a player or cards, to snipe a card, or to bid on cards.
+description: Buy EA FC Ultimate Team players on the transfer market in the EA Web App at the user's max price: the cards the user names, or the cards an SBC still needs. Buy Now in a row, bids on cheap lots, prices from FUTMCP. Use when the user asks to buy a player or cards, or to bid on cards.
 ---
 
 # Buy cards on the EA FC transfer market
@@ -11,9 +11,9 @@ skill holds the instructions; the page code gives functions and data.
 
 ## When to use this skill
 
-Use it when the user asks to buy one or more players, to snipe a card below a price, or to bid on cheap cards.
+Use it when the user asks to buy one or more players, or to bid on cheap cards. A card below the market price is a snipe: use the skill `snipe-cards`.
 Every buy needs the user's yes to the plan (the cards, the max prices, the total).
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the futmcp browser after the user agrees to download it. The page code
+It needs the FUTMCP connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the FUTMCP browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
@@ -22,9 +22,10 @@ runs inside the EA Web App and works with the club of the logged-in account.
 2. Who or what, and how many: ask only for the criteria the user has not given, as the "Buy cards the user asks for"
    section below says. Never ask about the price: the plugin sets it. For the cards an SBC still needs, the plan is
    `snipePlan` of that SBC, as the "Buy the missing cards" section below says.
-3. Make the plan: `snipeRequestPlan` (or `snipePlan`). A plan with `filters` follows `reference/filter.md`; the max
+3. Make the plan: `snipeRequestPlan` (or `snipePlan`) with `buyMode: 'market'`, as in `snipePlan(setId, challengeId, { buyMode: 'market' })`.
+   `'market'` is the default: the run presses the Web App's Buy Now on the search screen. A plan with `filters` follows `reference/filter.md`; the max
    prices step up by themselves (`reference/steps.md`); bids only when he asks for them (`reference/bid.md`); the plan
-   uses futmcp prices, and only the run itself searches the market (`reference/live.md`).
+   uses FUTMCP prices, and only the run itself searches the market (`reference/live.md`).
 4. Ask ONE question with the choice tool that states the plan's facts. Without his pick, buy nothing.
 5. Start it with `snipeStart({ ...plan, confirmation })` at once after the pick.
 6. Wait with `await snipeWait()` until `running` is false (it answers at a buy, a stop or the end). At each poll, one short line in plain words:

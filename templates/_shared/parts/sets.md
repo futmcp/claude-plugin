@@ -1,9 +1,9 @@
 ## Find the SBC
 
 "Which SBCs are worth doing" is the advice list (skill `sbc-advice`). `sets()` finds a set by name or tab:
-- `await window.futmcpSbc.sets()`: one EA call for all sets, plus one futmcp call. Each set has `type`
+- `await window.futmcpSbc.sets()`: one EA call for all sets, plus one FUTMCP call. Each set has `type`
   (`OPEN_CHALLENGE`, `ONE_CLICK_CHALLENGE` or `MIXED`), `supported` (an estimate from the published texts; `null`:
-  futmcp does not know it yet, or `futmcpEmpty: true`), `category` (the hub tab; `sets({ category: 'Foundations' })`
+  FUTMCP does not know it yet, or `futmcpEmpty: true`), `category` (the hub tab; `sets({ category: 'Foundations' })`
   lists one tab), `repeatable`, `repeatsLeft`, `challengesDone` of `challengesTotal`, and its `challenges`. Show every
   line of `notes`. When the user must pick a set or a challenge, offer them as selectable options ("Rules that always apply").
 - Finished sets (`done: true`) are hidden (a note counts them), and so are sets this account cannot do now (locked,

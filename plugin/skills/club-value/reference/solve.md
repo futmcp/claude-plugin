@@ -4,7 +4,7 @@
 useUnassigned, useStorage })` returns the cheapest squad. Set a `use…` option to false
 only when the user asks to keep that pile out. No market search: `reference/live.md`.
 
-The squad is solved on the futmcp server. If `solve` answers "The solve server is unavailable right now …", say
+The squad is solved on the FUTMCP server. If `solve` answers "The solve server is unavailable right now …", say
 exactly that: nothing was solved or changed. Never build a squad yourself and never call `solve` in a loop; wait about
 a minute (or until the user asks), then run it once more.
 

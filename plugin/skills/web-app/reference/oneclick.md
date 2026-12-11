@@ -9,7 +9,7 @@ A one-click challenge takes club and SBC storage cards for their Item Score unti
    `without80`. Show each option as a table ("Players are always a table") of its `rows`, with the columns Name | Rating |
    Version | Score | Cost | Source | 80+. Source: club, storage, or "buy" (`source: 'market'`). Cost: coins for a
    tradeable card, "keep value" for an untradeable one, the max price for a card to buy. Mark each `high` row in the
-   80+ column. A "buy" row is one named player at its futmcp price (`reference/live.md`). A `bought` row is a card the plugin bought this
+   80+ column. A "buy" row is one named player at its FUTMCP price (`reference/live.md`). A `bought` row is a card the plugin bought this
    session: it costs 0. An untradeable 85+ card costs the price of a market card of its score. Under each
    table: `cards`, `score`, `overshoot`, `submits` (at most 30 cards each), `cost`, `coinsToBuy` with `buys`.
    The user can name `excludeDefIds` (players, club and market), `include: [itemId]` (cards that must be in),

@@ -1,6 +1,6 @@
 <img src="plugin/.claude-plugin/icon.png" alt="futmcp logo" width="96" height="96">
 
-# futmcp
+# FUTMCP
 
 An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
 
@@ -24,7 +24,7 @@ Free. Unofficial. Not affiliated with Electronic Arts.
 You need the Claude desktop app on a computer, and an EA account that can use the EA SPORTS FC Ultimate Team Web App
 (the version of Ultimate Team that runs in a web browser). You sign in to the Web App with your own EA account.
 A plugin is an add-on that gives Claude new abilities. Claude adds plugins from a marketplace: a list of plugins at an
-address. The futmcp marketplace is `futmcp/claude-plugin`, a repository: a public folder of code on GitHub.
+address. The FUTMCP marketplace is `futmcp/claude-plugin`, a repository: a public folder of code on GitHub.
 
 1. Open the Claude desktop app. In the sidebar, click **Customize**.
 2. Click **Plugins**.
@@ -35,9 +35,9 @@ address. The futmcp marketplace is `futmcp/claude-plugin`, a repository: a publi
    futmcp/claude-plugin
    ```
 
-5. Next to the plugin futmcp, click **Install**. The plugin runs no program on your computer.
+5. Next to the plugin FUTMCP, click **Install**. The plugin runs no program on your computer.
 6. On the page of the plugin, open the tab **Connectors**. A connector is the link that lets Claude read live card
-   prices from futmcp.com. Find **futmcp** and connect it. It needs no sign-in and no key.
+   prices from futmcp.com. Find **FUTMCP** and connect it. It needs no sign-in and no key.
 
 Full guide: https://futmcp.com/claude
 
@@ -49,7 +49,7 @@ Start a new chat in Claude and ask:
 What is worth doing in my club today?
 ```
 
-Claude first tells you what is new from EA. If Claude asks if it can use a futmcp tool (an action of the plugin), allow
+Claude first tells you what is new from EA. If Claude asks if it can use a FUTMCP tool (an action of the plugin), allow
 it. The skills use Claude in Chrome or the built-in browser of your Claude app. Sign in to EA in the Web App yourself.
 Claude then shows the plan of the day in the chat.
 
@@ -62,7 +62,7 @@ The same marketplace has a second plugin, `futmcp-browser`. Install it only when
 on a Mac or on Windows (x64): no Claude in Chrome and no built-in browser.
 
 - It opens the Web App in a separate window of your own Chrome or Edge, with its own profile.
-- If the Mac has no Chrome or Edge, it asks you first. After your yes, it downloads the futmcp browser (Chromium,
+- If the Mac has no Chrome or Edge, it asks you first. After your yes, it downloads the FUTMCP browser (Chromium,
   about 180 MB) once. On Windows it downloads no browser: install Edge or Chrome.
 - It is a local program, so Claude tells you at install that the plugin can run code on your computer.
   [BROWSER.md](BROWSER.md) says how to check the file.
@@ -74,9 +74,9 @@ On Windows, Claude does not start `futmcp-browser` as a plugin. Add it to the Cl
 3. Click **Desktop app**. Scroll down to **Extensions** and click **Manage**.
 4. Click **Advanced settings**, then **Install extension**. Select the file `futmcp-browser.mcpb` and click **Preview**.
 5. Click **Install**. If the extension is already there, the button is **Update**.
-6. When Claude asks to use a tool of futmcp browser, click **Always allow**.
+6. When Claude asks to use a tool of FUTMCP browser, click **Always allow**.
 
-To install it in Claude Desktop, open **Customize**, then **Plugins**, then the futmcp marketplace. Next to the plugin
+To install it in Claude Desktop, open **Customize**, then **Plugins**, then the FUTMCP marketplace. Next to the plugin
 futmcp-browser, click **Install**. In Claude Code, run `/plugin install futmcp-browser@futmcp`.
 
 ## You stay in control
@@ -133,6 +133,7 @@ Then ask: "What is worth doing in my club today?"
 | `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
 | `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
 | `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
+| `snipe-cards` | buy cards below their market price: wait for a cheap lot and buy it within your max |
 | `club-value` | see what your club is worth and get a cleanup plan |
 | `web-app` | connect the Web App, find out why it does not work, get a session report |
 | `card-prices` | look up card prices, versions, sales and price history (no Web App) |
@@ -219,7 +220,7 @@ Privacy policy: https://futmcp.com/privacy. Summary: [docs/privacy.md](docs/priv
 
 ## Risk and disclaimer
 
-The futmcp plugin is an unofficial tool. It is not affiliated with, endorsed by, or sponsored by
+The FUTMCP plugin is an unofficial tool. It is not affiliated with, endorsed by, or sponsored by
 Electronic Arts Inc. EA, EA SPORTS, EA SPORTS FC and Ultimate Team are trademarks of
 Electronic Arts Inc. This repository contains no EA code, logos, card art or other EA assets.
 EA's rules restrict third-party tools and automation. Using this plugin may break those rules

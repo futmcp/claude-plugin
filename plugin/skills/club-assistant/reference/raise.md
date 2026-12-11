@@ -21,7 +21,7 @@ the snipe drops the card (`snipeStatus().dropped`) and goes on; with no card lef
 it stops with `no_listings`. Tell the user each dropped card, its max and the lowest price seen (`lowestSeen`: one
 search in six has no max filter; it only looks and never buys; null: none seen). Offer a raise with one number, or
 a new plan without the card: "Azizi: max 4 700 after its steps, lowest seen 5 000. Raise to 5 000, or plan without
-Azizi?" That plan: `solve(setId, challengeId, { excludeDefIds: [<defId>] })` after the stop (futmcp prices, no
+Azizi?" That plan: `solve(setId, challengeId, { excludeDefIds: [<defId>] })` after the stop (FUTMCP prices, no
 market search, a new yes).
 
 `snipeRaise`: only after the user said yes to that exact number, run

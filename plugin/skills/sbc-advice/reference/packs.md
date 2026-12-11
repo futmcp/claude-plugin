@@ -20,15 +20,15 @@ another step. The plugin opens only the user's own packs (Store, My Packs) and n
    (not listed for sale), an untradeable duplicate to SBC storage when the page allows it. Every other card stays in
    the unassigned pile: `leftInUnassigned`, with `why`.
 6. Comment the content for the user: for each pack the cards (`name`, `rating`, `position`, `version`,
-   `tradeable`, futmcp `price`, `duplicate`, `where`), then `summary.best`, `summary.tradeableValue` (futmcp value of the tradeable
+   `tradeable`, FUTMCP `price`, `duplicate`, `where`), then `summary.best`, `summary.tradeableValue` (FUTMCP value of the tradeable
    cards; an untradeable card cannot be sold) and `summary.usefulFor` (SBCs loaded in this session that a card fits;
    only a hint, `solve` checks). Show `stopped`, `notOpened`, `unknown` and every note as they are.
    Then judge them: `reference/packvalue.md`.
 7. Quick sell never runs on your own. When `leftInUnassigned` is not empty, ask a separate question with the choice
-   tool that names the cards and their quick sell value, and each tradeable card's futmcp `price` next to its quick
+   tool that names the cards and their quick sell value, and each tradeable card's FUTMCP `price` next to its quick
    sell value, for example "Quick sell Tanikawa (79, untradeable) for 561 coins?", options "Sell" and "Keep". After his yes, run
    `openPacks({ allowQuickSell: { itemIds: [...], confirmation: '<his words>' } })`; add `packIds` and
-   `confirmation` to open the next packs in the same call. A tradeable card whose futmcp price is above its quick
+   `confirmation` to open the next packs in the same call. A tradeable card whose FUTMCP price is above its quick
    sell value, or unknown, is sold only with `acceptBelowMarket: true` in `allowQuickSell`, after his yes to selling
    it below the market. Only cards that `openPacks` left in the unassigned pile in this session can be quick sold.
 8. Nothing is retried. A pack in `unknown` may or may not be open: ask the user to look at My Packs and the

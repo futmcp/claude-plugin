@@ -5,7 +5,7 @@ The installed skill's submit rule wins over this text. Never click the Web App's
 (`reference/packs.md`: offer them before the next SBC), never as part of a submit.
 
 1. After a `fill` without error, show the user the final squad: `spend` (each card: name, rating, untradeable, or
-   tradeable with its futmcp `price`) and the reward: `reward.challenge`, plus `reward.set` when `reward.setCompletes`
+   tradeable with its FUTMCP `price`) and the reward: `reward.challenge`, plus `reward.set` when `reward.setCompletes`
    is true (it is the last challenge of the set). Then ask with the choice tool. The question states the facts, for
    example "Submit Gold Upgrade: spends 11 cards incl. 83 Hall, reward 3x 79+ pack?", options "Submit" and "Cancel".
 2. `extraYes.rated85` (cards rated 85+) and `extraYes.valuable` (tradeable cards at 10 000 coins or more, or with no

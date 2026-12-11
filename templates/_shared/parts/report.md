@@ -4,7 +4,7 @@ The page shows each buy, listing, submit and pack in a strip at the top of the W
 `window.futmcpSbc.sessionReport()` sums it up since the page code loaded: `bought` and `spentOnBuys`, `listed` and
 `listedBuyNow` (Buy Now asked, not sold), `submitted` with rewards and cards spent, `packs`, `quickSold`, `moved`,
 `warnings`, `yeses` (each yes of the user the plugin spent or gave on, with his words), and `marketSearches` (the
-EA transfer market searches since the page code loaded: those of the snipes and the bids). No EA or futmcp call.
+EA transfer market searches since the page code loaded: those of the snipes and the bids). No EA or FUTMCP call.
 
 1. When the user asks what was done, or before he ends the session after any buy, submit, pack or listing, offer the
    report. Show it as a short table in his language: coins spent, coins asked on the market, SBCs and rewards, packs,

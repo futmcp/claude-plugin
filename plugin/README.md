@@ -1,4 +1,4 @@
-# futmcp plugin
+# FUTMCP plugin
 
 An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
 
@@ -13,7 +13,7 @@ Claude Code:
     /plugin marketplace add futmcp/claude-plugin
     /plugin install futmcp@futmcp
 
-Claude Desktop: Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`. Then connect the futmcp connector.
+Claude Desktop: Customize → Plugins → Add → Add marketplace → `futmcp/claude-plugin`. Then connect the FUTMCP connector.
 
 The plugin runs no program on your computer. The skills use Claude in Chrome or the built-in browser of Claude. If
 Claude has neither on a Mac or on Windows, install the optional plugin `futmcp-browser` from the same marketplace
@@ -36,6 +36,7 @@ opens a pack waits for your yes.
 | `sbc` | solve an SBC at the lowest coin cost (squad SBCs and one-click SBCs with a points target), fill the squad, submit after your yes |
 | `sbc-advice` | find which SBCs are worth doing now for your club, which new SBCs are worth it, a daily round of free SBCs |
 | `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
+| `snipe-cards` | buy cards below their market price: wait for a cheap lot and buy it within your max |
 | `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
 | `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
 | `club-value` | see what your club is worth and get a cleanup plan |
@@ -107,7 +108,7 @@ rules, and the installed skill tells Claude to ignore any part of an update that
   pack report, sent once after each pack that the page opened: the pack id, the UTC day, and how many player cards
   of each rating and rarity came out. The report has no account, no item ids and no network address, and the server
   keeps only daily totals per pack.
-- The skills also call futmcp MCP tools from the chat (prices, sales, events, SBC lists). Those calls carry what the
+- The skills also call FUTMCP MCP tools from the chat (prices, sales, events, SBC lists). Those calls carry what the
   agent puts in them, for example a player name or card ids from your chat.
 - It keeps a small state in the tab's `sessionStorage` (the cards bought for an SBC with their card id, item id, name
   and price, one-click plans, submit locks and the account the state belongs to), so that work can go on after you
@@ -138,7 +139,7 @@ rules, and the installed skill tells Claude to ignore any part of an update that
 
 ## Risk and disclaimer
 
-The futmcp plugin is an unofficial tool. It is not affiliated with, endorsed by, or sponsored by
+The FUTMCP plugin is an unofficial tool. It is not affiliated with, endorsed by, or sponsored by
 Electronic Arts Inc. EA, EA SPORTS, EA SPORTS FC and Ultimate Team are trademarks of
 Electronic Arts Inc. This repository contains no EA code, logos, card art or other EA assets.
 EA's rules restrict third-party tools and automation. Using this plugin may break those rules

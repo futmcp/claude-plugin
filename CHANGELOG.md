@@ -3,6 +3,26 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [Unreleased]
+
+## [0.13.0] - 2026-12-11
+
+### Changed
+- The plugins have new names: "FUTMCP · EA FC 26 Club Assistant FUT" and "FUTMCP · Web App window". The window title
+  starts with "FUTMCP · ", and the Mac app is named FUTMCP.
+- Searches of the EA transfer market now run on the Web App's own search screen, so you see them. A search for a
+  named card uses the exact card, not a name.
+- A buy at the market presses the Web App's own Buy Now on the lot you see. You still say yes first, and the plugin
+  buys only the lot it checked, at the price it checked.
+- Before the first search, the plugin asks EA once for the price range of each card. A card whose max is below the
+  EA minimum is not searched, and the plugin says why.
+- When the Unassigned pile is full, the plugin buys nothing and tells you to make room first.
+- Searches of a bid run wait 3 to 6 seconds between them.
+- The feed shows the lines "Search: ..." and "Buy Now: ...".
+
+### Added
+- The skill `snipe-cards` to buy a card below the market price. The skill `buy-cards` buys at the market.
+
 ## [0.12.0] - 2026-12-10
 
 ### Changed

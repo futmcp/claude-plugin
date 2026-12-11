@@ -5,7 +5,7 @@ When the user asks to find or buy a player or "any N cards like …" (no SBC nee
 1. Ask only for the search criteria he has not given: who or what (a name, or filters) and how many. Never ask
    about the price: the plugin sets it. Bid mode only when he asks for bids.
 2. `await window.futmcpSbc.snipeRequestPlan({ q, count })` with his words: `q` (part of the name), `version`,
-   `position` ("ST"), `league`, `nation`, `club` (values of futmcp list_values), `ratingMin`, `ratingMax`, `count`
+   `position` ("ST"), `league`, `nation`, `club` (values of FUTMCP list_values), `ratingMin`, `ratingMax`, `count`
    (default 1), `maxPrice` only when he named a max per card (the plan never goes above it), `mode: 'bid'` only
    when he asked for bids. A version needs a name.
 3. `choose` in the answer (the name matches several cards): ask once with the choice tool, one option per card,

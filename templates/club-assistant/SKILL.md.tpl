@@ -14,12 +14,12 @@ skill holds the instructions; the page code gives functions and data.
 Use it when the user asks what to do in his club today, asks for help with his club, or makes
 any general request about EA FC Ultimate Team. It opens a session: it reads the club once, shows a short plan, and
 hands each step to the skill that does it. The plan is advice: this skill never buys, submits, sells or opens a pack.
-It needs the futmcp connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the futmcp browser after the user agrees to download it. The page code
+It needs the FUTMCP connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the FUTMCP browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
 ## Steps of this task
 
-1. Once per session, first: call the futmcp tool `list_new_content` once, without `since`. It makes no EA call. Its
+1. Once per session, first: call the FUTMCP tool `list_new_content` once, without `since`. It makes no EA call. Its
    answer gives the lines "New:" and "Ends within 48 h:" of the brief.
 2. At once, give the brief of "Level 0" below. It needs no browser, no Web App and no page code: run nothing in the
    browser before it.
@@ -33,7 +33,7 @@ runs inside the EA Web App and works with the club of the logged-in account.
 4. Once per session, the `snapshot()` loop: `await window.futmcpSbc.snapshot()`, again after `retryInS` s while it
    answers `more: true`. Then `await window.futmcpSbc.advise()`. Never on a timer or in the background. Again
    (`snapshot()` loop, then `advise()`) only after an action or when the user asks.
-   After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or futmcp call.
+   After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or FUTMCP call.
 5. Show the brief, as "The brief" below says.
 6. Ask one question and hand over, as "The choice" below says.
 7. An error of `snapshot` or `advise`: say it in one line, go on with what the user asked; do not loop.

@@ -13,7 +13,7 @@ Claude ◀── short results; a feed on the Web App screen; a session report
 
 The skills in `plugin/skills/` hold the full instructions and the hard rules: your yes before any coin
 spend, submit, sale, quick sell or pack opening, every action visible on the Web App screen, no
-password, no captcha. `card-prices` and `ea-news` read market data and EA news through the futmcp
+password, no captcha. `card-prices` and `ea-news` read market data and EA news through the FUTMCP
 connector (`https://futmcp.com/mcp`) and do not open the Web App. `club-assistant` starts the same way:
 it gives what is new from EA before the Web App is open, and reads your club only after that.
 
