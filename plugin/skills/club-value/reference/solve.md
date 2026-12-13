@@ -23,7 +23,7 @@ looks for a squad that uses all of them. Then:
 - `boughtUsed`: the bought cards the answer keeps; say they are used again, not bought again.
 - `wasted` above 0: tell the user first, with the names from `boughtUnused`, for example: "This plan does not use
   Ifnaoui (bought for 450): 450 coins already spent are lost, unless you sell the card or use it in another SBC."
-  Then ask if he wants this plan (selectable options, as the rules say).
+  In a plan, this line is a fact of the plan question (`reference/plan.md`).
 - A bought card in the unassigned pile is used like a club card (`fill` moves it to the club first). If a note says
   it was not used (`useUnassigned: false`, or the club has the same card), say so.
 - Pass `preferBought: false` only when the user asks for a plan that may leave the bought cards out. Report
@@ -35,7 +35,7 @@ Show the user:
 - the market answer and the saving (`market.saving`, coins saved against the club answer or `null`), with the cards
   to buy and their prices. When `market.pageChecked` is true, say it is "confirmed by EA with concept players"
   (checked before any buy); else it is the plugin's estimate,
-  not checked by EA (`market.uncheckedReason` says why), and a buy needs the user's own yes to that (`reference/snipe.md`);
+  not checked by EA (`market.uncheckedReason` says why): name it in the plan question (`reference/plan.md`);
 - `market.rejectedByEa`: EA accepted no market answer, so there is nothing to buy: say `market.detail`;
 - if `market.unverified` is not empty, say: "the market answer uses requirement readings EA has not confirmed yet;
   EA checks only after the cards are bought", and list those requirements;

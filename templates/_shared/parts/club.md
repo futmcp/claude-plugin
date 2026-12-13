@@ -5,7 +5,8 @@
    short table: tradeable cards and their value; untradeable cards (75+, 80+, 85+) and `fodderValue` (what the same
    cards would cost to buy: not coins he can get); the top 10 tradeable and untradeable cards; cheap tradeable cards
    (`cheapTradeable`, at most 200 each); loans; every note. Values are FUTMCP prices before the 5 % EA tax.
-2. Cleanup: offer only the steps that apply, each with its own question, never one yes for all:
+2. Cleanup for coins now (cards to sell now, SBCs, packs, lots with one answer): `reference/cleanup.md`. Single steps
+   on request, each with its own question:
    - cards in the unassigned pile: `sendUnassignedToClub()` makes a plan (`reference/packs.md`);
    - sold lots on the transfer list: ask "Clear N sold lots?" (options "Clear", "Cancel"), then
      `clearSold({ confirmation: '<question> → Clear' })`; their coins are already in the account;

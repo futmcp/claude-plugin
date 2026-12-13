@@ -37,4 +37,6 @@ runs inside the EA Web App and works with the club of the logged-in account.
 
 {{PART:daily}}
 
+{{PART:where}}
+
 {{CORE}}

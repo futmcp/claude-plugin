@@ -23,7 +23,7 @@ One question for the whole SBC: `solve().summary` lists every outgoing card (nam
 to buy with their max after the automatic steps, `totalCoins`, the reward and the saved SBCs known to lose cards;
 `summary.question` states them all and starts with its id "[plan sq-…]": keep it, also in a translation (a quote
 binds to the summary whose id it carries). Show the table, ask that question (his language, nothing left out), options
-"Submit" / "Cancel". His pick covers this plan only. Club answer: `fill(setId, challengeId, { planToken, confirmation:
+"Do all" / "Cancel" (`reference/plan.md`). His pick covers this plan only. Club answer: `fill(setId, challengeId, { planToken, confirmation:
 '<question> → <pick>' })`, then `submit` with the same quote, unless `fill` notes that the yes does not cover the
 submit (a saved SBC not named, or not every one checked; often so, as `tookFrom` is checked only from lists already
 read): then show `tookFrom` and ask the submit question again. With buys:

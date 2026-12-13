@@ -26,5 +26,6 @@ and packs to handle. One message, one call of the choice tool, then it runs.
    - SBCs: the plan question of `reference/plan.md`.
    - Packs: the packs question of `reference/plan.md`.
 6. Run after the picks: `sellStart(planId, { confirmation: '<sell question> → List' })`, then `clearSold` with the same
-   quote when it named the sold lots; then the SBCs and the packs as `reference/plan.md` says. No more questions.
+   quote when it named the sold lots; then the SBCs and the packs as `reference/plan.md` says. No more questions,
+   except `reference/plan.md` steps 5 and 8 and an unknown result.
 7. End: one line: coins in from the sale (after tax), coins spent on SBCs, the rewards, coins now.

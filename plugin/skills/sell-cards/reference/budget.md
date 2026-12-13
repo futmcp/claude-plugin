@@ -14,7 +14,8 @@ the plan question (`reference/plan.md`): his "Do all" on a question that names t
    one-click plan with `oneClickSubmit(…, { planToken, budget: true })`. A `fill` needs no yes. Held cards: use
    `useProtected` with the held cards rated at most `maxRating` (`reference/cards.md`).
 3. A call that answers "does not fit the budget" or "There is no budget" did nothing: tell the user the reason and
-   ask the normal question for that SBC.
+   ask the normal question for that SBC. Under a plan budget (`reference/plan.md`), its steps 4–6 apply instead: skip
+   the SBC and ask one question for all skipped SBCs at the end; one chat line per SBC.
 4. After each action, one chat line: what was bought and paid, what was submitted, and `budgetGet().budget.left`.
 5. The budget never covers a raise or an overpay, a squad not checked by EA, a buy request (`buy-cards`), sales,
    quick sells, packs or claims: those keep their own question.

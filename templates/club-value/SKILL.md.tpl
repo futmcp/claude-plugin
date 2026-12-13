@@ -1,6 +1,6 @@
 ---
 name: club-value
-description: Read the value of the user's EA FC Ultimate Team club in the EA Web App: total value, the best cards, untradeable cards, cards that only take space, and a cleanup plan (sell, SBC storage, clear the transfer list). Use when the user asks what their club is worth, what is in their club, or to clean up the club.
+description: Read the value of the user's EA FC Ultimate Team club in the EA Web App: total value, the best cards, untradeable cards, cards that only take space. Use when the user asks what their club is worth, what is in their club, or to clean up the club.
 ---
 
 # Club value and cleanup in the EA FC Web App
@@ -27,5 +27,7 @@ A page answer may name a file `reference/<name>.md`: read that file of this skil
 `reference/solve.md`, the rules of a one-click SBC in `reference/oneclick.md`.
 
 {{PART:club}}
+
+{{PART:where}}
 
 {{CORE}}

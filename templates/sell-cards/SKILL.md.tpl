@@ -28,4 +28,6 @@ A page answer may name a file `reference/<name>.md`: read that file of this skil
 
 {{PART:sell}}
 
+{{PART:where}}
+
 {{CORE}}

@@ -2,7 +2,7 @@
 
 One yes for several SBCs, only when each is built from the club: nothing to buy. Cards rated 85+ and tradeable
 cards over 1 000 coins or without a price may be in the round when the table and the question name each of them.
-An SBC that buys keeps its own question (or goes under a budget, `reference/budget.md`).
+An SBC that buys goes into the plan question of `reference/plan.md`.
 
 1. Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
    one-click rows, verdict Do or About even, in server order, at most 8; with `today`, also each row that its `round`

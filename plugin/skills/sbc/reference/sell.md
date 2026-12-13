@@ -1,6 +1,6 @@
 ## Sell club cards on request
 
-Sell only when the user asks. Never list a card without his pick of the list and the prices.
+Sell only on his ask or his pick of the cleanup sale (`reference/cleanup.md`). Never list without his pick of the cards and prices.
 
 1. `await window.futmcpSbc.sellAdvice()` reads the club and the transfer list (read only) and gives `rows`: tradeable
    cards only, most valuable first, at most 30 (`sellAdvice({ offset: nextOffset })` gives the next ones). Named
@@ -30,9 +30,9 @@ Sell only when the user asks. Never list a card without his pick of the list and
    card in `unknown` may or may not be listed (or moved): every sell call is refused until the user looked at the
    transfer list and said what he saw; then `sellAcknowledge({ confirmation: '<his words>' })`. With `retryInS`, wait
    and ask again before a new plan.
-7. Expired lots: when the user asks to relist, `await window.futmcpSbc.relistPlan()` gives a plan with prices
+7. Expired lots: on his ask or in the cleanup sale he picked, `await window.futmcpSbc.relistPlan()` gives a plan with prices
    recomputed the same way (and `rows`); show it, ask the same way ("Relist …"), then `sellStart`. To change a price,
-   `sellPlan` with those item ids. The plugin never relists on its own.
+   `sellPlan` with those item ids. Never relist alone.
 8. "Wait until" is advice only: the plugin does not wait or list later by itself. Quick sell is not part of this; it
    stays in `reference/packs.md`.
 9. One call has 45 s: never loop over pages in it. After a timeout, `currentCall()` says what runs; `cancel()` stops it.

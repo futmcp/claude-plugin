@@ -32,4 +32,6 @@ exchanged for their Item Score up to a points target), or wants the missing card
 
 {{PART:fill}}
 
+{{PART:where}}
+
 {{CORE}}

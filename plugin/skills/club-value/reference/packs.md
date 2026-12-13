@@ -7,7 +7,8 @@ another step. The plugin opens only the user's own packs (Store, My Packs) and n
 
 1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. The
    plugin does not open a player pick pack: the user opens it in the Web App and picks himself.
-2. Ask with the choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
+2. After the packs pick of the plan question (`reference/plan.md`), ask nothing: open as he picked. Else ask with the
+   choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
    Gold Players Pack (2)?", options "Open" and "Cancel".
 3. After his pick, run `await window.futmcpSbc.openPacks({ packIds: [20195, 20195], confirmation: '<his words, or
    question → his pick>' })`, each id once per pack. Prefer `packIds` from `myPacks()` over `all: true`. When the same id

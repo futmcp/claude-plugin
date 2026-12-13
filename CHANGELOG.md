@@ -5,6 +5,16 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-13
+
+### Changed
+- The skills are shorter: the rules for a tab reload, the window, a missing page code, EA errors and the browser
+  download are now separate files that the assistant reads only when it needs them.
+- All skills now follow the one-question plan: no separate questions for a fill, a buy, a submit or packs inside a
+  plan, and the club cleanup goes to `club-cleanup`.
+- After a step, the assistant says what happened in one line; it no longer announces each step before it runs.
+- Update the plugin to get the new texts.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

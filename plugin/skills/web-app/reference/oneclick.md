@@ -15,7 +15,8 @@ A one-click challenge takes club and SBC storage cards for their Item Score unti
    The user can name `excludeDefIds` (players, club and market), `include: [itemId]` (cards that must be in),
    `useProtected: [itemId]` (only those held cards). With `budget.maxCoins`, an option above it is not offered;
    `inBudget` is the best set within it.
-3. Ask with the choice tool: the question states each option's facts, names its `extraYes` cards and holds each
+3. Inside a plan (`reference/plan.md`), these options go into the plan question. Else ask with the choice tool: the
+   question states each option's facts, names its `extraYes` cards and holds each
    `bands[].phrase` word for word with the players it tries, for example "1: exchange 12 cards (85+: Laporte 85),
    loss 270. 2: exchange 4 cards, buy 1 any card rated 85 (score 2100 or more) up to 2400 (Thuram, Palmer).
    Which?"; options "Option 1", "Option 2", "Nothing" (keep each phrase in English, also in a translation). This

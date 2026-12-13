@@ -13,7 +13,7 @@ skill holds the instructions; the page code gives functions and data.
 
 Use it when the user asks what to do in his club today, asks for help with his club, or makes
 any general request about EA FC Ultimate Team. It opens a session: it reads the club once, shows a short plan, and
-hands each step to the skill that does it. The plan is advice: this skill never buys, submits, sells or opens a pack.
+hands each step to the skill that does it. The plan is advice: this skill acts only through the cleanup questions (step 5).
 It needs the FUTMCP connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the FUTMCP browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
@@ -33,7 +33,7 @@ runs inside the EA Web App and works with the club of the logged-in account.
    answers `more: true`. Then `await window.futmcpSbc.advise()`. Never on a timer or in the background. Again
    (`snapshot()` loop, then `advise()`) only after an action or when the user asks.
    After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or FUTMCP call.
-5. Cleanup first, every session: do `reference/cleanup.md` now (its gain line and its questions); then the brief below.
+5. Cleanup first, every session: do `reference/cleanup.md` now; then the brief below, without the rows it covered.
 6. Show the brief, as "The brief" below says. Ask one question and hand over, as "The choice" below says.
 7. An error of `snapshot` or `advise`: say it in one line, go on with what the user asked; do not loop.
 
@@ -145,12 +145,14 @@ or a quick sell: each of them still needs its own yes in the skill that does it.
 - one SBC (`sbc`): skill `sbc`, with its set and challenge (`rows[0]`); several: all at once (`reference/plan.md`);
 - the free SBCs together (`round`): skill `sbc-advice`, its daily round;
 - expired lots to relist (`relist`): skill `sell-cards`;
-- what the club is worth or a cleanup: skill `club-value`.
+- what the club is worth: skill `club-value`; a cleanup: skill `club-cleanup`.
 "Not now": stop; say that the user can ask "what do I do today?" at any time.
 
 For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,
 of, title, waiting: true })`: `step` is its place in the plan, `of` the number of actions in the plan (both 1..20),
 `title` its title (at most 80 characters). Call `planShow(null)` when the plan of the day ends ("Not now", or no
 action left). The strip on the page only shows the step; a click on it is never a yes.
+
+{{PART:where}}
 
 {{CORE}}
