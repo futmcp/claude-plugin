@@ -5,6 +5,19 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
+### Added
+- New skill `club-cleanup`: it reads your club and your squad and shows what makes coins now. It lists the cards to
+  sell now and why (the price falls, the price is at the top of its week, or this hour sells highest), the SBCs worth
+  doing, expired and sold lots, and packs. One line shows the gain. You answer once, then it runs.
+- The club assistant starts every session with this cleanup.
+
+### Changed
+- Shorter answers: the first line is the gain or the answer in coins, then a table, then one question.
+- Sell advice: each card says why now is a good time to sell (`signal`), or that the price is normal.
+- Update the plugin to get the new skill and texts.
+
 ## [1.2.0] - 2026-12-13
 
 ### Changed

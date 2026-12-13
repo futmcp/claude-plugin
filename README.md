@@ -128,6 +128,7 @@ Then ask: "What is worth doing in my club today?"
 | Skill | Use it to |
 |---|---|
 | `club-assistant` | get a short plan of what to do in your club today, then run each step with your yes |
+| `club-cleanup` | see what to sell now from your club and squad, which SBCs to do, and do it all with one yes |
 | `sbc` | solve an SBC at the lowest coin cost (squad SBCs and one-click SBCs with a points target), fill the squad, submit after your yes |
 | `sbc-advice` | find which SBCs are worth doing now for your club, which new SBCs are worth it, a daily round of free SBCs |
 | `buy-cards` | buy the cards you name or the cards an SBC needs, at your max price |
