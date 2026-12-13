@@ -5,6 +5,12 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-13
+
+### Changed
+- The plugin name says EA FC 27, the current game: "FUTMCP · EA FC 27 Club Assistant FUT". Before, it said FC 26.
+  Nothing else changed.
+
 ## [1.1.1] - 2026-12-11
 
 ### Fixed
