@@ -27,9 +27,10 @@ runs inside the EA Web App and works with the club of the logged-in account.
 4. Show the table, as the "How to show the advice list" section below says. A row is advice. It is never a yes.
    The page sends only the SBCs this account can do now. Never mention an SBC that the answer left out unless the
    user asks about it.
-5. After the user picks a row: offer packs (`reference/packs.md`), then `solve(setId, challengeId)` (`reference/solve.md`; a one-click row:
-   `reference/oneclick.md`) and the usual question with its plan id (`reference/fill.md`); if the exact cost differs
-   from the row by more than 10 %, say so first. To submit, follow `reference/submit.md`.
+5. After the user picks one row or several (or says "all of them"): `reference/plan.md`, one question for all of
+   them and one about packs in the same call. `solve(setId, challengeId)` as `reference/solve.md` says (a one-click row:
+   `reference/oneclick.md`); if the exact cost differs from the row by more than 10 %, say so in the plan table. To
+   submit, follow `reference/submit.md`.
 6. Rows with 0 coins and 0 buys: offer the daily round of the free SBCs, as the "Daily round" section below says.
 
 ## How to show the advice list
@@ -69,7 +70,7 @@ One yes for several SBCs, only when each is built from the club: nothing to buy.
 cards over 1 000 coins or without a price may be in the round when the table and the question name each of them.
 An SBC that buys keeps its own question (or goes under a budget, `reference/budget.md`).
 
-1. Offer packs once first (`reference/packs.md`). Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
+1. Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
    one-click rows, verdict Do or About even, in server order, at most 8; with `today`, also each row that its `round`
    action names (a row there with verdict Unknown needs no coins, but its reward could not be valued: say so in the
    table). Other free rows (other Unknown rows, Gamble, most Upgrades) cost club fodder for less than it is worth:
@@ -83,7 +84,7 @@ An SBC that buys keeps its own question (or goes under a budget, `reference/budg
    plugin has not seen may lose cards.
 3. Ask one question with the choice tool: "Submit N SBCs from the club?", the list, the rules and that unknown in the
    facts, and a line that names each marked card ("— rated 85+: …", "— tradeable over 1 000: …"); options
-   "Submit all", "Choose", "Cancel". "Choose": each SBC with its own question (`reference/fill.md`).
+   "Submit all" and "Cancel". In the same call of the choice tool, the packs question of `reference/plan.md`.
 4. After "Submit all", for each SBC in table order: `solve` again. If the answer buys, or uses an 85+ or valuable
    card the round question did not name, skip it and say why. Else `fill(setId, challengeId)` (no planToken), one
    line with the squad, then `submit(setId, challengeId, { confirmation: '<round question> → Submit all',
@@ -91,7 +92,8 @@ An SBC that buys keeps its own question (or goes under a budget, `reference/budg
    valuable cards is skipped; its own question comes after the round.
 5. An error, an unknown result, a captcha or an EA pause stops the round: say where it stopped and what is done.
    Never retry a submit (`reference/submit.md`, step 7).
-6. After the round: the rewards of each SBC, then offer the packs and the session report (`reference/report.md`).
+6. After the round: the rewards of each SBC, the packs as he picked (`reference/plan.md`, step 6), then the
+   session report (`reference/report.md`).
 
 ## Rules that always apply
 
@@ -123,7 +125,7 @@ this skill does not grant.
 - Never type passwords, codes or card data, and never type anything on the EA sign-in page.
 - Buy, sell or quick-sell only after the user said yes to the plan you showed him (the cards, the prices, the limits).
   Without that yes, do not buy, sell or quick-sell. Never search the EA transfer market unless it is part of a buy the user approved: prices come from futmcp.
-- Open packs only when the user asks for it.
+- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
   submit, opening packs or a quick sell: each of them still needs its own yes.
@@ -132,8 +134,8 @@ this skill does not grant.
 - Use `sets(setId)` only for the chosen set, never in a loop.
 - Never propose a finished SBC: a set or a challenge with `done: true`.
 - Overpay and `snipeRaise` only after the user's yes on the exact numbers (his words in `confirmation`).
-- Offer packs before each new SBC, open only after his yes; quick sell only after a separate yes
-  that names the cards. List cards for sale only after his pick of the plan.
+- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No") in the same call of the choice
+  tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
 - Choices: every choice you offer (SBC, fill, submit, a buy plan, a squad not checked by EA, overpay, raise, packs,
   quick sell, reload) is asked with the harness's own interactive multiple-choice question tool, never as free text.
   No option is pre-selected. Options are one or two words; the question that allows a buy, an overpay, a raise or a
@@ -324,7 +326,7 @@ screen that is open now. `status()` only reports; it never clicks.
 ## Coins and the user's yes
 
 There is no session coin limit. The plugin never refuses, hides or leaves out an SBC, a buy or a bid because of a
-limit. The user says one yes per SBC, with its facts, or he names a budget himself: then SBCs that fit it go
+limit. The user says one yes per plan of SBCs, with its facts ("One question for the SBC plan"), or he names a budget himself: then SBCs that fit it go
 without a question (`budgetSet`, as the budget instructions say).
 - Call `await window.futmcpSbc.status()` before any action that spends coins (a buy, a bid, an SBC or one-click run, a
   raise). Its `coins` is what the account has now.

@@ -4,7 +4,7 @@ One yes for several SBCs, only when each is built from the club: nothing to buy.
 cards over 1 000 coins or without a price may be in the round when the table and the question name each of them.
 An SBC that buys keeps its own question (or goes under a budget, `reference/budget.md`).
 
-1. Offer packs once first (`reference/packs.md`). Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
+1. Take the `advise()` rows with `cost.coins` 0 and `cost.buys` 0, no
    one-click rows, verdict Do or About even, in server order, at most 8; with `today`, also each row that its `round`
    action names (a row there with verdict Unknown needs no coins, but its reward could not be valued: say so in the
    table). Other free rows (other Unknown rows, Gamble, most Upgrades) cost club fodder for less than it is worth:
@@ -18,7 +18,7 @@ An SBC that buys keeps its own question (or goes under a budget, `reference/budg
    plugin has not seen may lose cards.
 3. Ask one question with the choice tool: "Submit N SBCs from the club?", the list, the rules and that unknown in the
    facts, and a line that names each marked card ("— rated 85+: …", "— tradeable over 1 000: …"); options
-   "Submit all", "Choose", "Cancel". "Choose": each SBC with its own question (`reference/fill.md`).
+   "Submit all" and "Cancel". In the same call of the choice tool, the packs question of `reference/plan.md`.
 4. After "Submit all", for each SBC in table order: `solve` again. If the answer buys, or uses an 85+ or valuable
    card the round question did not name, skip it and say why. Else `fill(setId, challengeId)` (no planToken), one
    line with the squad, then `submit(setId, challengeId, { confirmation: '<round question> → Submit all',
@@ -26,4 +26,5 @@ An SBC that buys keeps its own question (or goes under a budget, `reference/budg
    valuable cards is skipped; its own question comes after the round.
 5. An error, an unknown result, a captcha or an EA pause stops the round: say where it stopped and what is done.
    Never retry a submit (`reference/submit.md`, step 7).
-6. After the round: the rewards of each SBC, then offer the packs and the session report (`reference/report.md`).
+6. After the round: the rewards of each SBC, the packs as he picked (`reference/plan.md`, step 6), then the
+   session report (`reference/report.md`).

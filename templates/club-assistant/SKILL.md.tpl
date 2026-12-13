@@ -143,7 +143,7 @@ the tool allows fewer options, keep the first ones and "Not now"; the user can n
 The pick only chooses the next step. It is never the yes for a buy, a fill, a submit, opening packs, a sale, a listing
 or a quick sell: each of them still needs its own yes in the skill that does it. Hand over at once, by the `kind` of the action:
 - packs and the unassigned pile (`collect`): skill `open-packs`;
-- one SBC (`sbc`): skill `sbc`, with its set and challenge (`rows[0]` of the action);
+- one SBC (`sbc`): skill `sbc`, with its set and challenge (`rows[0]`); several: all at once (`reference/plan.md`);
 - the free SBCs together (`round`): skill `sbc-advice`, its daily round;
 - expired lots to relist (`relist`): skill `sell-cards`;
 - what the club is worth or a cleanup: skill `club-value`.

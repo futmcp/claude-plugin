@@ -18,8 +18,10 @@ exchanged for their Item Score up to a points target), or wants the missing card
 
 1. Do the "Start" steps below, then "Check the page".
 2. Find the SBC: `sets()`, as the "Find the SBC" section below says.
-3. Solve it: `solve(setId, challengeId)`, as the "Find the cheapest squad" section below says.
-4. Fill the squad only after the user's pick, as the "Fill the squad from the club" section below says.
+3. Solve it: `solve(setId, challengeId)`, as the "Find the cheapest squad" section below says. One SBC or several:
+   read `reference/plan.md` first. The user answers ONE question for the whole plan, plus one about packs in the
+   same call; then fill, buy and submit run without more questions.
+4. Fill the squad, as the "Fill the squad from the club" section below says.
 5. Submit only after his yes: read `reference/submit.md` first.
 6. A buy of the missing cards: read `reference/snipe.md` first.
 7. One-click SBC (a score target): read `reference/oneclick.md`; a buy for it: `reference/oneclickbuy.md`.

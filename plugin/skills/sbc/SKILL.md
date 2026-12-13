@@ -18,8 +18,10 @@ exchanged for their Item Score up to a points target), or wants the missing card
 
 1. Do the "Start" steps below, then "Check the page".
 2. Find the SBC: `sets()`, as the "Find the SBC" section below says.
-3. Solve it: `solve(setId, challengeId)`, as the "Find the cheapest squad" section below says.
-4. Fill the squad only after the user's pick, as the "Fill the squad from the club" section below says.
+3. Solve it: `solve(setId, challengeId)`, as the "Find the cheapest squad" section below says. One SBC or several:
+   read `reference/plan.md` first. The user answers ONE question for the whole plan, plus one about packs in the
+   same call; then fill, buy and submit run without more questions.
+4. Fill the squad, as the "Fill the squad from the club" section below says.
 5. Submit only after his yes: read `reference/submit.md` first.
 6. A buy of the missing cards: read `reference/snipe.md` first.
 7. One-click SBC (a score target): read `reference/oneclick.md`; a buy for it: `reference/oneclickbuy.md`.
@@ -99,9 +101,8 @@ are used like any other card. `preferKeep` only on the user's request; `referenc
 
 ## Fill the squad from the club
 
-When the club answer is good, ask with the choice tool ("How to ask and what counts as a pick"); the question names the challenge and the
-cards that go in, for example "Put in Gold Upgrade: 11 club cards?", options "Place" and "Cancel".
-Only after that pick, run
+Never ask a separate question for the fill: the one plan question (`reference/plan.md`) covers it. Only after that
+pick (or under a budget), run
 `await window.futmcpSbc.fill(setId, challengeId)`. It puts the cards in the challenge and saves it. It does not submit.
 To submit, follow `reference/submit.md`: it needs this answer's `squadToken`, `spend`, `reward` and `extraYes`. Never
 click the Web App's Submit button. `fill` first opens the challenge on screen, then places the cards one by one with a
@@ -164,7 +165,7 @@ this skill does not grant.
 - Never type passwords, codes or card data, and never type anything on the EA sign-in page.
 - Buy, sell or quick-sell only after the user said yes to the plan you showed him (the cards, the prices, the limits).
   Without that yes, do not buy, sell or quick-sell. Never search the EA transfer market unless it is part of a buy the user approved: prices come from futmcp.
-- Open packs only when the user asks for it.
+- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
   submit, opening packs or a quick sell: each of them still needs its own yes.
@@ -173,8 +174,8 @@ this skill does not grant.
 - Use `sets(setId)` only for the chosen set, never in a loop.
 - Never propose a finished SBC: a set or a challenge with `done: true`.
 - Overpay and `snipeRaise` only after the user's yes on the exact numbers (his words in `confirmation`).
-- Offer packs before each new SBC, open only after his yes; quick sell only after a separate yes
-  that names the cards. List cards for sale only after his pick of the plan.
+- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No") in the same call of the choice
+  tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
 - Choices: every choice you offer (SBC, fill, submit, a buy plan, a squad not checked by EA, overpay, raise, packs,
   quick sell, reload) is asked with the harness's own interactive multiple-choice question tool, never as free text.
   No option is pre-selected. Options are one or two words; the question that allows a buy, an overpay, a raise or a
@@ -365,7 +366,7 @@ screen that is open now. `status()` only reports; it never clicks.
 ## Coins and the user's yes
 
 There is no session coin limit. The plugin never refuses, hides or leaves out an SBC, a buy or a bid because of a
-limit. The user says one yes per SBC, with its facts, or he names a budget himself: then SBCs that fit it go
+limit. The user says one yes per plan of SBCs, with its facts ("One question for the SBC plan"), or he names a budget himself: then SBCs that fit it go
 without a question (`budgetSet`, as the budget instructions say).
 - Call `await window.futmcpSbc.status()` before any action that spends coins (a buy, a bid, an SBC or one-click run, a
   raise). Its `coins` is what the account has now.

@@ -2,7 +2,7 @@
 
 The installed skill's submit rule wins over this text. Never click the Web App's Submit button: submit only with
 `window.futmcpSbc.submit`, and only for an SBC the plugin filled in this session. Open the reward packs only after his yes
-(`reference/packs.md`: offer them before the next SBC), never as part of a submit.
+(the packs pick of the plan question, `reference/plan.md`), never as part of a submit.
 
 1. After a `fill` without error, show the user the final squad: `spend` (each card: name, rating, untradeable, or
    tradeable with its FUTMCP `price`) and the reward: `reward.challenge`, plus `reward.set` when `reward.setCompletes`

@@ -5,6 +5,15 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
+### Changed
+- SBCs need only one answer from you. The plugin shows the plan for one SBC or several (cards that go, cards to buy,
+  coins, rewards) and asks once. After your yes, it fills, buys and submits all of them without more questions.
+- Packs are asked once, together with the plan: open them now, after the SBCs, or not. Before, the plugin asked
+  before each SBC.
+- Update the plugin to get the new skill texts.
+
 ## [1.1.2] - 2026-12-13
 
 ### Changed

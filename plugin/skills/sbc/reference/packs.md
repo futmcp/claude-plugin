@@ -1,9 +1,8 @@
 ## Open own packs on request
 
-Before each new SBC (before `solve` of the SBC the user picked), offer to open his own packs first: run `myPacks()`;
-if it lists packs that are not a player pick, ask with the choice tool, for example "Open 2 packs before Gold
-Upgrade? Their cards can go into it.", options "Open" and "Not now". "Not now": go on with the SBC. Open
-packs only after his "Open" or when he asks for it in the chat. Never open a pack without that, or as part of
+Before SBCs, ask about packs only once per plan, in the same call of the choice tool as the plan question
+(`reference/plan.md`): options "Now", "After" and "No". Never ask about packs before each SBC or after each submit.
+Open packs only after that pick, his "Open" below, or when he asks for it in the chat. Never open a pack without that, or as part of
 another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
 
 1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. The
@@ -37,4 +36,4 @@ another step. The plugin opens only the user's own packs (Store, My Packs) and n
 
 Unassigned cards block opening packs. `sendUnassignedToClub()` only makes a plan (`toClub`, `toStorage` for
 duplicates, `stays`, `question`); after his pick run it with `{ planToken, confirmation: '<question> → <pick>' }`.
-After a submit, offer it once. It never sells a card.
+Offer it once, at the end of the SBC plan (`reference/plan.md`, step 8). It never sells a card.

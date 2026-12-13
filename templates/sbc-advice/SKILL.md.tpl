@@ -27,9 +27,10 @@ runs inside the EA Web App and works with the club of the logged-in account.
 4. Show the table, as the "How to show the advice list" section below says. A row is advice. It is never a yes.
    The page sends only the SBCs this account can do now. Never mention an SBC that the answer left out unless the
    user asks about it.
-5. After the user picks a row: offer packs (`reference/packs.md`), then `solve(setId, challengeId)` (`reference/solve.md`; a one-click row:
-   `reference/oneclick.md`) and the usual question with its plan id (`reference/fill.md`); if the exact cost differs
-   from the row by more than 10 %, say so first. To submit, follow `reference/submit.md`.
+5. After the user picks one row or several (or says "all of them"): `reference/plan.md`, one question for all of
+   them and one about packs in the same call. `solve(setId, challengeId)` as `reference/solve.md` says (a one-click row:
+   `reference/oneclick.md`); if the exact cost differs from the row by more than 10 %, say so in the plan table. To
+   submit, follow `reference/submit.md`.
 6. Rows with 0 coins and 0 buys: offer the daily round of the free SBCs, as the "Daily round" section below says.
 
 {{PART:advice}}

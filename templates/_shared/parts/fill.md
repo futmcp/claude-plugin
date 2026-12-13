@@ -1,8 +1,7 @@
 ## Fill the squad from the club
 
-When the club answer is good, ask with the choice tool ("How to ask and what counts as a pick"); the question names the challenge and the
-cards that go in, for example "Put in Gold Upgrade: 11 club cards?", options "Place" and "Cancel".
-Only after that pick, run
+Never ask a separate question for the fill: the one plan question (`reference/plan.md`) covers it. Only after that
+pick (or under a budget), run
 `await window.futmcpSbc.fill(setId, challengeId)`. It puts the cards in the challenge and saves it. It does not submit.
 To submit, follow `reference/submit.md`: it needs this answer's `squadToken`, `spend`, `reward` and `extraYes`. Never
 click the Web App's Submit button. `fill` first opens the challenge on screen, then places the cards one by one with a
