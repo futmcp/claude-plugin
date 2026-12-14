@@ -1,6 +1,6 @@
 # FUTMCP plugin
 
-An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
+An AI agent for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
 
 The skills tell the AI agent how to work; the page code they load runs inside the EA Web App tab.
 

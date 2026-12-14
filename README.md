@@ -2,7 +2,7 @@
 
 # FUTMCP
 
-An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
+An AI agent for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.
 
 A plugin for Claude. It solves Squad Building Challenges from your own club at the lowest coin
 cost, fills the squad, and buys only the cards you still need. It works in the Web App window on

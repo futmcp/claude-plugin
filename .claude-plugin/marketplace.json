@@ -4,9 +4,9 @@
   "owner": { "name": "futmcp", "url": "https://futmcp.com" },
   "plugins": [{
     "name": "futmcp",
-    "displayName": "FUTMCP · EA FC 27 Club Assistant FUT",
+    "displayName": "FUTMCP · EA FC 27 AI Agent",
     "source": "./plugin",
-    "description": "An assistant for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
+    "description": "An AI agent for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
     "category": "gaming",
     "tags": ["ea-fc", "ultimate-team", "fut", "sbc", "sbc-solver"]
   }, {
