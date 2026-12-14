@@ -5,6 +5,11 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-14
+
+### Changed
+- The plugin name says FUT: "FUTMCP · EA FC 27 FUT AI Agent". The skills did not change.
+
 ## [1.4.1] - 2026-12-14
 
 ### Changed
