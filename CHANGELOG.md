@@ -5,6 +5,12 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-16
+
+### Fixed
+- `best-squad` reads your active squad again: it compares the formations with your own squad and shows the gain.
+  Before, it always said that your squad could not be read.
+
 ## [1.5.0] - 2026-12-16
 
 ### Added
