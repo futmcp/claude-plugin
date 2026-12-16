@@ -33,20 +33,18 @@ A page answer may name a file `reference/<name>.md`: read that file of this skil
 
 Before SBCs, ask about packs only once per plan, in the same call of the choice tool as the plan question
 (`reference/plan.md`): options "Now", "After" and "No". Never ask about packs before each SBC or after each submit.
-Open packs only after that pick, his "Open" below, or when he asks for it in the chat. Never open a pack without that, or as part of
-another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
+Open packs only after that pick, his "Open" below or his ask in the chat, never as part of another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
 
-1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. The
-   plugin does not open a player pick pack: the user opens it in the Web App and picks himself.
-2. After the packs pick of the plan question (`reference/plan.md`), ask nothing: open as he picked. Else ask with the
-   choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
+1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. A player
+   pick pack is never opened: the user opens it in the Web App and picks himself.
+2. After the packs pick of the plan question (`reference/plan.md`) or when he picked an option that names the packs
+   ("Open packs (N)"), ask nothing: open as he picked. Else ask with the choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
    Gold Players Pack (2)?", options "Open" and "Cancel".
 3. After his pick, run `await window.futmcpSbc.openPacks({ packIds: [20195, 20195], confirmation: '<his words, or
    question → his pick>' })`, each id once per pack. Prefer `packIds` from `myPacks()` over `all: true`. When the same id
    is in My Packs both tradeable and untradeable, pass `{ packId, tradeable }` for the kind he chose. At most 3
    packs per call. It opens them one by one via the EA queue.
-4. EA opens no pack while items remain in the unassigned pile. If the call says so, ask the user to sort them in the
-   Web App first.
+4. EA opens no pack while items remain in the unassigned pile. If the call says so, ask the user to sort them first.
 5. Each card goes where the Web App would put it: a new card to the club, a tradeable duplicate to the transfer list
    (not listed for sale), an untradeable duplicate to SBC storage when the page allows it. Every other card stays in
    the unassigned pile: `leftInUnassigned`, with `why`.
@@ -78,8 +76,9 @@ XP, a pack, an Evolutions slot token) are redeemed. The question names each with
 
 1. `await window.futmcpSbc.collectAll()` (no words) reads what can be claimed and the own packs: `claimable`
    (category / group and its rewards), `packs`, `playerPicks`, `question`, notes. Nothing changes.
-2. Show it in a short table and ask `question` as it is (his language) with the choice tool; options "Claim all"
-   and "Not now".
+2. Show it in a short table. If he already picked an option that names the packs or the rewards ("Open packs (N)" of
+   `club-assistant`), ask nothing: go to step 3 with `confirmation: '<that question> → <option>'`. Else ask
+   `question` as it is (his language) with the choice tool; options "Claim all" and "Not now".
 3. After "Claim all": `collectAll({ confirmation: '<question> → Claim all' })`. It claims each ready group like
    the Web App's Claim All, moves the unassigned cards (new ones to the club, duplicates to SBC storage), and opens
    packs one by one, as many as fit in the call; cosmetic duplicates are quick sold first. While it answers `more: true`, call it
@@ -143,7 +142,8 @@ this skill does not grant.
 - Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
-  submit, opening packs or a quick sell: each of them still needs its own yes.
+  submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
+  the yes to open them: never ask about them again.
 - Never bypass a captcha. The user solves it himself. Never get around a limit of the EA Web App or of futmcp.
 - One call at a time. The Web App allows one session per account.
 - Use `sets(setId)` only for the chosen set, never in a loop.
@@ -190,9 +190,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 11. If the answer is undefined
-   or its `level` is below 11, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 11, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
+   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('open-packs')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -318,6 +318,13 @@ Every skill that can spend, submit or sell club cards follows this, also when it
   one-click exchange, snipe, sale or quick sell that holds one (`code: 'protected_card'`, nothing sent to EA). Tell him
   so once. Only his own answer changes the list. `protect` replaces the whole list: when he adds or removes a card,
   pass the FULL new list (`[]` clears it), then show the new list from `settings().protected`.
+
+## Language
+
+Write every question, option, header, table and report in the language of the user's last message. English words in
+quotes in these instructions give the meaning, not the text: translate them ("Do all", "Cancel", "Now" for a user who
+writes in Russian are Russian words). Keep the names of cards, SBCs, packs and squads as the Web App shows them. A
+`confirmation` quotes the question and his pick as he saw them, in his language.
 
 ## How to ask and what counts as a pick
 

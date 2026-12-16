@@ -2,20 +2,18 @@
 
 Before SBCs, ask about packs only once per plan, in the same call of the choice tool as the plan question
 (`reference/plan.md`): options "Now", "After" and "No". Never ask about packs before each SBC or after each submit.
-Open packs only after that pick, his "Open" below, or when he asks for it in the chat. Never open a pack without that, or as part of
-another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
+Open packs only after that pick, his "Open" below or his ask in the chat, never as part of another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
 
-1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. The
-   plugin does not open a player pick pack: the user opens it in the Web App and picks himself.
-2. After the packs pick of the plan question (`reference/plan.md`), ask nothing: open as he picked. Else ask with the
-   choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
+1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. A player
+   pick pack is never opened: the user opens it in the Web App and picks himself.
+2. After the packs pick of the plan question (`reference/plan.md`) or when he picked an option that names the packs
+   ("Open packs (N)"), ask nothing: open as he picked. Else ask with the choice tool. The question says which packs and how many, for example "Open 2 packs: 3x 79+
    Gold Players Pack (2)?", options "Open" and "Cancel".
 3. After his pick, run `await window.futmcpSbc.openPacks({ packIds: [20195, 20195], confirmation: '<his words, or
    question → his pick>' })`, each id once per pack. Prefer `packIds` from `myPacks()` over `all: true`. When the same id
    is in My Packs both tradeable and untradeable, pass `{ packId, tradeable }` for the kind he chose. At most 3
    packs per call. It opens them one by one via the EA queue.
-4. EA opens no pack while items remain in the unassigned pile. If the call says so, ask the user to sort them in the
-   Web App first.
+4. EA opens no pack while items remain in the unassigned pile. If the call says so, ask the user to sort them first.
 5. Each card goes where the Web App would put it: a new card to the club, a tradeable duplicate to the transfer list
    (not listed for sale), an untradeable duplicate to SBC storage when the page allows it. Every other card stays in
    the unassigned pile: `leftInUnassigned`, with `why`.

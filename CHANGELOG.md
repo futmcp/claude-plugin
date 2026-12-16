@@ -5,6 +5,21 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-16
+
+### Changed
+- The skills have new text: update the plugin to get it.
+- Questions, options and reports are in the language you write in. Before, the options were often in English.
+- The SBC lists show at most three SBCs, the ones most worth doing now, and one line for the rest. Ask to see the
+  others.
+- `best-squad` says in one line what the squad strength means.
+
+### Added
+- `best-squad` opens the new concept squad on the Web App screen, so you see it at once.
+
+### Fixed
+- Opening packs needs one yes only. Before, the plugin asked a second time after you picked "Open packs".
+
 ## [1.6.0] - 2026-12-16
 
 ### Changed

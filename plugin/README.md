@@ -24,7 +24,7 @@ Also for ChatGPT: the same skills run in the ChatGPT desktop app on macOS. See h
 ## Start here
 
 Ask "what do I do in my club today?" The `club-assistant` skill first gives what is new from EA and what ends
-within 48 hours, before the Web App is open. Then it reads your club once, shows at most five actions in
+within 48 hours, before the Web App is open. Then it reads your club once, shows at most three actions in
 order, and hands each one to the skill that does it. Every action that spends coins, submits an SBC, sells a card or
 opens a pack waits for your yes.
 

@@ -44,57 +44,47 @@ A page answer may name a file `reference/<name>.md`: read that file of this skil
 
 The brief is the plan of the day, made from the `advise()` answer. The plan comes from the server, and the page only
 checks it: keep its order and never rank it again yourself. The plan of the day is information. It is never a yes for a
-buy, a fill, a submit, opening packs, a sale, a listing or a quick sell.
+buy, a fill, a submit, a sale, a listing or a quick sell.
 
 ### With a plan for today (`today` is set)
 
-1. Action rows: `today.actions` in the order given. The page passes all the server's actions (up to 8); show the
-   first five, at most five rows, and give the rest in one line "and N more" (N = `today.actions.length` − 5). The
-   user can ask for them. One table:
+1. Action rows: `today.actions` in the order given: at most three actions, the first three. Short: nobody reads a
+   long list. One table:
 
-   | Action | Coins | Value | Reward | Time | Ends | Reward tradeable |
+   | Action | Coins | Reward | Ends |
 
    - Action: `title`; add "(new)" when `new` is true, and "lowest priority" when `lastPriority` is true.
-   - Coins: `coins`. Value: `value`; "—" when null. With `basis: 'published'` add "price from your club not checked
-     yet".
-   - Reward: `reward.parts` texts (joined with ", ") of the `advise().rows` row of the action's first `rows` item.
-   - Time: "~`minutes` min". Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
-   - Reward tradeable: `tradeable` as a word: tradeable, untradeable, mixed, — for `none`.
+   - Coins: `coins`. Reward: `reward.parts` texts (joined with ", ") of the `advise().rows` row of the action's first
+     `rows` item. Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
+   - Under the table, when more actions are left, one line: "N more actions can be done: say if you want to see them"
+     (N = `today.actions.length` − 3). Show them only when the user asks; then add Value, Time and Reward tradeable.
 2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade, pack and player-pick SBCs with no end
    time or with repeats without a limit; one with an end time and a limit of repeats keeps its place) at the end of
-   `today.actions`: keep them there, and their row says "lowest priority". When they are in the rest after the first
-   five, the "and N more" line adds "incl. Upgrade SBCs at the end: lowest priority".
-3. For each item of `today.skip` (at most two), one line "Skip: <name> costs <gives> for a reward of about
-   <returns>", with the reward tradeable word (`rewardTradeable` of the row of `rows` with the same set and challenge).
-4. `today.unknownNew` above 0: one line "Unknown: N new SBCs are not rated against your club yet".
-5. `today.expiring`: one line "Ends within 48 h:" with each `setName` and the time left from `ends`.
-6. `today.priceAgeS` above 3600: say "prices from N hours ago".
-7. With no action in `today.actions`, the brief says: "Nothing is worth doing today." This is a valid brief; then the
-   lines of 3 to 6, if any.
+   `today.actions`: keep them there, and their row says "lowest priority".
+3. `today.priceAgeS` above 3600: say "prices from N hours ago".
+4. With no action in `today.actions`, the brief says: "Nothing is worth doing today." This is a valid brief.
+5. Only when the user asks: `today.skip` ("Skip: <name> costs <gives> for a reward of about <returns>"),
+   `today.unknownNew` and `today.expiring`.
 
 ### Without a plan for today (`today: null`)
 
 The note "The advice server sent no plan for today; show the rows." means an older advice server. Then make the brief
 from `rows`, as below.
 
-1. Action rows: the rows with verdict `do` or `even` (`Do`, `About even`) without `lastPriority`, in the server order,
-   at most five. One table:
+1. Action rows: the rows with verdict `do` or `even` (`Do`, `About even`) without `lastPriority`, in the server order:
+   at most three SBCs, the first three. One table:
 
-   | SBC | Verdict | Coins | Value | Reward | Ends | Reward tradeable |
+   | SBC | Coins | Reward | Ends |
 
    - SBC: the row name (a one-click row adds its `scoreTarget`, for example "45 OVR Challenge (100 000 Item Score)").
-   - Verdict: the word as `reference/advice.md` says (`Do`, `About even`). Reward: `reward.parts` texts, joined with ", ".
-   - Coins: `cost.coins`. Value: `reward.usual` − `cost.total`; "—" when one of them is null.
-   - Ends: `ends` (unix seconds) as the time left, for example "2 d 5 h"; "—" when null.
-   - Reward tradeable: `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown.
-2. Upgrade rows come last. The rows with `lastPriority` are never one of the five: one line under the table, for
-   example "Gold Upgrade ×3 — at the end of the list: lowest priority".
+   - Coins: `cost.coins`. Reward: `reward.parts` texts, joined with ", ". Ends: `ends` (unix seconds) as the time
+     left, for example "2 d 5 h"; "—" when null.
+   - Under the table, when more such rows are left, one line: "N more SBCs can be done: say if you want to see them."
+2. Upgrade rows come last. The rows with `lastPriority` are never one of the three.
 3. One line from `also`: packs to open, cards in the unassigned pile, expired lots (leave out the ones at 0).
-4. One "Skip:" line for the first row with verdict `skip`: its name, `cost.total` and `reward.average`, for example
-   "Skip: Marquee Matchups costs 22 850 for a reward of about 9 000", with its `rewardTradeable` word.
-5. `unknownSets` above 0: one line "Unknown: N SBCs are not rated against your club yet".
-6. With no `do` or `even` row, the brief says: "Nothing is worth doing today." This is a valid brief; then the lines
-   of 2 to 5, if any.
+4. With no `do` or `even` row, the brief says: "Nothing is worth doing today." This is a valid brief.
+5. Only when the user asks: the Skip row, `unknownSets` and the Upgrade rows; the long list as `reference/advice.md`
+   says.
 
 ### In both cases
 
@@ -106,7 +96,7 @@ null), say only the time of the last session ("Last session: N days/hours ago");
 session goes to futmcp.com, as `since` of the advice request, to ask what is new. When the user asks, say exactly that
 and never promise more: never say that nothing leaves the browser.
 
-1. From `list_new_content`: one line "New:" with the new SBC sets and events (`sbcs`, `events`; names, at most five,
+1. From `list_new_content`: one line "New:" with the new SBC sets and events (`sbcs`, `events`; names, at most three,
    then "and N more"; Upgrade SBCs without an end time, the ones with "Upgrade" in the name or set name, last, with
    "Upgrade SBCs are at the end of the list: lowest priority"), and one
    line "Ends within 48 h:" with `ending_soon` and the time left (with `today`, in the same line as `today.expiring`,
@@ -135,12 +125,14 @@ predict which promo, SBC or card comes next. End with the handover: a plan of hi
 ## The choice
 
 Ask one question with the choice tool: "What do we do first?", with the brief's rows as options in the same order and
-"Not now" last. Without `today`: packs or unassigned cards in `also` add the option "Open packs"; expired lots add
+"Not now" last. Without `today`: packs or unassigned cards in `also` add the option "Open packs (N)", N the number of own packs; expired lots add
 "Relist"; two or more action rows with 0 coins add "Free round" (with `today` these are rows of the plan already). When
 the tool allows fewer options, keep the first ones and "Not now"; the user can name another row in his own words.
 
-The pick only chooses the next step. It is never the yes for a buy, a fill, a submit, opening packs, a sale, a listing
-or a quick sell: each of them still needs its own yes in the skill that does it. Hand over at once, by the `kind` of the action:
+The pick chooses the next step. A pick of "Open packs (N)" or of a `collect` action is the yes to open them: skill
+`open-packs` claims and opens with `confirmation: '<question> → <pick>'` and asks nothing more about packs. Any other
+pick is never the yes for a buy, a fill, a submit, a sale, a listing or a quick sell: each of them still needs its own
+yes in the skill that does it. Hand over at once, by the `kind` of the action:
 - packs and the unassigned pile (`collect`): skill `open-packs`;
 - one SBC (`sbc`): skill `sbc`, with its set and challenge (`rows[0]`); several: all at once (`reference/plan.md`);
 - the free SBCs together (`round`): skill `sbc-advice`, its daily round;
@@ -196,7 +188,8 @@ this skill does not grant.
 - Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
-  submit, opening packs or a quick sell: each of them still needs its own yes.
+  submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
+  the yes to open them: never ask about them again.
 - Never bypass a captcha. The user solves it himself. Never get around a limit of the EA Web App or of futmcp.
 - One call at a time. The Web App allows one session per account.
 - Use `sets(setId)` only for the chosen set, never in a loop.
@@ -243,9 +236,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 11. If the answer is undefined
-   or its `level` is below 11, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 11, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
+   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('club-assistant')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -371,6 +364,13 @@ Every skill that can spend, submit or sell club cards follows this, also when it
   one-click exchange, snipe, sale or quick sell that holds one (`code: 'protected_card'`, nothing sent to EA). Tell him
   so once. Only his own answer changes the list. `protect` replaces the whole list: when he adds or removes a card,
   pass the FULL new list (`[]` clears it), then show the new list from `settings().protected`.
+
+## Language
+
+Write every question, option, header, table and report in the language of the user's last message. English words in
+quotes in these instructions give the meaning, not the text: translate them ("Do all", "Cancel", "Now" for a user who
+writes in Russian are Russian words). Keep the names of cards, SBCs, packs and squads as the Web App shows them. A
+`confirmation` quotes the question and his pick as he saw them, in his language.
 
 ## How to ask and what counts as a pick
 

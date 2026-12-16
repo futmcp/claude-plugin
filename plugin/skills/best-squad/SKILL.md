@@ -69,7 +69,13 @@ The answer: `planToken`, `best` (the best formation), `yours` (his formation as 
 
 One short table, `best` first, then the others by `score`; only formations with `status` `ok`:
 
-| Formation | Chemistry | Score | Gain | Buys | Total cost | Changes |
+| Formation | Chemistry | Strength | Gain | Buys | Total cost | Changes |
+
+Strength is `score`. Under the table, say in one line what it is, in these words (in his language): "Strength: how
+strong the squad is: how well each card plays in its position and role, with its chemistry. Higher is stronger.
+Gain: how much stronger than your squad now." It is not the EA team rating. Never name where the plugin gets the
+data for the strength, and never name another site or service for it. If he asks, say: "FUTMCP data on how each card
+plays in each position and role".
 
 Formation: its code, as `4-2-3-1 (f4231a)`; mark "(yours)" only the formation equal to `yours` of the answer.
 `yours` null means his squad was not read: mark no formation "(yours)". Gain: `gain` with a sign, "—" when unknown.
@@ -89,8 +95,8 @@ Mark every untradeable card "(untradeable)" and every loan card "(loan)" whereve
 cannot be sold later, and a loan card leaves the club when its games end.
 
 "Best chemistry style for X": the `styleName` of X's slot in the best formation, with its `roleName`. "Is X better
-than Y in my squad": the formation answer names the one it picked for the place; say which one and the `score` of
-that slot. If the answer does not hold X, say so; never guess.
+than Y in my squad": the formation answer names the one it picked for the place; say which one and the strength
+(`score`) of that slot. If the answer does not hold X, say so; never guess.
 
 ## One question for the buy
 
@@ -124,8 +130,9 @@ squad only: it never changes, activates or deletes a squad, and it does not make
 1. Run `await window.futmcpSbc.bestSquadConcept(planToken, formation, { confirmation: '<question> → <his pick>' })`
    with the `planToken` of the answer that holds the formation. Add `name` only when he names one (3 to 15
    characters). Default name: "FUTMCP" and the formation, for example "FUTMCP 4-2-3-1".
-2. On success, say in short lines: the `squadName`; where to find it (`where`: Squads → Squad Management →
-   Concept Squads); the EA `chemistry` and `rating`;
+2. On success, the plugin opens the new squad on the Web App screen (`opened` true): say that it is on the screen
+   now. `opened` false: say where to find it (`where`: Squads → Squad Management → Concept Squads). Then, in short
+   lines: the `squadName`; the EA `chemistry` and `rating`;
    that the concept cards are the cards to buy; that it is not his active squad. Then one line per slot from
    `styles`: "position: Name - styleName", the chemistry style he applies in the Web App. Say each `notes` line.
 3. On `{ error }`: say it. If it says "may or may not exist", tell him to look in the Web App first; never call
@@ -199,7 +206,8 @@ this skill does not grant.
 - Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
-  submit, opening packs or a quick sell: each of them still needs its own yes.
+  submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
+  the yes to open them: never ask about them again.
 - Never bypass a captcha. The user solves it himself. Never get around a limit of the EA Web App or of futmcp.
 - One call at a time. The Web App allows one session per account.
 - Use `sets(setId)` only for the chosen set, never in a loop.
@@ -246,9 +254,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 11. If the answer is undefined
-   or its `level` is below 11, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 11, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
+   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('best-squad')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -374,6 +382,13 @@ Every skill that can spend, submit or sell club cards follows this, also when it
   one-click exchange, snipe, sale or quick sell that holds one (`code: 'protected_card'`, nothing sent to EA). Tell him
   so once. Only his own answer changes the list. `protect` replaces the whole list: when he adds or removes a card,
   pass the FULL new list (`[]` clears it), then show the new list from `settings().protected`.
+
+## Language
+
+Write every question, option, header, table and report in the language of the user's last message. English words in
+quotes in these instructions give the meaning, not the text: translate them ("Do all", "Cancel", "Now" for a user who
+writes in Russian are Russian words). Keep the names of cards, SBCs, packs and squads as the Web App shows them. A
+`confirmation` quotes the question and his pick as he saw them, in his language.
 
 ## How to ask and what counts as a pick
 

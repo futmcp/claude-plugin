@@ -35,11 +35,18 @@ runs inside the EA Web App and works with the club of the logged-in account.
 
 ## How to show the advice list
 
-1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward | Reward value (usual / average) | Reward tradeable | Ends |.
-   Reward: the `text` of each `reward.parts` item, joined with ", " ("—" when there are none). Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
-   says `set.rewardTradeable` the same way. `ends` is unix seconds: show a date or the time left. Keep the server order: most profitable first (verdict, then reward minus cost; an Upgrade with
-   no known gain after the rest); `lastPriority` rows last of all. Show at most 15 rows and say how many are left.
-   When you suggest an SBC, take it from the top; never pick by low cost alone.
+Short: nobody reads a long list. The user sees at most three SBCs and one line for the rest.
+
+1. Show at most three SBCs: the first three rows in the server order (most profitable first: verdict, then reward
+   minus cost; an Upgrade with no known gain after the rest; `lastPriority` rows last of all). Never pick by low cost
+   alone. One table: | SBC | Coins | Reward | Ends |. Coins: `cost.coins`. Reward: the `text` of each `reward.parts`
+   item, joined with ", " ("—" when there are none). Ends: `ends` (unix seconds) as the time left, "—" when null.
+   Under the table, when more rows are left, one line: "N more SBCs can be done: say if you want to see them." Show
+   the other rows, up to 15, only when the user asks; then add the columns Verdict, Sellable cards, Fodder, Reward
+   value (usual / average) and Reward tradeable (`rewardTradeable` as a word: tradeable, untradeable, mixed, — for
+   `none`, unknown).
+   The rules 2 to 9 below are for a question about one SBC or for the long list on request. In the short table,
+   say only the lines that change the choice: `withHeld` (rule 4) and `makesPaid` (rule 5).
 2. Verdict words as they are: `Do`, `About even`, `Gamble`, `Skip`, `Your call`, `Unknown` (`do`, `even`, `gamble`,
    `skip`, `your_call`, `unknown`); the `why` sentence as the server gave it, translated but not reworded.
 3. Coins, Sellable cards, Fodder are `cost.coins`, `cost.sellable`, `cost.fodder`. Fodder: what the untradeable 75+
@@ -137,7 +144,8 @@ this skill does not grant.
 - Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
-  submit, opening packs or a quick sell: each of them still needs its own yes.
+  submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
+  the yes to open them: never ask about them again.
 - Never bypass a captcha. The user solves it himself. Never get around a limit of the EA Web App or of futmcp.
 - One call at a time. The Web App allows one session per account.
 - Use `sets(setId)` only for the chosen set, never in a loop.
@@ -184,9 +192,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 11. If the answer is undefined
-   or its `level` is below 11, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 11, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
+   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sbc-advice')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -312,6 +320,13 @@ Every skill that can spend, submit or sell club cards follows this, also when it
   one-click exchange, snipe, sale or quick sell that holds one (`code: 'protected_card'`, nothing sent to EA). Tell him
   so once. Only his own answer changes the list. `protect` replaces the whole list: when he adds or removes a card,
   pass the FULL new list (`[]` clears it), then show the new list from `settings().protected`.
+
+## Language
+
+Write every question, option, header, table and report in the language of the user's last message. English words in
+quotes in these instructions give the meaning, not the text: translate them ("Do all", "Cancel", "Now" for a user who
+writes in Russian are Russian words). Keep the names of cards, SBCs, packs and squads as the Web App shows them. A
+`confirmation` quotes the question and his pick as he saw them, in his language.
 
 ## How to ask and what counts as a pick
 

@@ -17,7 +17,8 @@ the plan question (`reference/plan.md`): his "Do all" on a question that names t
    ask the normal question for that SBC. Under a plan budget (`reference/plan.md`), its steps 4–6 apply instead: skip
    the SBC and ask one question for all skipped SBCs at the end; one chat line per SBC.
 4. After each action, one chat line: what was bought and paid, what was submitted, and `budgetGet().budget.left`.
-5. The budget never covers a raise or an overpay, a squad not checked by EA, a buy request (`buy-cards`), sales,
-   quick sells, packs or claims: those keep their own question.
+5. The budget never covers a raise or an overpay, a squad not checked by EA, a buy request (`buy-cards`), sales
+   or quick sells: those keep their own question. Packs and claims need no question of their own when the user
+   already picked an option that names them (the packs pick of the plan question, "Open packs (N)"): never ask twice.
 6. When the user says stop, or asks for questions again, run `budgetStop()`. A budget ends by itself after 3 hours
    or when its coins are spent.

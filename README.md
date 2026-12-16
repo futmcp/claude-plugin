@@ -143,7 +143,7 @@ Then ask: "What is worth doing in my club today?"
 
 Start with "What is worth doing in my club today?". The `club-assistant` skill first gives what is new from
 EA and what ends soon, from futmcp.com, before the Web App is open. Then it reads your club once, shows
-at most five actions in order, and hands each one to the skill that does it.
+at most three actions in order, and hands each one to the skill that does it.
 
 ## What runs in your browser and how to check it
 

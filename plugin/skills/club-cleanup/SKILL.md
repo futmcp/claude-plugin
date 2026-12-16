@@ -100,7 +100,8 @@ this skill does not grant.
 - Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
-  submit, opening packs or a quick sell: each of them still needs its own yes.
+  submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
+  the yes to open them: never ask about them again.
 - Never bypass a captcha. The user solves it himself. Never get around a limit of the EA Web App or of futmcp.
 - One call at a time. The Web App allows one session per account.
 - Use `sets(setId)` only for the chosen set, never in a loop.
@@ -147,9 +148,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 11. If the answer is undefined
-   or its `level` is below 11, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 11, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
+   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('club-cleanup')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -275,6 +276,13 @@ Every skill that can spend, submit or sell club cards follows this, also when it
   one-click exchange, snipe, sale or quick sell that holds one (`code: 'protected_card'`, nothing sent to EA). Tell him
   so once. Only his own answer changes the list. `protect` replaces the whole list: when he adds or removes a card,
   pass the FULL new list (`[]` clears it), then show the new list from `settings().protected`.
+
+## Language
+
+Write every question, option, header, table and report in the language of the user's last message. English words in
+quotes in these instructions give the meaning, not the text: translate them ("Do all", "Cancel", "Now" for a user who
+writes in Russian are Russian words). Keep the names of cards, SBCs, packs and squads as the Web App shows them. A
+`confirmation` quotes the question and his pick as he saw them, in his language.
 
 ## How to ask and what counts as a pick
 

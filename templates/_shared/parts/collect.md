@@ -6,8 +6,9 @@ XP, a pack, an Evolutions slot token) are redeemed. The question names each with
 
 1. `await window.futmcpSbc.collectAll()` (no words) reads what can be claimed and the own packs: `claimable`
    (category / group and its rewards), `packs`, `playerPicks`, `question`, notes. Nothing changes.
-2. Show it in a short table and ask `question` as it is (his language) with the choice tool; options "Claim all"
-   and "Not now".
+2. Show it in a short table. If he already picked an option that names the packs or the rewards ("Open packs (N)" of
+   `club-assistant`), ask nothing: go to step 3 with `confirmation: '<that question> → <option>'`. Else ask
+   `question` as it is (his language) with the choice tool; options "Claim all" and "Not now".
 3. After "Claim all": `collectAll({ confirmation: '<question> → Claim all' })`. It claims each ready group like
    the Web App's Claim All, moves the unassigned cards (new ones to the club, duplicates to SBC storage), and opens
    packs one by one, as many as fit in the call; cosmetic duplicates are quick sold first. While it answers `more: true`, call it

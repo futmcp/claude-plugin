@@ -1,10 +1,17 @@
 ## How to show the advice list
 
-1. One row per SBC: | SBC | Verdict | Coins | Sellable cards | Fodder | Reward | Reward value (usual / average) | Reward tradeable | Ends |.
-   Reward: the `text` of each `reward.parts` item, joined with ", " ("—" when there are none). Reward tradeable is `rewardTradeable` as a word: tradeable, untradeable, mixed, — for `none`, unknown. The set line
-   says `set.rewardTradeable` the same way. `ends` is unix seconds: show a date or the time left. Keep the server order: most profitable first (verdict, then reward minus cost; an Upgrade with
-   no known gain after the rest); `lastPriority` rows last of all. Show at most 15 rows and say how many are left.
-   When you suggest an SBC, take it from the top; never pick by low cost alone.
+Short: nobody reads a long list. The user sees at most three SBCs and one line for the rest.
+
+1. Show at most three SBCs: the first three rows in the server order (most profitable first: verdict, then reward
+   minus cost; an Upgrade with no known gain after the rest; `lastPriority` rows last of all). Never pick by low cost
+   alone. One table: | SBC | Coins | Reward | Ends |. Coins: `cost.coins`. Reward: the `text` of each `reward.parts`
+   item, joined with ", " ("—" when there are none). Ends: `ends` (unix seconds) as the time left, "—" when null.
+   Under the table, when more rows are left, one line: "N more SBCs can be done: say if you want to see them." Show
+   the other rows, up to 15, only when the user asks; then add the columns Verdict, Sellable cards, Fodder, Reward
+   value (usual / average) and Reward tradeable (`rewardTradeable` as a word: tradeable, untradeable, mixed, — for
+   `none`, unknown).
+   The rules 2 to 9 below are for a question about one SBC or for the long list on request. In the short table,
+   say only the lines that change the choice: `withHeld` (rule 4) and `makesPaid` (rule 5).
 2. Verdict words as they are: `Do`, `About even`, `Gamble`, `Skip`, `Your call`, `Unknown` (`do`, `even`, `gamble`,
    `skip`, `your_call`, `unknown`); the `why` sentence as the server gave it, translated but not reworded.
 3. Coins, Sellable cards, Fodder are `cost.coins`, `cost.sellable`, `cost.fodder`. Fodder: what the untradeable 75+
