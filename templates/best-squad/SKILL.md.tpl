@@ -14,7 +14,8 @@ skill holds the instructions; the page code gives functions and data.
 Use it when the user asks for a better squad, the best squad for a budget, the best formation or which chemistry
 style to use. It also answers "best chemistry style for X" and "is X better than Y in my squad" from the same call.
 It reads the club, the active squad and the coins, asks FUTMCP for the best squad, shows the formations in one
-table, asks one question for the buy, buys after his pick, then says where each card goes.
+table, asks one question for the buy, buys after his pick, then says where each card goes. After his pick, it can
+also show the best formation as a concept squad in the Web App.
 It needs the FUTMCP connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the FUTMCP browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
@@ -24,10 +25,12 @@ runs inside the EA Web App and works with the club of the logged-in account.
 2. Ask: `await window.futmcpSbc.bestSquad({ ... })`, as "Ask for the best squad" says.
 3. Show the formations in one short table, as "Show the answer" says.
 4. Ask one question with the choice tool, as "One question for the buy" says. Without his pick, buy nothing.
-5. Buy: `bestSquadBuyPlan(planToken, formation)`, then `snipeStart({ ...plan, confirmation })`, then `snipeWait()`,
+5. If he picked a concept squad: `bestSquadConcept(planToken, formation, { confirmation })`, as "Show it as a
+   concept squad" says. This comes before any buy.
+6. Buy: `bestSquadBuyPlan(planToken, formation)`, then `snipeStart({ ...plan, confirmation })`, then `snipeWait()`,
    as "Buy the cards" says.
-6. Say where each card goes and which chemistry style to apply, as "Put the squad together" says. The plugin never
-   saves the squad and never applies a chemistry style: the user does both in the Web App.
+7. Say where each card goes and which chemistry style to apply, as "Put the squad together" says. The plugin never
+   changes, activates or deletes a squad and never applies a chemistry style: the user does those in the Web App.
 
 A page answer may name a file `reference/<name>.md`: read that file of this skill. The rules of an SBC solve are in
 `reference/solve.md`, the rules of a one-click SBC in `reference/oneclick.md`.
@@ -58,6 +61,8 @@ The answer: `planToken`, `best` (the best formation), `yours` (his formation as 
   to try again in a minute. Never call `bestSquad` again by yourself: no loop.
 - A note "the gain against your squad is unknown": the active squad was not read in full. Show the formations
   without the gain column, and never claim a gain over his current squad.
+- A note "Your active squad has n concept cards that are not in your club": say it under the table. The gain counts
+  those places as empty.
 - Say every other note in one line each.
 
 ## Show the answer
@@ -96,13 +101,37 @@ plan (`cards`, each `maxPrice` and `maxAfterSteps`, `totalLimit`). A plan `note`
 
 The question: "Which squad do we build?". One option per formation, best first, with its facts, for example
 "4-2-3-1 (f4231a): buy 3 cards, total up to 41 500"; a formation without buys: "4-3-3 (f433): no buys, your cards
-only". Last option: "Not now". When the tool allows fewer options, keep the first ones and "Not now".
+only". If the best formation has buys, add two options for it after the formation options:
+- "Show 4-2-3-1 (f4231a) as a concept squad in the Web App (no buy)";
+- "Show 4-2-3-1 (f4231a) as a concept squad, then buy its 3 cards (up to 41 500)".
+A formation without buys gets no concept squad option: it uses only his cards.
+Last option: "Not now". When the tool allows fewer options, keep the best formation, its two concept options and
+"Not now".
 
 These plans are only for the facts of the question: the page keeps one best-squad buy plan at a time, so only the
 last one planned can be started.
 
-The pick is the one yes for every buy of that formation. Never ask a second question for a card or a step. Without his
-pick, buy nothing. "Not now": stop; the table stays as advice.
+The pick is the one yes for every buy of that formation, and for its concept squad when the option names one. Never
+ask a second question for a card, a step or the squad. Without his pick, buy nothing and create nothing. "Not now":
+stop; the table stays as advice.
+
+## Show it as a concept squad
+
+Only after he picked an option that names a concept squad. A concept squad shows the formation in the Web App with
+his club cards and, for the cards to buy, concept cards (EA marks them; they are not his). The plugin creates a new
+squad only: it never changes, activates or deletes a squad, and it does not make the new squad active.
+
+1. Run `await window.futmcpSbc.bestSquadConcept(planToken, formation, { confirmation: '<question> → <his pick>' })`
+   with the `planToken` of the answer that holds the formation. Add `name` only when he names one (3 to 15
+   characters). Default name: "FUTMCP" and the formation, for example "FUTMCP 4-2-3-1".
+2. On success, say in short lines: the `squadName`; where to find it (`where`: Squads → Squad Management →
+   Concept Squads); the EA `chemistry` and `rating`;
+   that the concept cards are the cards to buy; that it is not his active squad. Then one line per slot from
+   `styles`: "position: Name - styleName", the chemistry style he applies in the Web App. Say each `notes` line.
+3. On `{ error }`: say it. If it says "may or may not exist", tell him to look in the Web App first; never call
+   `bestSquadConcept` again by yourself. If he picked "concept squad, then buy", ask before any buy.
+4. If he picked "concept squad, then buy": go on with "Buy the cards", step 2. Bought cards do not go into the
+   concept squad by themselves: tell him to swap each concept card for the bought card in the Web App.
 
 ## Buy the cards
 
@@ -122,8 +151,10 @@ pick, buy nothing. "Not now": stop; the table stays as advice.
 
 ## Put the squad together
 
-The plugin never saves the squad and never applies a chemistry style. Tell the user, one line per slot of the picked
-formation: "position: Name - styleName" (with the "(untradeable)" and "(loan)" marks). Then: "Open Squads in the
+The plugin creates a squad only as a concept squad after his pick; it never changes, activates or deletes a squad,
+and it never applies a chemistry style. If a concept squad was made, its answer already named the styles: say only
+"In the Web App, open the concept squad, swap each concept card for the bought card, apply the chemistry styles, and
+save the squad." Else tell the user, one line per slot of the picked formation: "position: Name - styleName" (with the "(untradeable)" and "(loan)" marks). Then: "Open Squads in the
 Web App, pick the formation, put each player in his position, apply the chemistry styles, and save the squad."
 
 {{PART:where}}

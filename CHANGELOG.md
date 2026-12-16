@@ -5,6 +5,20 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-16
+
+### Changed
+- The skill `best-squad` has new text: update the plugin to get it.
+
+### Added
+- `best-squad` can show the squad it found as a concept squad in the EA Web App, after your yes. You find it in
+  Squads → Squad Management → Concept Squads. The cards to buy are concept cards there. The plugin does not make it
+  your active squad.
+
+### Fixed
+- Concept cards in your active squad no longer make the gain unknown: `best-squad` counts their places as empty and
+  says so.
+
 ## [1.5.1] - 2026-12-16
 
 ### Fixed
