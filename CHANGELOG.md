@@ -5,6 +5,19 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-16
+
+### Added
+- New skill `best-squad`: builds the best squad from your own club for your coins. It reads your active squad in the
+  EA Web App, compares your formation with four meta formations (chemistry, rating score, the gain, the cards to buy
+  and their cost), marks untradeable and loan cards, and tells you which chemistry style to use for each player. It
+  asks one question; it buys the cards of the formation you pick only after you say yes. It never saves the squad and
+  never applies chemistry styles: you do that in the game. Update the plugin to get the new skill.
+
+### Changed
+- The plugin counts club chemistry in SBCs as EA does: 4 players of one club give 2 points, 7 give 3 (before: 5
+  and 8).
+
 ## [1.4.2] - 2026-12-14
 
 ### Changed

@@ -146,6 +146,7 @@ or a quick sell: each of them still needs its own yes in the skill that does it.
 - the free SBCs together (`round`): skill `sbc-advice`, its daily round;
 - expired lots to relist (`relist`): skill `sell-cards`;
 - what the club is worth: skill `club-value`; a cleanup: skill `club-cleanup`.
+- a better squad or the best formation: skill `best-squad`.
 "Not now": stop; say that the user can ask "what do I do today?" at any time.
 
 For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,

@@ -146,6 +146,7 @@ or a quick sell: each of them still needs its own yes in the skill that does it.
 - the free SBCs together (`round`): skill `sbc-advice`, its daily round;
 - expired lots to relist (`relist`): skill `sell-cards`;
 - what the club is worth: skill `club-value`; a cleanup: skill `club-cleanup`.
+- a better squad or the best formation: skill `best-squad`.
 "Not now": stop; say that the user can ask "what do I do today?" at any time.
 
 For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,
@@ -242,9 +243,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 9. If the answer is undefined
-   or its `level` is below 9, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 9, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 10. If the answer is undefined
+   or its `level` is below 10, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 10, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('club-assistant')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

@@ -13,6 +13,9 @@ for the plugin.
 - Solve and advice (`POST /v1/solve`, `POST /v1/advise`): Solve and advice requests send your cards, coins
   and SBC progress in the request body. The server uses them in memory to answer and does not store or
   log them.
+- Best squad (`POST /v1/best-squad`): A best-squad request sends your cards, your active squad, your coins
+  as the budget and the options you chose in the request body. The server uses them in memory to answer
+  and does not store or log them.
 - Your network address: to count the hourly limit, futmcp.com keeps only a keyed hash of your network
   identity (HMAC-SHA-256 with a secret key that only our server has), in counters that expire within
   25 hours.
