@@ -5,6 +5,16 @@ Plugin releases have the tag `futmcp--v<version>`. Page code releases have the t
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-18
+
+### Changed
+- The skill `club-assistant` has new text: update the plugin to get it.
+- Daily Upgrade SBCs, which come back every day, are now last in the plan of the day.
+
+### Fixed
+- The plan of the day now shows an SBC set of several challenges, such as Marquee Matchups, as one step when the set
+  is worth doing as a whole. Before, each challenge was judged only on its own small pack, and the set was left out.
+
 ## [1.6.1] - 2026-12-16
 
 ### Changed

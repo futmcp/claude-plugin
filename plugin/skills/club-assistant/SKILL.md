@@ -59,8 +59,8 @@ buy, a fill, a submit, a sale, a listing or a quick sell.
    - Under the table, when more actions are left, one line: "N more actions can be done: say if you want to see them"
      (N = `today.actions.length` − 3). Show them only when the user asks; then add Value, Time and Reward tradeable.
 2. Upgrade SBCs come last. The server puts the actions with `lastPriority` (Upgrade, pack and player-pick SBCs with no end
-   time or with repeats without a limit; one with an end time and a limit of repeats keeps its place) at the end of
-   `today.actions`: keep them there, and their row says "lowest priority".
+   time, repeats without a limit or a limit that renews every day or week; one with an end and a fixed limit keeps its place)
+   at the end of `today.actions`: keep them there, and their row says "lowest priority".
 3. `today.priceAgeS` above 3600: say "prices from N hours ago".
 4. With no action in `today.actions`, the brief says: "Nothing is worth doing today." This is a valid brief.
 5. Only when the user asks: `today.skip` ("Skip: <name> costs <gives> for a reward of about <returns>"),
