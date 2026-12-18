@@ -1,8 +1,8 @@
 {
   "name": "futmcp",
-  "displayName": "FUTMCP · EA FC 27 FUT AI Agent",
+  "displayName": "FUTMCP: FUT AI Agent for FC 27",
   "icon": "./.claude-plugin/icon.png",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "description": "An AI agent for your EA FC Ultimate Team club in the EA Web App: a plan of the day, what is new from EA, SBCs at the lowest coin cost, buy and sell cards, open packs, club value and card prices. Uses the futmcp.com market data.",
   "author": {
     "name": "futmcp",

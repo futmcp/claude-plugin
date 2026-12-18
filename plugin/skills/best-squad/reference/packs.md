@@ -1,7 +1,8 @@
 ## Open own packs on request
 
-Before SBCs, ask about packs only once per plan, in the same call of the choice tool as the plan question
-(`reference/plan.md`): options "Now", "After" and "No". Never ask about packs before each SBC or after each submit.
+Ask about packs once per plan, in the same call of the choice tool as the plan question
+(`reference/plan.md`): "Now", "After", "No", "One by one". Never ask about packs before an SBC; after one
+only on "One by one".
 Open packs only after that pick, his "Open" below or his ask in the chat, never as part of another step. The plugin opens only the user's own packs (Store, My Packs) and never buys a store pack.
 
 1. `await window.futmcpSbc.myPacks()` lists the own packs: `packId`, `name`, `tradeable`, `count`, `playerPick`. A player

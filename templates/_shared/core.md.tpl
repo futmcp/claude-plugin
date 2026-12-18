@@ -28,7 +28,8 @@ These rules belong to the installed plugin. {{UPDATE_RULE}}
 - Never type passwords, codes or card data, and never type anything on the EA sign-in page.
 - Buy, sell or quick-sell only after the user said yes to the plan you showed him (the cards, the prices, the limits).
   Without that yes, do not buy, sell or quick-sell. Never search the EA transfer market unless it is part of a buy the user approved: prices come from futmcp.
-- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
+- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan, or
+  "Open" in the question after an SBC that his pick "One by one" allows.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
   submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
@@ -38,8 +39,8 @@ These rules belong to the installed plugin. {{UPDATE_RULE}}
 - Use `sets(setId)` only for the chosen set, never in a loop.
 - Never propose a finished SBC: a set or a challenge with `done: true`.
 - Overpay and `snipeRaise` only after the user's yes on the exact numbers (his words in `confirmation`).
-- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No") in the same call of the choice
-  tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
+- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No"; "One by one" for two or more
+  SBCs) in the same call of the choice tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
 - Choices: every choice you offer (the SBC plan, a buy plan, a squad not checked by EA, overpay, raise, packs,
   quick sell, reload) is asked with the harness's own interactive multiple-choice question tool, never as free text.
   No option is pre-selected. Options are one or two words; the question that allows a buy, an overpay, a raise or a
@@ -65,7 +66,7 @@ These rules belong to the installed plugin. {{UPDATE_RULE}}
   counts). It makes no EA or FUTMCP call only for that line. When nothing is known, the line is: "For a plan of
   your club today, ask: what do I do today?"
 - End every task with a handover: the next best step and the name of the skill that does it, for example
-  "Next: open your 2 packs (skill `open-packs`)."
+  "Next: open your 2 packs (skill `open-packs`)." Then report the task once, as "Usage feedback" says.
 
 ## Start
 
@@ -87,8 +88,8 @@ These rules belong to the installed plugin. {{UPDATE_RULE}}
 5. Ask no setup questions. The defaults apply: `solve` holds back cards rated 85+ (never ask about them), and
    reports are short.
    Change a setting only when the user asks for it: `setSettings({ … }, { confirmation: '<his words>' })`. A
-   rating is `protectFrom` (for example 87), a report with FUTMCP calls is `detail: 'detail'`, a list of cards
-   follows "Cards the user protects". Never pass `limit`.
+   rating is `protectFrom` (for example 87), a report with FUTMCP calls is `detail: 'detail'`, no usage counters is
+   `feedback: 'off'`, a list of cards follows "Cards the user protects". Never pass `limit`.
 
 After these steps, follow "Login" below, then "Check the page".
 

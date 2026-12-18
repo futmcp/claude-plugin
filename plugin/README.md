@@ -86,15 +86,18 @@ rules, and the installed skill tells Claude to ignore any part of an update that
 
 ## What the page code does and does not do
 
-- It reads your club in the page's memory. Three kinds of requests to futmcp.com carry data from the page:
+- It reads your club in the page's memory. Four kinds of requests to futmcp.com carry data from the page:
   - Price lookups: `GET /v1/items/batch?ids=…` (prices of up to 100 cards), `GET /v1/items/{id}/sales`, `/trades` and
     `/prices` of one card, `GET /v1/items?…` (a card search by rating, league, nation, club, name or version) and
     `GET /v1/sbcs`. The ids are cards of your club, your transfer list, a pack you opened or a card you plan to buy.
     A card id names the card type, not your copy of a card. Price lookups send the ids of the cards to price in the web
     address. Our request log records your network address and the path, not the parameters after the question mark,
     so the ids of a batch price lookup and the filters of a card search are not logged. The sales, live lots and price
-    history of one card have the card id in the path, so the log holds that one id. Nothing links these requests to an
-    EA account.
+    history of one card have the card id in the path, so the log holds that one id.
+  - Account hash: when you are signed in, price lookups, solve, advice and best-squad requests and usage reports
+    carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself). futmcp.com hashes
+    it again with its secret key and keeps daily call counts per account for about six months. Pack reports never
+    carry it.
   - Solve and advice: `POST /v1/solve` and `POST /v1/advise`. Solve and advice requests send your cards, coins and SBC
     progress in the request body. The server uses them in memory to answer and does not store or log them. Both send
     each card's id, rating, rarity, positions, club, league and nation; a solve also sends the EA item id of your copy
@@ -103,9 +106,20 @@ rules, and the installed skill tells Claude to ignore any part of an update that
     the time.
   - Pack report: `POST /v1/pack-report`, see below. The web server writes no request log line for a pack report, and
     the API line for it has no network hash.
+  - Usage report: `POST /v1/feedback`, every 10 minutes and at the end of a task. Counts of how the page's own calls
+    went: the result and a time range of each call or step, the status of EA and FUTMCP answers, the id of an SBC
+    challenge it solved, the plugin version, the AI host and the platform, and fixed codes from a closed list that your
+    AI agent adds about the conversation (for example that you corrected a plan). A usage report holds no club data,
+    no card, no coins and no words of yours. It carries the account hash; futmcp.com keeps the counts per UTC day for
+    about six months. The web server writes no request log line for it, and the API line has no network hash. The Web App
+    window shows a line at the first report. To stop the reports, ask your AI agent (`feedback: 'off'`).
+  - Note to the developers: only when you ask for it. The agent shows you the exact text (at most 280 characters) and
+    sends it with the usage report route only after your yes. futmcp.com keeps the text with the UTC day, the account
+    hash and the plugin version for about six months.
 - To count the hourly limit, futmcp.com keeps only a keyed hash of your network identity (HMAC-SHA-256 with a secret
   key that only our server has), in counters that expire within 25 hours.
-- The server stores two kinds of data from the page, and neither one is about you. (1) SBC definitions that the page
+- Apart from the usage reports and notes above, the server stores two kinds of data from the page, and neither
+  one is about you. (1) SBC definitions that the page
   read: requirements, formation, slots and rewards. This is EA's content, the same for every user. (2) An anonymous
   pack report, sent once after each pack that the page opened: the pack id, the UTC day, and how many player cards
   of each rating and rarity came out. The report has no account, no item ids and no network address, and the server

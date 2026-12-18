@@ -192,14 +192,28 @@ Limits:
   to price in the web address. Our request log records your network address and the path, not
   the parameters after the question mark, so the ids of a batch price lookup and the filters of
   a card search are not logged. The sales, live lots and price history of one card have the card
-  id in the path, so the log holds that one id. Nothing links these requests to an EA account.
-  A card id names the card type, not your copy of a card.
+  id in the path, so the log holds that one id. A card id names the card type, not your copy of a
+  card.
+- Account hash: when you are signed in, price lookups, solve, advice and best-squad requests and usage
+  reports carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself).
+  futmcp.com hashes it again with its secret key and keeps daily call counts per account for about
+  six months. Pack reports never carry it.
 - Solve and advice requests send your cards, coins and SBC progress in the request body. The
   server uses them in memory to answer and does not store or log them.
+- Usage reports (`POST /v1/feedback`, every 10 minutes and at the end of a task): counts of how the
+  page's own calls went (result, time range, EA and FUTMCP status, the id of an SBC challenge it
+  solved, plugin version, AI host, platform) and fixed codes from a closed list that your AI agent
+  adds about the conversation. A usage report holds no club data, no card, no coins and no words of
+  yours. It carries the account hash; futmcp.com keeps the counts per UTC day for about six months. The Web
+  App window shows a line at the first report. To stop the reports, ask your AI agent.
+- Notes to the developers: only when you ask. The agent shows you the exact text (at most 280
+  characters) and sends it only after your yes; futmcp.com keeps it with the UTC day, the account
+  hash and the plugin version for about six months.
 - To count the hourly limit, futmcp.com keeps only a keyed hash of your network identity
   (HMAC-SHA-256 with a secret key that only our server has), in counters that expire within
   25 hours.
-- futmcp.com stores two kinds of data from the page, and neither one is about you: the SBC
+- Apart from the usage reports and notes, futmcp.com stores two kinds of data from the page, and
+  neither one is about you: the SBC
   definitions that the page read (EA content, the same for every user), and an anonymous
   report after each pack that the page opened (pack id, UTC day, counts of player cards by
   rating and rarity; no account, no item ids, no network address).

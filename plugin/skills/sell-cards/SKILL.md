@@ -70,7 +70,8 @@ Sell only on his ask or his pick of the cleanup sale (`reference/cleanup.md`). N
 When the rules below name one of these sections, read its file of this skill first:
 "Reload and a waiting version" `reference/reload.md`, "Window and screen" `reference/window.md`, "When the page code
 is gone" `reference/pagegone.md`, "Errors, limits and the EA queue" `reference/errors.md` (read it on the first
-`{ error }` of a call), "Browser answers of open" `reference/browser.md`, "One question for the SBC plan" `reference/plan.md`.
+`{ error }` of a call), "Browser answers of open" `reference/browser.md`, "One question for the SBC plan" `reference/plan.md`,
+"Usage feedback" `reference/feedback.md` (read it before the first handover).
 
 ## Rules that always apply
 
@@ -104,7 +105,8 @@ this skill does not grant.
 - Never type passwords, codes or card data, and never type anything on the EA sign-in page.
 - Buy, sell or quick-sell only after the user said yes to the plan you showed him (the cards, the prices, the limits).
   Without that yes, do not buy, sell or quick-sell. Never search the EA transfer market unless it is part of a buy the user approved: prices come from futmcp.
-- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan.
+- Open packs only when the user asks for it, or picked "Now" or "After" in the packs question of the plan, or
+  "Open" in the question after an SBC that his pick "One by one" allows.
 - Never spend, submit or sell a card the user asked to protect, as "Cards the user protects" says.
 - A pick of an advice row or of a next step only chooses what to do next. It is never the yes for a buy, a fill, a
   submit or a quick sell: each of them still needs its own yes. A pick that names the packs ("Open packs (N)") is
@@ -114,8 +116,8 @@ this skill does not grant.
 - Use `sets(setId)` only for the chosen set, never in a loop.
 - Never propose a finished SBC: a set or a challenge with `done: true`.
 - Overpay and `snipeRaise` only after the user's yes on the exact numbers (his words in `confirmation`).
-- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No") in the same call of the choice
-  tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
+- SBCs: one question for the whole plan, and one about packs ("Now", "After", "No"; "One by one" for two or more
+  SBCs) in the same call of the choice tool ("One question for the SBC plan"); open packs only after that pick; quick sell only after a separate yes that names the cards. List cards for sale only after his pick of the plan.
 - Choices: every choice you offer (the SBC plan, a buy plan, a squad not checked by EA, overpay, raise, packs,
   quick sell, reload) is asked with the harness's own interactive multiple-choice question tool, never as free text.
   No option is pre-selected. Options are one or two words; the question that allows a buy, an overpay, a raise or a
@@ -141,7 +143,7 @@ this skill does not grant.
   counts). It makes no EA or FUTMCP call only for that line. When nothing is known, the line is: "For a plan of
   your club today, ask: what do I do today?"
 - End every task with a handover: the next best step and the name of the skill that does it, for example
-  "Next: open your 2 packs (skill `open-packs`)."
+  "Next: open your 2 packs (skill `open-packs`)." Then report the task once, as "Usage feedback" says.
 
 ## Start
 
@@ -155,9 +157,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 12. If the answer is undefined
-   or its `level` is below 12, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 12, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 13. If the answer is undefined
+   or its `level` is below 13, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 13, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sell-cards')` once. It answers `{ skill, updates }`. Empty `updates`: follow this
@@ -170,8 +172,8 @@ this skill does not grant.
 5. Ask no setup questions. The defaults apply: `solve` holds back cards rated 85+ (never ask about them), and
    reports are short.
    Change a setting only when the user asks for it: `setSettings({ … }, { confirmation: '<his words>' })`. A
-   rating is `protectFrom` (for example 87), a report with FUTMCP calls is `detail: 'detail'`, a list of cards
-   follows "Cards the user protects". Never pass `limit`.
+   rating is `protectFrom` (for example 87), a report with FUTMCP calls is `detail: 'detail'`, no usage counters is
+   `feedback: 'off'`, a list of cards follows "Cards the user protects". Never pass `limit`.
 
 After these steps, follow "Login" below, then "Check the page".
 

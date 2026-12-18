@@ -3,7 +3,26 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
-## [Unreleased]
+## [1.7.0] - 2026-12-18
+
+### Changed
+- The skills have new text: update the plugin to get it.
+- The plugin is now called "FUTMCP: FUT AI Agent for FC 27".
+- SBCs use cards of your club first. A plan buys cards only when each card to buy saves at least 500 coins; every
+  buy searches the transfer market. The plan names the cheaper plan with buys in one line. Ask for it if you want it.
+- When you are signed in to the Web App, requests to futmcp.com carry a SHA-256 hash of your EA persona id, never
+  the id itself. futmcp.com counts calls per account and day. See the privacy page.
+
+### Added
+- Reward packs one by one: in a plan of two or more SBCs you can pick "One by one". After each SBC the plugin asks
+  whether to open its reward packs now, because new cards can make the next SBCs cheaper.
+- Usage reports: the page code counts how its own calls went (result, time range, EA and FUTMCP status) and sends
+  these counts to futmcp.com every 10 minutes and at the end of a task. A usage report holds no club data, no card,
+  no coins and no words of yours. The Web App window shows a line at the first report. To stop the reports, ask
+  your AI agent.
+- Notes to the developers: ask your AI agent to send a short note (at most 280 characters) about the plugin. It
+  shows you the exact text and sends it only after your yes.
+- Page code level 13: `feedback`, `feedbackPreview` and `feedbackNote`. The skills need level 13.
 
 ## [1.6.2] - 2026-12-18
 
