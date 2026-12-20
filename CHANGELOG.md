@@ -3,6 +3,18 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [1.7.1] - 2026-12-20
+
+### Changed
+- The skills have new text: update the plugin to get it.
+- A sell or relist plan has at most 8 cards, not 10. A listing call ends sooner, well before the time limit of
+  your AI agent.
+
+### Fixed
+- When an SBC is not in the set that the AI agent gave, the error now names the set where the SBC is, and the skill
+  tells the agent to take both ids from the same `sets()` answer.
+- Usage reports now tell an EA refusal and a wrong set apart from other errors.
+
 ## [1.7.0] - 2026-12-18
 
 ### Changed

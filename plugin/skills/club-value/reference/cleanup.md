@@ -8,7 +8,7 @@ and packs to handle. One message, one call of the choice tool, then it runs.
 2. Sell now: the rows with `advice` "sell_now" AND a `signal`: "falling" (the price drops), "high" (the price is at
    the top of its week), "best_time" (this hour or day sells highest). Cards of the active squad count too: mark
    them "in squad". Leave out `keep_for_sbc`, `hold`, `wait` and "sell_now" without a signal (normal price, no reason
-   to hurry). Add the expired lots of the transfer list (`relistPlan()` rows). At most 10 cards, highest `net` first.
+   to hurry). Add the expired lots of the transfer list (`relistPlan()` rows). At most 8 cards, highest `net` first.
 3. SBCs: the `advise()` rows with verdict Do, in server order, at most 5. The cards that `sellAdvice` keeps for them
    (`keep_for_sbc`) stay out of the sale.
 4. Show, in this order and nothing more (no intro, no recap):

@@ -52,7 +52,7 @@ Sell only on his ask or his pick of the cleanup sale (`reference/cleanup.md`). N
    cheap cards in it, and each card "below the price paid" with what he paid and gets after the tax. Options "List" and "Cancel". Duration is 1 hour. Marked cards go last.
 5. Only after his pick: `await window.futmcpSbc.sellStart(plan.planId, { confirmation: '<question → his pick>' })`. It
    moves each club card to the transfer list and lists it, one by one through the EA queue, 3 s apart (EA blocks
-   faster listings), so a plan has at most 10 cards. A plan works once and for 10 minutes; a new price or list needs
+   faster listings), so a plan has at most 8 cards. A plan works once and for 10 minutes; a new price or list needs
    a new plan and a new pick.
 6. Report `listed` (with `totalNet`), `notListed` with each `reason`, `stopped` and the notes. Nothing is retried. A
    card in `unknown` may or may not be listed (or moved): every sell call is refused until the user looked at the

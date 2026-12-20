@@ -19,6 +19,8 @@
   call is an EA call, and many calls in a row make EA limit the account. Each challenge there has `done`: never offer
   a challenge with `done: true`. `solve`, `fill`, `snipePlan` and `submit` refuse a done challenge ("is already
   done"): tell the user that this SBC is finished and offer another one.
+- Pass `setId` and `challengeId` from the same answer: the set's `id` and an `id` from its `challenges`. Never guess
+  a set id. "Challenge … is not in set …" means the pair is wrong: use the set the error names, or read `sets()` again.
 - `supported: false` in the overview is only an estimate from the texts. Before you refuse a set for it, check the set
   with `sets(setId)` (the exact `supported` flag from the page); refuse only when that says `false` too. Challenges
   with `supported: false` there are not supported: say so and do not try them. Brick and one-click SBCs work too:
