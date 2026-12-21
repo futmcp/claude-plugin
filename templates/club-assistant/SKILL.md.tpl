@@ -34,6 +34,8 @@ runs inside the EA Web App and works with the club of the logged-in account.
    (`snapshot()` loop, then `advise()`) only after an action or when the user asks.
    After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or FUTMCP call.
    Then `await window.futmcpSbc.alerts.inbox()`: the price alerts that fired (skill `price-alerts`). It makes no EA call.
+   Then, only when `inbox()` answered with at least one entry, `await window.futmcpSbc.alerts.discordStatus()`: whether
+   fired alerts reach the user's Discord. It makes no EA call.
 5. Cleanup first, every session: do `reference/cleanup.md` now; then the brief below, without the rows it covered.
 6. Show the brief, as "The brief" below says. Ask one question and hand over, as "The choice" below says.
 7. An error of `snapshot` or `advise`: say it in one line, go on with what the user asked; do not loop.
@@ -93,6 +95,11 @@ When `newCount` is above 0, the brief opens with one line before all others: "Pr
 "<name> <price> on <platform> (below|above <threshold>)", at most three, then "and N more". An error of `inbox()`: leave
 the line out and say nothing about it. A `name` that is null: "—", then the `defId`.
 
+When `discordStatus()` answers `available` true and `state` "broken", the brief has one line after the "Price alerts: " line (or first,
+without it), at most once per session: "Discord alerts stopped: FUTMCP cannot message you. Reconnect?" A yes: skill
+`price-alerts`, connect Discord. No `discordStatus()` call, any other answer of it, or an error: leave the line out and
+say nothing about Discord.
+
 The brief opens with one line from `lastSession()`: "Since last time (N days/hours): …" with "+N new SBCs"
 (`today.newSets`; leave it out without `today`), the coins delta (`sinceLast.coins`, with its sign) and "M sets
 progressed" (`sinceLast.progressed.length`); N days or hours from `sinceLast.agoS`. When `previous` is null: "First
@@ -144,7 +151,7 @@ yes in the skill that does it. Hand over at once, by the `kind` of the action:
 - expired lots to relist (`relist`): skill `sell-cards`;
 - what the club is worth: skill `club-value`; a cleanup: skill `club-cleanup`.
 - a better squad or the best formation: skill `best-squad`.
-- the price alerts, or an alert on a card: skill `price-alerts`.
+- the price alerts, an alert on a card, or Discord for fired alerts: skill `price-alerts`.
 "Not now": stop; say that the user can ask "what do I do today?" at any time.
 
 For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,

@@ -26,14 +26,15 @@ for the plugin.
 - Notes to the developers: only when you ask. The agent shows you the exact text (at most 280
   characters) and sends it only after your yes; futmcp.com keeps it with the UTC day, the account
   hash and the plugin version for about six months.
-- Price alerts (`/v1/alerts`, when you ask about your alerts, and once when the plan of the day opens, to read the alerts that fired): Price alerts that you ask for in the plugin are stored under the keyed account hash: the card id, the platform, the level, an optional label and the alerts that fired. A fired alert is kept for 7 days. We delete your alerts when you delete them, and all of them after 30 days without an alert request.
+- Price alerts (`/v1/alerts`, when you ask about your alerts, and once when the plan of the day opens, to read the alerts that fired): Price alerts that you ask for in the plugin are stored under the keyed account hash: the card id, the platform, the level, an optional label and the alerts that fired. A fired alert is kept for 7 days. We delete your alerts when you delete them, and all of them after 30 days without an alert request or a Discord alert message.
+- Discord alerts (`/v1/alerts/discord`, only when you use them): When you connect Discord, you sign in on Discord's own page and allow FUTMCP to read your Discord user and to add you to the FUTMCP Discord server, because Discord sends a direct message only to a member of a shared server. Under the keyed account hash we store your Discord user id, your Discord display name, the id of the direct message channel and the time you connected. We use them only to send you the price alerts of this EA account that fired. The plugin asks futmcp.com about your Discord link only when you ask to connect or stop Discord alerts, after the first alert you create in a session, and when the plan of the day opens and one of your alerts fired. We do not keep the sign-in token from Discord. We keep the link until you ask your AI agent to stop Discord alerts, or we delete it with the alerts after 30 days without an alert request or a Discord alert message.
 - Best squad (`POST /v1/best-squad`): A best-squad request sends your cards, your active squad, your coins
   as the budget and the options you chose in the request body. The server uses them in memory to answer
   and does not store or log them.
 - Your network address: to count the hourly limit, futmcp.com keeps only a keyed hash of your network
   identity (HMAC-SHA-256 with a secret key that only our server has), in counters that expire within
   25 hours.
-- Stored by futmcp.com, not about you (apart from the usage reports, notes and price alerts above): the SBC definitions that the page read (requirements, formation,
+- Stored by futmcp.com, not about you (apart from the usage reports, notes, price alerts and the Discord link above): the SBC definitions that the page read (requirements, formation,
   slots, rewards: EA content, the same for every user), and an anonymous report after each pack that the
   page opened (pack id, UTC day, counts of player cards by rating and rarity; no account, no item ids,
   no network address; the server keeps daily totals per pack).

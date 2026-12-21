@@ -1,6 +1,6 @@
 ---
 name: price-alerts
-description: Price alerts for EA FC Ultimate Team cards in the EA Web App: tell the user when a card's price goes below or above a level, list and delete the alerts, show the alerts that fired. Use when the user asks to be told when a card gets cheaper or dearer, to set, list or delete a price alert, or what about their alerts.
+description: Price alerts for EA FC Ultimate Team cards in the EA Web App: tell the user when a card's price goes below or above a level, list and delete the alerts, show the alerts that fired, send fired alerts to the user's Discord. Use when the user asks to be told when a card gets cheaper or dearer, to set, list or delete a price alert, what about their alerts, or to get fired alerts on Discord or stop them.
 ---
 
 # Price alerts in the EA FC Web App
@@ -12,7 +12,7 @@ skill holds the instructions; the page code gives functions and data.
 ## When to use this skill
 
 Use it when the user asks to be told when a card gets cheaper or dearer, to set, list or delete a price alert, or what
-happened to his alerts. An alert spends no coins and changes nothing in EA: it needs no yes.
+happened to their alerts. An alert spends no coins and changes nothing in EA: it needs no yes.
 It needs the FUTMCP connector (market prices from futmcp.com; no sign-in) and a browser: in Claude, Claude in Chrome or the built-in browser; else the futmcp-browser tools (`open`, `resize`, `run_js`, `screenshot`), which use the user's own Chrome or Edge, or the FUTMCP browser after the user agrees to download it. The page code
 runs inside the EA Web App and works with the club of the logged-in account.
 
@@ -36,7 +36,7 @@ ChatGPT alike. At most 20 alerts per EA account. A fired alert stays 7 days.
    "above". State: "waiting" for `armed`, "fired" for `fired` (it waits for the price to come back, then it can fire
    again). Under the table: "N of `limit` alerts".
 4. Delete: `await window.futmcpSbc.alerts.remove(id)` for the alert the user named, with the `id` from `alerts.list()`.
-   When his words fit more than one alert, show them and ask which one. Say in one line which alert is gone.
+   When the user's words fit more than one alert, show them and ask which one. Say in one line which alert is gone.
 5. What fired: `await window.futmcpSbc.alerts.inbox()`, one table, the newest first:
 
    | Card | Platform | Price | Level | Fired |
@@ -44,8 +44,26 @@ ChatGPT alike. At most 20 alerts per EA account. A fired alert stays 7 days.
    Card: `name` ("—" when null, then the `defId`), with "new" after it when `isNew` is true. Price: `price`, the price
    that fired the alert. Level: "below" or "above" and `threshold`. Fired: `firedAt` (unix seconds) as the time ago,
    for example "3 h ago". No entry: "No alert fired in the last 7 days."
-6. Say once in the session, after the first alert or the first list: "Nothing reaches your phone today: a fired alert
-   waits in this chat until you ask about your alerts or open the plan of the day."
+6. Once in the session, after the user creates their first alert in this session (step 2): `await
+   window.futmcpSbc.alerts.discordStatus()`. It makes no EA call. Check the cases in this order, the first that matches:
+   - `available` false: say "A fired alert waits in this chat until you ask about your alerts or open the plan of the day."
+     Say nothing else about Discord, also when `linked` is true.
+   - `linked` true and `state` "broken": say "Discord alerts stopped: FUTMCP cannot message you. Reconnect?" A yes: step 7.
+   - `linked` true: say "Fired alerts also come to your Discord."
+   - `linked` false: offer at most once per session: "Want fired alerts on your phone? I can connect your Discord (one
+     click)." A yes: step 7. If the user says no, do not offer it again in this session.
+   - An error of `discordStatus()` in this step: say nothing about Discord; the error rule below does not apply here.
+7. Connect Discord, after a yes to the question of step 6 or when the user asks for fired alerts on Discord or on
+   their phone: `await window.futmcpSbc.alerts.discordLink()`. Show `url` as a clickable link,
+   `[Connect Discord](<url>)`, never as bare text, and say: "Open it in the next 10 minutes and allow FUTMCP on
+   Discord's page. Discord adds you to the FUTMCP server, because Discord sends a direct message only to a member of a
+   shared server. Then fired alerts of this EA account also come to you as a direct message (at most one message per
+   alert per hour)." The link works once. When the user says they are done: `await
+   window.futmcpSbc.alerts.discordStatus()`; `linked` true: "Fired alerts also come to your Discord (`name`).", without
+   the brackets when `name` is null; else say that Discord is not connected yet and offer a new link.
+8. "stop Discord alerts" (or any words that ask to stop the Discord messages): `await
+   window.futmcpSbc.alerts.discordUnlink()`. `unlinked` true: "Discord alerts are off. A fired alert waits in this chat."
+   `unlinked` false: "Discord was not connected." The alerts themselves stay.
 
 A `{ error }` answer of any `alerts.` call: say `error` in one line and stop this step; never call it again by itself, except once after the login.
 An error that asks for the Web App means the user is not signed in: do the "Login" steps, then, after the login, the step once more.
@@ -145,9 +163,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 14. If the answer is undefined
-   or its `level` is below 14, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 14, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 15. If the answer is undefined
+   or its `level` is below 15, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 15, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('price-alerts')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

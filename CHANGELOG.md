@@ -3,6 +3,17 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [1.9.0] - 2026-12-21
+
+### Changed
+- The skills have new text: update the plugin to get it.
+
+### Added
+- Price alerts on your phone: connect your Discord with one click, and a fired alert of your EA account also comes
+  to you as a Discord direct message, at most one message per alert per hour (every fire stays in the inbox). Ask
+  "stop Discord alerts" to turn it off. When an alert fired, the plan of the day tells you if Discord no longer
+  accepts the messages.
+
 ## [1.8.0] - 2026-12-21
 
 ### Changed
