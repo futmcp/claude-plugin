@@ -229,9 +229,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 13. If the answer is undefined
-   or its `level` is below 13, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 13, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 14. If the answer is undefined
+   or its `level` is below 14, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 14, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('sbc')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

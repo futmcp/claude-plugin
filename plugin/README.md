@@ -42,6 +42,7 @@ opens a pack waits for your yes.
 | `open-packs` | open your packs, claim rewards and objective rewards, sort the new cards and the unassigned pile |
 | `sell-cards` | find what to sell, list, relist expired lots, clear sold lots |
 | `club-value` | see what your club is worth and get a cleanup plan |
+| `price-alerts` | get told when a card's price crosses your level: the alert waits in the chat (no phone message yet) |
 | `web-app` | connect the Web App, find out why it does not work, get a session report |
 | `card-prices` | look up card prices, versions, sales and price history (no Web App) |
 | `ea-news` | see what is new from EA: new SBCs and promos, what is live now, and what ends within 48 hours (no Web App) |
@@ -86,7 +87,7 @@ rules, and the installed skill tells Claude to ignore any part of an update that
 
 ## What the page code does and does not do
 
-- It reads your club in the page's memory. Four kinds of requests to futmcp.com carry data from the page:
+- It reads your club in the page's memory. These requests to futmcp.com carry data from the page:
   - Price lookups: `GET /v1/items/batch?ids=…` (prices of up to 100 cards), `GET /v1/items/{id}/sales`, `/trades` and
     `/prices` of one card, `GET /v1/items?…` (a card search by rating, league, nation, club, name or version) and
     `GET /v1/sbcs`. The ids are cards of your club, your transfer list, a pack you opened or a card you plan to buy.
@@ -94,8 +95,8 @@ rules, and the installed skill tells Claude to ignore any part of an update that
     address. Our request log records your network address and the path, not the parameters after the question mark,
     so the ids of a batch price lookup and the filters of a card search are not logged. The sales, live lots and price
     history of one card have the card id in the path, so the log holds that one id.
-  - Account hash: when you are signed in, price lookups, solve, advice and best-squad requests and usage reports
-    carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself). futmcp.com hashes
+  - Account hash: when you are signed in, price lookups, solve, advice and best-squad requests, usage reports and
+    price alert requests carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself). futmcp.com hashes
     it again with its secret key and keeps daily call counts per account for about six months. Pack reports never
     carry it.
   - Solve and advice: `POST /v1/solve` and `POST /v1/advise`. Solve and advice requests send your cards, coins and SBC
@@ -116,9 +117,11 @@ rules, and the installed skill tells Claude to ignore any part of an update that
   - Note to the developers: only when you ask for it. The agent shows you the exact text (at most 280 characters) and
     sends it with the usage report route only after your yes. futmcp.com keeps the text with the UTC day, the account
     hash and the plugin version for about six months.
+  - Price alerts: `/v1/alerts`, when you ask about your alerts, and once when the plan of the day opens, to read the alerts that fired.
+    Price alerts that you ask for in the plugin are stored under the keyed account hash: the card id, the platform, the level, an optional label and the alerts that fired. A fired alert is kept for 7 days. We delete your alerts when you delete them, and all of them after 30 days without an alert request.
 - To count the hourly limit, futmcp.com keeps only a keyed hash of your network identity (HMAC-SHA-256 with a secret
   key that only our server has), in counters that expire within 25 hours.
-- Apart from the usage reports and notes above, the server stores two kinds of data from the page, and neither
+- Apart from the usage reports, notes and price alerts above, the server stores two kinds of data from the page, and neither
   one is about you. (1) SBC definitions that the page
   read: requirements, formation, slots and rewards. This is EA's content, the same for every user. (2) An anonymous
   pack report, sent once after each pack that the page opened: the pack id, the UTC day, and how many player cards

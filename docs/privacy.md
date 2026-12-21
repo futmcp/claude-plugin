@@ -10,8 +10,8 @@ for the plugin.
   the ids of a batch price lookup and the filters of a card search are not logged. The sales, live lots
   and price history of one card have the card id in the path, so the log holds that one id. A card id
   names the card type, not your copy of a card.
-- Account hash: when you are signed in, price lookups, solve, advice and best-squad requests and usage
-  reports carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself). futmcp.com
+- Account hash: when you are signed in, price lookups, solve, advice and best-squad requests, usage
+  reports and price alert requests carry the header `X-Futmcp-Account`, a SHA-256 hash of your EA persona id (never the id itself). futmcp.com
   hashes it again with its secret key and keeps daily call counts per account for about six months. Pack reports
   never carry it.
 - Solve and advice (`POST /v1/solve`, `POST /v1/advise`): Solve and advice requests send your cards, coins
@@ -26,13 +26,14 @@ for the plugin.
 - Notes to the developers: only when you ask. The agent shows you the exact text (at most 280
   characters) and sends it only after your yes; futmcp.com keeps it with the UTC day, the account
   hash and the plugin version for about six months.
+- Price alerts (`/v1/alerts`, when you ask about your alerts, and once when the plan of the day opens, to read the alerts that fired): Price alerts that you ask for in the plugin are stored under the keyed account hash: the card id, the platform, the level, an optional label and the alerts that fired. A fired alert is kept for 7 days. We delete your alerts when you delete them, and all of them after 30 days without an alert request.
 - Best squad (`POST /v1/best-squad`): A best-squad request sends your cards, your active squad, your coins
   as the budget and the options you chose in the request body. The server uses them in memory to answer
   and does not store or log them.
 - Your network address: to count the hourly limit, futmcp.com keeps only a keyed hash of your network
   identity (HMAC-SHA-256 with a secret key that only our server has), in counters that expire within
   25 hours.
-- Stored by futmcp.com, not about you (apart from the usage reports and notes above): the SBC definitions that the page read (requirements, formation,
+- Stored by futmcp.com, not about you (apart from the usage reports, notes and price alerts above): the SBC definitions that the page read (requirements, formation,
   slots, rewards: EA content, the same for every user), and an anonymous report after each pack that the
   page opened (pack id, UTC day, counts of player cards by rating and rarity; no account, no item ids,
   no network address; the server keeps daily totals per pack).

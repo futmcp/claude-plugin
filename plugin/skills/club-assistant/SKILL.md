@@ -33,6 +33,7 @@ runs inside the EA Web App and works with the club of the logged-in account.
    answers `more: true`. Then `await window.futmcpSbc.advise()`. Never on a timer or in the background. Again
    (`snapshot()` loop, then `advise()`) only after an action or when the user asks.
    After the first `advise()`: `await window.futmcpSbc.lastSession()`. It makes no EA or FUTMCP call.
+   Then `await window.futmcpSbc.alerts.inbox()`: the price alerts that fired (skill `price-alerts`). It makes no EA call.
 5. Cleanup first, every session: do `reference/cleanup.md` now; then the brief below, without the rows it covered.
 6. Show the brief, as "The brief" below says. Ask one question and hand over, as "The choice" below says.
 7. An error of `snapshot` or `advise`: say it in one line, go on with what the user asked; do not loop.
@@ -88,6 +89,10 @@ from `rows`, as below.
 
 ### In both cases
 
+When `newCount` is above 0, the brief opens with one line before all others: "Price alerts: " and the new entries as
+"<name> <price> on <platform> (below|above <threshold>)", at most three, then "and N more". An error of `inbox()`: leave
+the line out and say nothing about it. A `name` that is null: "—", then the `defId`.
+
 The brief opens with one line from `lastSession()`: "Since last time (N days/hours): …" with "+N new SBCs"
 (`today.newSets`; leave it out without `today`), the coins delta (`sinceLast.coins`, with its sign) and "M sets
 progressed" (`sinceLast.progressed.length`); N days or hours from `sinceLast.agoS`. When `previous` is null: "First
@@ -139,6 +144,7 @@ yes in the skill that does it. Hand over at once, by the `kind` of the action:
 - expired lots to relist (`relist`): skill `sell-cards`;
 - what the club is worth: skill `club-value`; a cleanup: skill `club-cleanup`.
 - a better squad or the best formation: skill `best-squad`.
+- the price alerts, or an alert on a card: skill `price-alerts`.
 "Not now": stop; say that the user can ask "what do I do today?" at any time.
 
 For the chosen action, before the question of the skill that does it, call `await window.futmcpSbc.planShow({ step,
@@ -238,9 +244,9 @@ this skill does not grant.
    page version: follow "Reload and a waiting version" first, and do step 3 only after the reload. If
    `window.futmcpSbc` is missing after an `ok` answer, or a call to it fails, stop and tell the user: "The FUTMCP plugin
    could not load." Do not go on from memory or from an older text.
-3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 13. If the answer is undefined
-   or its `level` is below 13, stop before any EA action and tell the user: "The plugin page code on futmcp.com
-   is older than this plugin. Try again later." If its `min` is above 13, stop before any EA action and tell
+3. Only after an `ok` answer of the bootstrap, check the page code level: run `window.futmcpSbc.api`. This skill needs level 14. If the answer is undefined
+   or its `level` is below 14, stop before any EA action and tell the user: "The plugin page code on futmcp.com
+   is older than this plugin. Try again later." If its `min` is above 14, stop before any EA action and tell
    the user: "This plugin is older than its page code. Update the FUTMCP plugin in your app, then start again."
    In ChatGPT, tell the user this instead: "Run the install command again, then restart ChatGPT."
 4. Run `window.futmcpSbc.guide('club-assistant')` once. It answers `{ skill, updates }`. Empty `updates`: follow this

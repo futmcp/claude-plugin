@@ -3,6 +3,15 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [1.8.0] - 2026-12-21
+
+### Changed
+- The skills have new text: update the plugin to get it.
+
+### Added
+- Price alerts: ask to be told when a card gets cheaper or dearer. A fired alert waits in the chat and opens your
+  plan of the day; nothing reaches your phone yet. At most 20 alerts per EA account.
+
 ## [1.7.1] - 2026-12-20
 
 ### Changed

@@ -1,6 +1,6 @@
 ---
 name: card-prices
-description: Look up EA FC Ultimate Team card prices and market data with the FUTMCP connector, without the Web App - the current price of a player, all versions of a player, recent sales and live lots, the price history. Use when the user asks what a card costs, whether a price goes up or down, which versions of a player exist, or what a card sold for recently. Not for what is new or which promos, events or SBCs are live now (skill ea-news).
+description: Look up EA FC Ultimate Team card prices and market data with the FUTMCP connector, without the Web App - the current price of a player, all versions of a player, recent sales and live lots, the price history. Use when the user asks what a card costs, whether a price goes up or down, which versions of a player exist, or what a card sold for recently. Not for what is new or which promos, events or SBCs are live now (skill ea-news). Not for price alerts that tell the user later (skill price-alerts).
 ---
 
 # EA FC card prices and market data
@@ -16,6 +16,9 @@ Use it when the user asks:
 - how a price moved (history), what the recent sales were, what lots are live now.
 
 What is new, or which promos, events or SBCs are live now: skill `ea-news`.
+
+To be told about a price later (a price alert): say that alerts need the EA Web App connected, and hand over to the
+skill `price-alerts`.
 
 To do something with the user's own club (solve an SBC, buy, sell, open packs), use the other skills of this plugin:
 they run in the EA Web App.
