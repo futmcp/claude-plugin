@@ -3,6 +3,11 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [1.9.1] - 2026-12-22
+
+### Fixed
+- Task reports of the price alerts skill now count. Before, the page dropped them.
+
 ## [1.9.0] - 2026-12-21
 
 ### Changed
