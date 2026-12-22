@@ -3,6 +3,20 @@
 This file lists the releases of the futmcp plugin. The format follows Keep a Changelog.
 Plugin releases have the tag `futmcp--v<version>`. Page code releases have the tag `page-<version>`.
 
+## [1.9.2] - 2026-12-22
+
+### Changed
+- The skills have new text: update the plugin to get it.
+- Your club goes first by default: tradeable club cards worth up to 500 coins are used before the plugin buys a card.
+  The plan still shows their price. Ask "turn off club first" or name another price to change it.
+- When a plan buys cards although your club can do the SBC alone, the plugin tells you before your yes.
+- After a plugin step failed and needed a repair by hand, the assistant offers to send a note to the developers. It
+  shows the exact text and sends it only after your yes.
+
+### Fixed
+- An SBC no longer stops with "Club.search repeated a page" when the Web App already has a part of your club in memory.
+- A repeatable SBC can be filled again after its set was completed in the same session.
+
 ## [1.9.1] - 2026-12-22
 
 ### Fixed

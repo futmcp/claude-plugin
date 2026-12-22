@@ -28,7 +28,10 @@ on by default; the Web App strip says so at the first send.
    keyed hash of your EA account, for about six months."
 3. The user asks to stop it: `setSettings({ feedback: 'off' }, { confirmation: '<his words>' })`. Then no counter is
    kept or sent. He asks to turn it on again: the same with `'on'`.
-4. The user asks to send a note to the developers of the plugin (a problem, a wish): write the note in at most 280
+4. Offer a note yourself, at most once per task, when a plugin step failed and the user or you had to repair it by hand
+   (a reload of the tab, the same step again, a click in the Web App), or when the task failed on a plugin error. Do it
+   after the handover line, never in the middle of the task. An EA limit or the user's own stop is no reason.
+5. For that offer, or when the user asks to send a note to the developers of the plugin (a problem, a wish): write the note in at most 280
    characters, with no link, no card names and no personal data. Show him the exact text and ask with the choice
    tool: "Send this note to the FUTMCP developers? "<text>"" with the options "Send" and "No". Only after his pick
    "Send", call `feedbackNote({ text, confirmation: '<the question with the text> → Send' })`. A changed text needs
